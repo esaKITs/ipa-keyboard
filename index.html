@@ -611,6 +611,8 @@ html[data-inverse="true"] #settingsPanel{--settings-accent:#68421c;--settings-li
 
 /* Information and confirmation dialogs share the settings palette. */
 .info-dialog,.confirm-dialog{--dialog-accent:#8063ad;--dialog-link:#6c4b98;--dialog-tap:rgba(128,99,173,.18)}
+/* The dialog surface is not a control; keep focus indicators on its links and buttons. */
+.info-dialog:focus{outline:none}
 html[data-inverse="true"] .info-dialog,html[data-inverse="true"] .confirm-dialog{--dialog-accent:#68421c;--dialog-link:#68421c;--dialog-tap:rgba(104,66,28,.18)}
 .info-dialog a{color:var(--dialog-link)}
 .info-dialog .ctl,.confirm-dialog .ctl{color:#333}

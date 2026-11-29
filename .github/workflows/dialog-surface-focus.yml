@@ -1,0 +1,38 @@
+name: Verify dialog surface focus
+on:
+  push:
+    branches: [fix/dialog-focus-outline-20261130]
+permissions:
+  contents: read
+env:
+  WEBKIT_SKIA_ENABLE_CPU_RENDERING: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.61.1
+      - run: npx playwright install chromium webkit --with-deps
+      - name: Serve current and unchanged reference
+        run: |
+          nohup python3 qa/server.py >/tmp/dialog-focus-http.log 2>&1 &
+          mkdir -p /tmp/dialog-focus-before
+          git archive ca3a38cff4000f503d7ff0624806d6e167ebd606 | tar -x -C /tmp/dialog-focus-before
+          nohup python3 -m http.server 8779 --bind 127.0.0.1 --directory /tmp/dialog-focus-before >/tmp/dialog-focus-before.log 2>&1 &
+      - name: Compare focused dialog surfaces and preserve controls
+        env:
+          BASELINE_URL: http://127.0.0.1:8779/
+        run: node qa/dialog-surface-focus.cjs
+      - name: Recheck existing dialog colors and closing behavior
+        run: node qa/dialog-colors.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dialog-surface-focus-evidence
+          path: qa-production/

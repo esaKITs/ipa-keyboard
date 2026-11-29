@@ -1,0 +1,578 @@
+[
+  {
+    "name": "chromium",
+    "width": 393,
+    "label": "before",
+    "dark": false,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "chromium",
+    "width": 393,
+    "label": "before",
+    "dark": false,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "chromium",
+    "width": 393,
+    "label": "before",
+    "dark": true,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  },
+  {
+    "name": "chromium",
+    "width": 393,
+    "label": "before",
+    "dark": true,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  },
+  {
+    "name": "chromium",
+    "width": 393,
+    "label": "after",
+    "dark": false,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "chromium",
+    "width": 393,
+    "label": "after",
+    "dark": false,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "chromium",
+    "width": 393,
+    "label": "after",
+    "dark": true,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  },
+  {
+    "name": "chromium",
+    "width": 393,
+    "label": "after",
+    "dark": true,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  },
+  {
+    "name": "chromium",
+    "width": 1280,
+    "label": "before",
+    "dark": false,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "chromium",
+    "width": 1280,
+    "label": "before",
+    "dark": false,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "chromium",
+    "width": 1280,
+    "label": "before",
+    "dark": true,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  },
+  {
+    "name": "chromium",
+    "width": 1280,
+    "label": "before",
+    "dark": true,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  },
+  {
+    "name": "chromium",
+    "width": 1280,
+    "label": "after",
+    "dark": false,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "chromium",
+    "width": 1280,
+    "label": "after",
+    "dark": false,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "chromium",
+    "width": 1280,
+    "label": "after",
+    "dark": true,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  },
+  {
+    "name": "chromium",
+    "width": 1280,
+    "label": "after",
+    "dark": true,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 393,
+    "label": "before",
+    "dark": false,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "auto",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 393,
+    "label": "before",
+    "dark": false,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "auto",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 393,
+    "label": "before",
+    "dark": true,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "auto",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 393,
+    "label": "before",
+    "dark": true,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "auto",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 393,
+    "label": "after",
+    "dark": false,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 393,
+    "label": "after",
+    "dark": false,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 393,
+    "label": "after",
+    "dark": true,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 393,
+    "label": "after",
+    "dark": true,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 1280,
+    "label": "before",
+    "dark": false,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "auto",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 1280,
+    "label": "before",
+    "dark": false,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "auto",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 1280,
+    "label": "before",
+    "dark": true,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "auto",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 1280,
+    "label": "before",
+    "dark": true,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "auto",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 1280,
+    "label": "after",
+    "dark": false,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 1280,
+    "label": "after",
+    "dark": false,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(128, 99, 173)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 1280,
+    "label": "after",
+    "dark": true,
+    "id": "fontInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  },
+  {
+    "name": "webkit",
+    "width": 1280,
+    "label": "after",
+    "dark": true,
+    "id": "offlineInfoDialog",
+    "surface": {
+      "focused": true,
+      "outlineStyle": "none",
+      "outlineColor": "rgb(17, 17, 17)",
+      "border": "1px solid rgb(119, 119, 119)",
+      "shadow": "rgba(0, 0, 0, 0.22) 0px 8px 28px 0px"
+    },
+    "control": {
+      "style": "solid",
+      "color": "rgb(104, 66, 28)"
+    }
+  }
+]

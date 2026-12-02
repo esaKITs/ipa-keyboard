@@ -2,7 +2,9 @@
 (()=>{
 'use strict';
 const panel=document.getElementById('floatingEditor'),out=document.getElementById('out'),api=window.esaPanelGeometry,divider=document.getElementById('inputHeightHandle'),widthSlider=document.getElementById('panelWidthSlider');
-const handles=[['panelResizeN','n'],['panelResizeW','w'],['panelResizeE','e'],['panelResizeS','s'],['panelResizeNW','nw'],['panelResizeNE','ne'],['panelResizeSW','sw'],['panelResizeSE','se']].map(([id,axis])=>{const b=document.createElement('button');b.type='button';b.id=id;b.className='editor-size-handle';b.dataset.axis=axis;panel.appendChild(b);return b;});
+// Clip the existing outside hit areas without adding their 5px overflow to the panel's scroll range.
+const resizeLayer=document.createElement('div');resizeLayer.className='editor-resize-layer';panel.appendChild(resizeLayer);
+const handles=[['panelResizeN','n'],['panelResizeW','w'],['panelResizeE','e'],['panelResizeS','s'],['panelResizeNW','nw'],['panelResizeNE','ne'],['panelResizeSW','sw'],['panelResizeSE','se']].map(([id,axis])=>{const b=document.createElement('button');b.type='button';b.id=id;b.className='editor-size-handle';b.dataset.axis=axis;resizeLayer.appendChild(b);return b;});
 widthSlider.step='1';
 let active=null,pinch=null,gesture=null,range=null;
 const heightKey=()=>`esakits.ipa.input-height.${api.profile()}.v1`;

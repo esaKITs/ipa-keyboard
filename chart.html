@@ -2258,6 +2258,11 @@ function render(){
    const x=+el.getAttribute('x')+(+el.getAttribute('dx')||0),y=+el.getAttribute('y')+(+el.getAttribute('dy')||0);
    return {char:el.textContent,polygon:silhouette(el,size).map(p=>[x+p[0],y+p[1]])};
  });
+ // Rendering-only cleanup: an isolated glyph-cut fragment entirely beside one
+ // existing dot must not protrude from it. The PDF paths and all anchors stay unchanged.
+ const rootMatrix=svg.getCTM();
+ const dotBoxes=[...svg.querySelectorAll('.official-vowel-dot')].map(el=>{const b=el.getBBox(),m=rootMatrix.inverse().multiply(el.getCTM()),a=new DOMPoint(b.x,b.y).matrixTransform(m),z=new DOMPoint(b.x+b.width,b.y+b.height).matrixTransform(m);return{left:Math.min(a.x,z.x),right:Math.max(a.x,z.x),top:Math.min(a.y,z.y),bottom:Math.max(a.y,z.y)};});
+ const suppressedDotFragments=[];
  const rules=[];
  for(const {path,base,id} of window.__ipaBaseRulePaths){
    const coords=[...base.matchAll(/[ML]\s*([-\d.]+)\s+([-\d.]+)/g)].map(m=>[+m[1],+m[2]]),out=[],segments=[];
@@ -2267,13 +2272,13 @@ function render(){
      const intervals=glyphs.map(g=>{const v=cut(a,b,g.polygon,pad);return v&&{lo:v[0],hi:v[1],char:g.char};}).filter(Boolean).sort((u,v)=>u.lo-v.lo);
      const merged=[];for(const v of intervals){const last=merged.at(-1);if(last&&v.lo<=last.hi+EPS)last.hi=Math.max(last.hi,v.hi);else merged.push({lo:v.lo,hi:v.hi});}
      const point=t=>String(a[0]+(b[0]-a[0])*t)+' '+String(a[1]+(b[1]-a[1])*t);
-     const emit=(lo,hi)=>{if(hi-lo>EPS)out.push('M'+point(lo)+' L'+point(hi));};let cursor=0;
+     const emit=(lo,hi)=>{if(hi-lo<=EPS)return;const p=[a[0]+(b[0]-a[0])*lo,a[1]+(b[1]-a[1])*lo],q=[a[0]+(b[0]-a[0])*hi,a[1]+(b[1]-a[1])*hi];const isolated=dotBoxes.some(d=>[p,q].every(v=>v[0]>=d.left-pad&&v[0]<=d.right+pad&&v[1]>=d.top-pad&&v[1]<=d.bottom+pad)&&(()=>{const hit=convexClip(p,q,[[d.left,d.top],[d.right,d.top],[d.right,d.bottom],[d.left,d.bottom]]);return hit&&hit[0]<=1&&hit[1]>=0;})());if(isolated){suppressedDotFragments.push({id,from:p,to:q});return;}out.push('M'+point(lo)+' L'+point(hi));};let cursor=0;
      for(const v of merged){emit(cursor,v.lo);cursor=v.hi;}emit(cursor,1);
      segments.push({base:[a,b],cuts:intervals});
    }
    path.setAttribute('d',out.join(' '));rules.push({id,source:base,visible:path.getAttribute('d'),segments,stroke});
  }
- window.__ipaLineAudit={fontFamily:window.esaIPAFonts.family(document.documentElement.dataset.ipaFont),fontSize:font,officialGapEm,clearance:font*officialGapEm,glyphs,rules,baseline:'alphabetic',sampleScale:8};
+ window.__ipaLineAudit={fontFamily:window.esaIPAFonts.family(document.documentElement.dataset.ipaFont),fontSize:font,officialGapEm,clearance:font*officialGapEm,glyphs,rules,baseline:'alphabetic',sampleScale:8,suppressedDotFragments};
  window.dispatchEvent(new Event("resize"));
 }
 function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(render);}

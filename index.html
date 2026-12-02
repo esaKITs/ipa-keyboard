@@ -486,6 +486,8 @@ html[data-inverse="true"] #v83ChartFrame{filter:none}
 #out{touch-action:pan-y}
 .toolbar#floatingEditor #settingsPanel{position:relative;top:auto;right:auto;z-index:5}
 #floatingEditor .editor-size-handle{position:absolute;z-index:4;background:transparent;border:0;padding:0;touch-action:none;color:#888;min-height:0}
+#floatingEditor .editor-resize-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:4}
+#floatingEditor .editor-resize-layer .editor-size-handle{pointer-events:auto}
 #panelResizeN{left:18px;right:18px;top:-5px;height:10px;cursor:ns-resize}
 #panelResizeW{left:-5px;top:32px;bottom:18px;width:10px;cursor:ew-resize}
 #panelResizeNW,#panelResizeNE,#panelResizeSW{width:18px;height:18px}
@@ -585,6 +587,10 @@ html[data-inverse="true"] #inputPanelDrag .panel-brand-logo{filter:invert(1) hue
 html[data-inverse="true"] .language-control{--language-focus-color:#d8b28c;--language-tap-color:rgba(216,178,140,.25)}
 .language-control,.language-control *{-webkit-tap-highlight-color:var(--language-tap-color)}
 .app-header .language-select:focus{outline:2px solid var(--language-focus-color);outline-offset:2px}
+.language-control{--language-glow-near:rgba(166,128,222,.42);--language-glow-far:rgba(166,128,222,.24)}
+html[data-inverse="true"] .language-control{--language-glow-near:rgba(255,175,95,.46);--language-glow-far:rgba(255,175,95,.28)}
+.language-picker-button:focus,.app-header .language-select:focus,.language-control.mobile-portuguese:focus-within .language-picker-button{outline:none;box-shadow:0 0 7px 2px var(--language-glow-near),0 0 14px 4px var(--language-glow-far)}
+.language-picker-menu[popover]{margin:0;inset:auto}
 
 /* Keep the settings reset separate from the informational links. */
 #floatingEditor .settings-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
@@ -880,7 +886,7 @@ byId('settingsReset').addEventListener('click',function(){
 document.querySelectorAll('.range-step').forEach(button=>{
  const slider=document.getElementById(button.dataset.range),delta=Number(button.dataset.delta);
  function label(){button.setAttribute('aria-label',slider.getAttribute('aria-label')+(delta<0?' −':' ＋'));}
- button.addEventListener('click',()=>{slider.value=String(Math.max(Number(slider.min),Math.min(Number(slider.max),(slider.id==='panelWidthSlider'?document.getElementById('floatingEditor').getBoundingClientRect().width*(window.visualViewport?.scale||1):Number(slider.value))+delta)));slider.dispatchEvent(new Event('input',{bubbles:true}));});
+ button.addEventListener('click',()=>{const anchor=slider.id==='panelWidthSlider'?button.getBoundingClientRect():null;slider.value=String(Math.max(Number(slider.min),Math.min(Number(slider.max),(slider.id==='panelWidthSlider'?document.getElementById('floatingEditor').getBoundingClientRect().width*(window.visualViewport?.scale||1):Number(slider.value))+delta)));slider.dispatchEvent(new Event('input',{bubbles:true}));if(anchor&&window.esaPanelGeometry){const after=button.getBoundingClientRect(),panel=document.getElementById('floatingEditor').getBoundingClientRect();window.esaPanelGeometry.move(panel.left+anchor.left-after.left,panel.top+anchor.top-after.top,true);}});
  document.getElementById('languageSelect').addEventListener('change',()=>queueMicrotask(label));window.esaI18n.ready.then(label);label();
 });
 chartSizeSlider.addEventListener('input',function(){applyChartSize(this.value);});
@@ -1223,7 +1229,8 @@ try{const p=JSON.parse(localStorage.getItem(key));if(p&&Number.isFinite(p.x)&&Nu
 function bounds(){
  const v=window.visualViewport,s=Math.max(.1,v?.scale||1),pad=8/s;
  const style=getComputedStyle(panel),safe=side=>(parseFloat(style.getPropertyValue('--float-safe-'+side))||0)/s;
- const top=safe('top'),left=safe('left'),right=safe('right'),bottom=safe('bottom'); // Header overlap is user-controlled; respect device safe areas.
+ const header=document.querySelector('.app-header').getBoundingClientRect(),viewportTop=v?.offsetTop||0;
+ const top=Math.max(safe('top'),header.bottom>viewportTop&&header.top<viewportTop+(v?.height||innerHeight)?header.bottom-viewportTop:0),left=safe('left'),right=safe('right'),bottom=safe('bottom');
  const zoomGutter=document.getElementById('chartZoomToggle').getAttribute('aria-expanded')==='true'&&matchMedia('(min-width:600px) and (hover:hover) and (pointer:fine)').matches?64/s:0;
  return {scale:s,x:(v?.offsetLeft||0)+pad+left,y:(v?.offsetTop||0)+pad+top,w:Math.max(0,(v?.width||innerWidth)-2*pad-zoomGutter-left-right),h:Math.max(0,(v?.height||innerHeight)-2*pad-top-bottom)};
 }

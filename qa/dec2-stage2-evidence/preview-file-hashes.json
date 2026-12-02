@@ -1,0 +1,18 @@
+{
+  "index.html": {
+    "sha256": "e08aff6c3af26eea220737deea95e3778b3755742ee347f7719cbd842faba4b1",
+    "preview_matches": true
+  },
+  "chart.html": {
+    "sha256": "de8fc18c90ddf900bd0b5708d7746099b9371b9b6b4bb778e841de2d04db0286",
+    "preview_matches": true
+  },
+  "editor-gestures.js": {
+    "sha256": "417e63ce6ce99916d6706d6bb66c8beb56559dfd2e19eab4c6b697933d2cbb5a",
+    "preview_matches": true
+  },
+  "language-picker.js": {
+    "sha256": "8afaa252c5c92280becbae158692de670446e5fda6ea03afb8bc236ae2f771fe",
+    "preview_matches": true
+  }
+}

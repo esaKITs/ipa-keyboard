@@ -428,6 +428,7 @@ html[data-inverse="true"] #v83ChartFrame{filter:none}
 #floatingEditor .output{min-height:44px;max-height:min(420px,calc(var(--panel-vh,100dvh)*.55));padding:5px 7px;line-height:1.35;border-width:1px}
 #floatingEditor.input-panel-phone .output{min-height:36px;max-height:min(120px,calc(var(--panel-vh,100dvh)*.25));padding:4px 6px}
 #floatingEditor .input-panel-grip{gap:5px;margin:-2px -1px 4px}
+#floatingEditor .input-panel-grip{position:sticky;top:0;z-index:6;background:#fafaf9}
 #floatingEditor #inputPanelDrag{min-height:24px;padding:0 3px;font-size:11px;gap:5px;min-width:0}
 #floatingEditor #contrastToggle{width:26px;height:26px;min-height:0;font-size:18px;padding:0;flex:0 0 26px}
 #floatingEditor.input-panel-phone #inputPanelDrag{min-height:22px;font-size:10px}
@@ -1299,6 +1300,7 @@ function setWidthReference(){try{localStorage.setItem('esakits.ipa.panel-width-f
 widthSlider.addEventListener('input',()=>{setWidthReference();try{localStorage.setItem('esakits.ipa.panel-width.'+panelProfile()+'.v1',widthSlider.value);}catch(e){}place();});
 window.addEventListener('esa-panel-layout',queuePlace);
 window.addEventListener('resize',queuePlace);
+window.addEventListener('scroll',queuePlace,{passive:true});
 window.visualViewport?.addEventListener('resize',queuePlace);
 window.visualViewport?.addEventListener('scroll',queuePlace);
 new ResizeObserver(queuePlace).observe(panel);

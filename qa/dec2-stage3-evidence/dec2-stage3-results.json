@@ -1,0 +1,4898 @@
+[
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "ja",
+    "dark": false,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "ja",
+    "dark": false,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "ja",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "ja",
+    "dark": false,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "ja",
+    "dark": false,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "ja",
+    "dark": true,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "ja",
+    "dark": true,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "ja",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "ja",
+    "dark": true,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "ja",
+    "dark": true,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "en",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 250,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "en",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 250,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "pt-BR",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 250,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "pt-BR",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 250,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "fa",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 251,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "fa",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 251,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "ja-osaka",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "locale": "ja-osaka",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "ja",
+    "dark": false,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "ja",
+    "dark": false,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "ja",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "ja",
+    "dark": false,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "ja",
+    "dark": false,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "ja",
+    "dark": true,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "ja",
+    "dark": true,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "ja",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "ja",
+    "dark": true,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "ja",
+    "dark": true,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "en",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 250,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "en",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 250,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "pt-BR",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 250,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "pt-BR",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 250,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "fa",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 251,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "fa",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 251,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "ja-osaka",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 393,
+    "locale": "ja-osaka",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "ja",
+    "dark": false,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "ja",
+    "dark": false,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "ja",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "ja",
+    "dark": false,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "ja",
+    "dark": false,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "ja",
+    "dark": true,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "ja",
+    "dark": true,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "ja",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "ja",
+    "dark": true,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "ja",
+    "dark": true,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "en",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 253,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "en",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 253,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "pt-BR",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 253,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "pt-BR",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 253,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "fa",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "fa",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "ja-osaka",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 768,
+    "locale": "ja-osaka",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "ja",
+    "dark": false,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "ja",
+    "dark": false,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "ja",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "ja",
+    "dark": false,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "ja",
+    "dark": false,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "ja",
+    "dark": true,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "ja",
+    "dark": true,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "ja",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "ja",
+    "dark": true,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "ja",
+    "dark": true,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "en",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 253,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "en",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 253,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "pt-BR",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 253,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "pt-BR",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 253,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "fa",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "fa",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "ja-osaka",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "locale": "ja-osaka",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "ja",
+    "dark": false,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "ja",
+    "dark": false,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "ja",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "ja",
+    "dark": false,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "ja",
+    "dark": false,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "ja",
+    "dark": true,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "ja",
+    "dark": true,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "ja",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "ja",
+    "dark": true,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "ja",
+    "dark": true,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "en",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 251,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "en",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 251,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "pt-BR",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 251,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "pt-BR",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 251,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "fa",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 251,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "fa",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 251,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "ja-osaka",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "locale": "ja-osaka",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 284,
+      "scroll": 284,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "ja",
+    "dark": false,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "ja",
+    "dark": false,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "ja",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "ja",
+    "dark": false,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "ja",
+    "dark": false,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "ja",
+    "dark": true,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "ja",
+    "dark": true,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "ja",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "ja",
+    "dark": true,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "ja",
+    "dark": true,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "en",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 251,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "en",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 251,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "pt-BR",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 251,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "pt-BR",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 251,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "fa",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 251,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "fa",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 251,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "ja-osaka",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "locale": "ja-osaka",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 304,
+      "scroll": 304,
+      "height": 253,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "ja",
+    "dark": false,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "ja",
+    "dark": false,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "ja",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "ja",
+    "dark": false,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "ja",
+    "dark": false,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "ja",
+    "dark": true,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "ja",
+    "dark": true,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "ja",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "ja",
+    "dark": true,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "ja",
+    "dark": true,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "en",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "en",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "pt-BR",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "pt-BR",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "fa",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "fa",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "ja-osaka",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 768,
+    "locale": "ja-osaka",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "ja",
+    "dark": false,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0) 0%, rgba(166, 128, 222, 0) 25%, rgba(166, 128, 222, 0) 50%, rgba(166, 128, 222, 0) 75%, rgba(166, 128, 222, 0) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "ja",
+    "dark": false,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.3) 0%, rgba(166, 128, 222, 0.275) 25%, rgba(166, 128, 222, 0.224) 50%, rgba(166, 128, 222, 0.145) 75%, rgba(166, 128, 222, 0.063) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "ja",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "ja",
+    "dark": false,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.9) 0%, rgba(166, 128, 222, 0.82) 25%, rgba(166, 128, 222, 0.675) 50%, rgba(166, 128, 222, 0.43) 75%, rgba(166, 128, 222, 0.19) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "ja",
+    "dark": false,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(166, 128, 222) 0%, rgba(166, 128, 222, 0.91) 25%, rgba(166, 128, 222, 0.75) 50%, rgba(166, 128, 222, 0.48) 75%, rgba(166, 128, 222, 0.21) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "ja",
+    "dark": true,
+    "value": 0,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "0%",
+      "stored": "0"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0) 0%, rgba(255, 190, 128, 0) 25%, rgba(255, 190, 128, 0) 50%, rgba(255, 190, 128, 0) 75%, rgba(255, 190, 128, 0) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "ja",
+    "dark": true,
+    "value": 30,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.3",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "30%",
+      "stored": "30"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.3) 0%, rgba(255, 190, 128, 0.275) 25%, rgba(255, 190, 128, 0.224) 50%, rgba(255, 190, 128, 0.145) 75%, rgba(255, 190, 128, 0.063) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.3"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "ja",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "ja",
+    "dark": true,
+    "value": 90,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.9",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "90%",
+      "stored": "90"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.9) 0%, rgba(255, 190, 128, 0.82) 25%, rgba(255, 190, 128, 0.675) 50%, rgba(255, 190, 128, 0.43) 75%, rgba(255, 190, 128, 0.19) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.9"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "ja",
+    "dark": true,
+    "value": 100,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "1",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "100%",
+      "stored": "100"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgb(255, 190, 128) 0%, rgba(255, 190, 128, 0.91) 25%, rgba(255, 190, 128, 0.75) 50%, rgba(255, 190, 128, 0.48) 75%, rgba(255, 190, 128, 0.21) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "1"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "en",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "en",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "Glow strength"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "pt-BR",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "pt-BR",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "Intensidade do brilho"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "fa",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "fa",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 254,
+      "label": "شدت درخشش"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "ja-osaka",
+    "dark": false,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "rgb": "166,128,222",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(166, 128, 222, 0.6) 0%, rgba(166, 128, 222, 0.545) 25%, rgba(166, 128, 222, 0.45) 50%, rgba(166, 128, 222, 0.286) 75%, rgba(166, 128, 222, 0.125) 91%, rgba(166, 128, 222, 0) 100%)",
+      "diameter": 96,
+      "rgb": "166,128,222",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "locale": "ja-osaka",
+    "dark": true,
+    "value": 60,
+    "preview": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "rgb": "255,190,128",
+      "strength": "0.6",
+      "width": 96,
+      "height": 96,
+      "pointer": "none",
+      "filter": "none",
+      "slot": {
+        "dx": 0,
+        "dy": 0
+      },
+      "number": "60%",
+      "stored": "60"
+    },
+    "actual": {
+      "background": "radial-gradient(circle closest-side, rgba(255, 190, 128, 0.6) 0%, rgba(255, 190, 128, 0.545) 25%, rgba(255, 190, 128, 0.45) 50%, rgba(255, 190, 128, 0.286) 75%, rgba(255, 190, 128, 0.125) 91%, rgba(255, 190, 128, 0) 100%)",
+      "diameter": 96,
+      "rgb": "255,190,128",
+      "strength": "0.6"
+    },
+    "layout": {
+      "client": 422,
+      "scroll": 422,
+      "height": 256,
+      "label": "光の濃さ"
+    }
+  }
+]

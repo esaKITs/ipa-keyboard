@@ -44,3 +44,18 @@
 [確認用URL](https://esakits-ipa-phase3-20261126.esakit.chatgpt.site)
 
 対象外の変更は行っていない。版番号も維持。
+
+## 本番反映と公開後検証
+
+依頼者の「問題ないね 本番の方に反映して」に基づき、本番mainへ92069d07617dffb59c5485de31431c0457c96268を反映した。上記の「本番mainは変更していない」は確認用段階の記録であり、この公開許可後に反映済み。
+
+- 本番URL：https://esakits.github.io/ipa-keyboard/
+- 表示版番号：v83.34（維持）。アプリ差分はindex.htmlのCSS 1ルールとコメントだけ。別途、今回専用のQAスクリプトと作業ブランチ用検証ワークフローを追加。
+- 反映直前バックアップ：backup/before-dialog-focus-production-20261130 → ca3a38cff4000f503d7ff0624806d6e167ebd606。
+- 公開後復元点：backup/after-dialog-focus-production-20261130 → 92069d07617dffb59c5485de31431c0457c96268。
+- Pages配信：[run 46283214966](https://github.com/esaKITs/ipa-keyboard/actions/runs/46283214966) 完了・success。
+- 本番総合テスト：[run 46283215337](https://github.com/esaKITs/ipa-keyboard/actions/runs/46283215337) 完了・success。public (editor / feedback / navigation / charts) の4グループ成功。ブランチ用verifyは条件スキップで成功数には含めない。
+- 公開URLから取得した17ファイルが対象コミットと完全一致したことをCIのログ「Public production files match this commit exactly」で確認。
+- 公開URL上のChromium/WebKitで入力、フォント、全5ロケール、235入力対象、ポップアップ、拡大表示、白黒反転を含む既存14スイートを検証。
+- 2026-12-02（日本時間）の完了確認時もmainは92069d07617dffb59c5485de31431c0457c96268。実機iPhone/Androidの確認は未実施。
+- 復元は作業ブランチで当該コミットをgit revertして検証後に公開する（force pushは使わない）。

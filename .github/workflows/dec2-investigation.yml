@@ -1,0 +1,31 @@
+name: December 2 baseline investigation (no deployment)
+on:
+  push:
+    branches: [work/dec2-investigation-20261202]
+permissions:
+  contents: read
+env:
+  WEBKIT_SKIA_ENABLE_CPU_RENDERING: '1'
+jobs:
+  investigate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.61.1
+      - run: npx playwright install chromium webkit --with-deps
+      - name: Confirm app files unchanged from production
+        run: |
+          git diff --exit-code 92069d07617dffb59c5485de31431c0457c96268 HEAD -- index.html chart.html editor-gestures.js language-picker.js translations.csv translations.xlsx
+          nohup python3 qa/server.py >/tmp/dec2-investigation-http.log 2>&1 &
+      - run: node qa/dec2-investigation.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dec2-baseline-investigation
+          path: qa-dec2/

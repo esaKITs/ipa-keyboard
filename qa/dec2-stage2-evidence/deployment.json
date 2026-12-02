@@ -1,0 +1,33 @@
+{
+  "deployment": {
+    "id": "appgdep_6b1033b7fec481918fc96572c55562f5",
+    "project_id": "appgprj_6b0801d149ac8191a414114e6efff536",
+    "title": "esaKITs IPA Keyboard 第3弾 確認用",
+    "version_id": "appgprj_6b0801d149ac8191a414114e6efff536~appgver_dea7bea4e3608191970ce475bc5ce4fc",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://esakits-ipa-phase3-20261126.esakit.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---2e8c8bc7b4a88191a53358da3de5a8b8",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-12-02T15:05:39.701581+00:00"
+  },
+  "application_commit": "64c095d62dd36b29b357fd79a9c4bd0c4e980dda",
+  "source": {
+    "project_id": "appgprj_6b0801d149ac8191a414114e6efff536",
+    "checkout_path": "/workspace/scratch/0f22690280df/dec2-stage2-site/.sites-checkout",
+    "commit_sha": "bc992a4cd0e95805d679c2af266e71a5e93ec406",
+    "archive": "/workspace/scratch/0f22690280df/dec2-stage2-preview.tar.gz"
+  },
+  "tests": {
+    "run_id": 46909242441,
+    "conclusion": "success",
+    "jobs": [
+      "ui",
+      "geometry"
+    ]
+  },
+  "production_main_unchanged": "92069d07617dffb59c5485de31431c0457c96268"
+}

@@ -2307,6 +2307,10 @@ const EXTRA_SELECTOR='#nonPulmonicConsonants tbody td,#otherSymbols #tiebarExamp
 const previousTargets=new Set(document.querySelectorAll(BASE_SELECTOR));
 const SELECTOR=BASE_SELECTOR+','+EXTRA_SELECTOR;
 const flash=document.createElement('div');flash.className='v83-purple-flash';flash.setAttribute('aria-hidden','true');document.body.appendChild(flash);
+// One paint definition for the real held-symbol halo and the settings preview.
+const feedbackBackground='radial-gradient(circle closest-side,rgba(var(--feedback-rgb),var(--feedback-strength)) 0%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.91)) 25%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.75)) 50%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.48)) 75%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.21)) 91%,rgba(var(--feedback-rgb),0) 100%)';
+const feedbackDiameter=96;
+window.esaFeedbackAppearance=Object.freeze({background:feedbackBackground,diameter:feedbackDiameter});
 /* v83.9: one shared glow and selection dot for every IPA key. */
 let glowReleasePending=false, glowReleaseTimer=null, symbolGlowAnimation=null;
 const selectedDot=document.createElement('div');
@@ -2421,11 +2425,11 @@ function flashHit(el,rect){
  // A 96 screen-pixel tap halo stays visible outside a fingertip at every chart zoom.
  // A soft radial gradient marks the selected sound without a rectangular border.
  {
-  const diameter=96/feedbackScreenScale();
+  const diameter=feedbackDiameter/feedbackScreenScale();
   const restScale=Math.min(1,13*feedbackScale(el)/diameter);flash.dataset.restScale=String(restScale);
   const centerX=a.left+a.width/2,centerY=a.top+a.height/2;
   const x=centerX-diameter/2,y=centerY-diameter/2;
-  const paint='background:radial-gradient(circle closest-side,rgba(var(--feedback-rgb),var(--feedback-strength)) 0%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.91)) 25%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.75)) 50%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.48)) 75%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.21)) 91%,rgba(var(--feedback-rgb),0) 100%);border:0;box-shadow:none;';
+  const paint='background:'+feedbackBackground+';border:0;box-shadow:none;';
   clearTimeout(flashTimer);
   clearTimeout(glowReleaseTimer);glowReleasePending=false;
   if(symbolGlowAnimation){symbolGlowAnimation.cancel();symbolGlowAnimation=null;}

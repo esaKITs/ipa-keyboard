@@ -1,0 +1,1192 @@
+[
+  {
+    "engine": "chromium",
+    "width": 393,
+    "initial": {
+      "panel": {
+        "client": 120,
+        "scroll": 125,
+        "overflow": "auto"
+      },
+      "out": {
+        "client": 38,
+        "scroll": 38,
+        "overflow": "auto"
+      },
+      "header": {
+        "x": 7,
+        "y": 7,
+        "width": 379,
+        "height": 61.171875,
+        "top": 7,
+        "right": 386,
+        "bottom": 68.171875,
+        "left": 7
+      }
+    },
+    "links": [
+      {
+        "text": "国際音声学会公式PDF",
+        "href": "https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf",
+        "target": "_blank",
+        "rel": "noopener",
+        "color": "rgb(0, 0, 238)"
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "target": "",
+        "rel": "license",
+        "color": "rgb(0, 0, 238)"
+      },
+      {
+        "text": "IPA Unicode Keyboard by Weston Ruter",
+        "href": "https://github.com/westonruter/ipa-chart",
+        "target": "",
+        "rel": "",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "target": "",
+        "rel": "license",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "IPA charts in other languages",
+        "href": "https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_T/IPA_charts_T.html",
+        "target": "",
+        "rel": "",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "Japanese chart (Japanese version 2020; revised to 2015/2005; © 2026 IPA)",
+        "href": "https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf",
+        "target": "",
+        "rel": "",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "target": "",
+        "rel": "license",
+        "color": "rgb(0, 0, 0)"
+      }
+    ],
+    "vowel": {
+      "viewBox": null,
+      "paths": [
+        {
+          "id": "36",
+          "d": "M418.49465063882457 103.7358189120101 L354.9213702842556 103.7358189120101 M294.3883053822938 103.7358189120101 L227.64814113093388 103.7358189120101"
+        },
+        {
+          "id": "37",
+          "d": "M413.2353503427165 26.83893870951349 L330.380718581115 26.83893870951349 M301.99865237829266 26.83893870951349 L293.3322881775041 26.83893870951349 M273.5774255648033 26.83893870951349 L175.77857686134945 26.83893870951349"
+        },
+        {
+          "id": "38",
+          "d": "M338.1653133656412 260.24434894277675 L420.3374435694411 260.24434894277675"
+        },
+        {
+          "id": "39",
+          "d": "M424.70673270866814 180.55918975669906 L378.9348615118015 180.55918975669906 M321.64503700248775 180.55918975669906 L285.3226699957198 180.55918975669906"
+        },
+        {
+          "id": "40",
+          "d": "M296.8336534649411 26.833049838307883 L331.3140645004343 129.55221752604703 M340.0379818138965 155.54127909764662 L357.07718481404265 206.3020646473251 M366.1026945013838 233.1895875972976 L375.184069532595 260.24353668467944"
+        },
+        {
+          "id": "97",
+          "d": "M143.153 26.843 L300.6985805565223 260.2433336201551"
+        },
+        {
+          "id": "98",
+          "d": "M450.653 260.24434894277675 L450.653 26.844015322621743"
+        }
+      ],
+      "dots": [
+        {
+          "d": "M408.95700 328.64360 C408.95700 329.80560 408.01700 330.74560 406.85400 330.74560 C405.69300 330.74560 404.75000 329.80560 404.75000 328.64360 C404.75000 327.48260 405.69300 326.54260 406.85400 326.54260 C408.01700 326.54260 408.95700 327.48260 408.95700 328.64360",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M383.39450 290.77730 C383.39450 291.93830 382.45450 292.87930 381.29350 292.87930 C380.12950 292.87930 379.19050 291.93830 379.19050 290.77730 C379.19050 289.61630 380.12950 288.67630 381.29350 288.67630 C382.45450 288.67630 383.39450 289.61630 383.39450 290.77730",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M459.08010 290.77730 C459.08010 291.93830 458.13910 292.87930 456.97510 292.87930 C455.81210 292.87930 454.87210 291.93830 454.87210 290.77730 C454.87210 289.61630 455.81210 288.67630 456.97510 288.67630 C458.13910 288.67630 459.08010 289.61630 459.08010 290.77730",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 290.77730 C534.82520 291.93830 533.88420 292.87930 532.72320 292.87930 C531.55920 292.87930 530.62020 291.93830 530.62020 290.77730 C530.62020 289.61630 531.55920 288.67630 532.72320 288.67630 C533.88420 288.67630 534.82520 289.61630 534.82520 290.77730",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 328.64360 C534.82520 329.80560 533.88420 330.74560 532.72320 330.74560 C531.55920 330.74560 530.62020 329.80560 530.62020 328.64360 C530.62020 327.48260 531.55920 326.54260 532.72320 326.54260 C533.88420 326.54260 534.82520 327.48260 534.82520 328.64360",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 366.47750 C534.82520 367.64050 533.88420 368.58050 532.72320 368.58050 C531.55920 368.58050 530.62020 367.64050 530.62020 366.47750 C530.62020 365.31650 531.55920 364.37650 532.72320 364.37650 C533.88420 364.37650 534.82520 365.31650 534.82520 366.47750",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 405.71880 C534.82520 406.87780 533.88420 407.82080 532.72320 407.82080 C531.55920 407.82080 530.62020 406.87780 530.62020 405.71880 C530.62020 404.55780 531.55920 403.61680 532.72320 403.61680 C533.88420 403.61680 534.82520 404.55780 534.82520 405.71880",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M460.44920 405.71880 C460.44920 406.87780 459.50920 407.82080 458.34720 407.82080 C457.18320 407.82080 456.24420 406.87780 456.24420 405.71880 C456.24420 404.55780 457.18320 403.61680 458.34720 403.61680 C459.50920 403.61680 460.44920 404.55780 460.44920 405.71880",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M434.49410 366.47750 C434.49410 367.64050 433.55310 368.58050 432.39010 368.58050 C431.22710 368.58050 430.28610 367.64050 430.28610 366.47750 C430.28610 365.31650 431.22710 364.37650 432.39010 364.37650 C433.55310 364.37650 434.49410 365.31650 434.49410 366.47750",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M471.78710 328.64360 C471.78710 329.80560 470.84710 330.74560 469.68510 330.74560 C468.51910 330.74560 467.58210 329.80560 467.58210 328.64360 C467.58210 327.48260 468.51910 326.54260 469.68510 326.54260 C470.84710 326.54260 471.78710 327.48260 471.78710 328.64360",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M484.49510 366.47750 C484.49510 367.64050 483.55510 368.58050 482.39110 368.58050 C481.22910 368.58050 480.29110 367.64050 480.29110 366.47750 C480.29110 365.31650 481.22910 364.37650 482.39110 364.37650 C483.55510 364.37650 484.49510 365.31650 484.49510 366.47750",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        }
+      ]
+    },
+    "widthButtons": [
+      {
+        "delta": "-10",
+        "before": {
+          "x": 92,
+          "y": 877,
+          "width": 28,
+          "height": 32
+        },
+        "after": {
+          "x": 92,
+          "y": 616,
+          "width": 28,
+          "height": 32
+        },
+        "dx": 0,
+        "dy": -261
+      },
+      {
+        "delta": "10",
+        "before": {
+          "x": 274,
+          "y": 616,
+          "width": 28,
+          "height": 32
+        },
+        "after": {
+          "x": 284,
+          "y": 616,
+          "width": 28,
+          "height": 32
+        },
+        "dx": 10,
+        "dy": 0
+      }
+    ],
+    "panelOcclusion": {
+      "grip": {
+        "x": 71,
+        "y": 14,
+        "width": 279,
+        "height": 22,
+        "top": 14,
+        "right": 350,
+        "bottom": 36,
+        "left": 71
+      },
+      "header": {
+        "x": 7,
+        "y": 7,
+        "width": 379,
+        "height": 61.171875,
+        "top": 7,
+        "right": 386,
+        "bottom": 68.171875,
+        "left": 7
+      },
+      "hit": "inputPanelDrag",
+      "reachable": true,
+      "panelZ": "2147483647",
+      "headerZ": "2147483647",
+      "bounds": {
+        "scale": 1,
+        "x": 8,
+        "y": 8,
+        "w": 377,
+        "h": 828
+      }
+    },
+    "overflowSettings": {
+      "client": 381,
+      "scroll": 386,
+      "overflow": "auto"
+    },
+    "themes": [
+      {
+        "dark": false,
+        "slider": {
+          "track": "none",
+          "css": [
+            "@media (min-width: 600px) and (hover: hover) and (pointer: fine) {\n  .zoom-viewport { margin-right: 64px; }\n  .zoom-controls { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 48px; padding: 8px 0px; background: rgb(247, 247, 249); border: 1px solid rgb(200, 200, 206); border-radius: 16px; box-shadow: rgba(0, 0, 0, 0.067) 0px 2px 8px; }\n  .zoom-controls button { display: grid; place-items: center; width: 40px; height: 36px; border: 0px; background: transparent; color: rgb(85, 85, 85); font: 30px / 1 sans-serif; cursor: pointer; border-radius: 8px; }\n  .zoom-controls input { writing-mode: vertical-lr; direction: rtl; appearance: none; width: 28px; height: clamp(80px, 28vh, 240px); margin: 0px; background: transparent; cursor: pointer; touch-action: none; }\n  .zoom-controls input::-webkit-slider-runnable-track { width: 8px; border-radius: 8px; background: linear-gradient(to top,#c8b6ef 0%,#c8b6ef var(--zoom-fill),#dddde2 var(--zoom-fill),#dddde2 100%); }\n  .zoom-controls input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-left: -7px; border-radius: 50%; background: rgb(96, 96, 101); box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 4px; }\n  .zoom-controls :focus-visible { outline: rgb(166, 128, 222) solid 2px; outline-offset: 2px; }\n}",
+            ":root { --feedback-rgb: 166,128,222; --feedback-strength: .6; }",
+            "html[data-inverse=\"true\"] { --feedback-rgb: 255,190,128; background: rgb(0, 0, 0); }",
+            ".v83-purple-flash { position: fixed; z-index: 2147483647; pointer-events: none; box-sizing: border-box; background: rgba(var(--feedback-rgb),.18); border: 0px; border-radius: 50%; display: none; }"
+          ]
+        },
+        "links": [
+          {
+            "text": "国際音声学会公式PDF",
+            "color": "rgb(0, 0, 238)"
+          },
+          {
+            "text": "CC BY-SA 4.0",
+            "color": "rgb(0, 0, 238)"
+          }
+        ]
+      },
+      {
+        "dark": true,
+        "slider": {
+          "track": "none",
+          "css": [
+            "@media (min-width: 600px) and (hover: hover) and (pointer: fine) {\n  .zoom-viewport { margin-right: 64px; }\n  .zoom-controls { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 48px; padding: 8px 0px; background: rgb(247, 247, 249); border: 1px solid rgb(200, 200, 206); border-radius: 16px; box-shadow: rgba(0, 0, 0, 0.067) 0px 2px 8px; }\n  .zoom-controls button { display: grid; place-items: center; width: 40px; height: 36px; border: 0px; background: transparent; color: rgb(85, 85, 85); font: 30px / 1 sans-serif; cursor: pointer; border-radius: 8px; }\n  .zoom-controls input { writing-mode: vertical-lr; direction: rtl; appearance: none; width: 28px; height: clamp(80px, 28vh, 240px); margin: 0px; background: transparent; cursor: pointer; touch-action: none; }\n  .zoom-controls input::-webkit-slider-runnable-track { width: 8px; border-radius: 8px; background: linear-gradient(to top,#c8b6ef 0%,#c8b6ef var(--zoom-fill),#dddde2 var(--zoom-fill),#dddde2 100%); }\n  .zoom-controls input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-left: -7px; border-radius: 50%; background: rgb(96, 96, 101); box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 4px; }\n  .zoom-controls :focus-visible { outline: rgb(166, 128, 222) solid 2px; outline-offset: 2px; }\n}",
+            ":root { --feedback-rgb: 166,128,222; --feedback-strength: .6; }",
+            "html[data-inverse=\"true\"] { --feedback-rgb: 255,190,128; background: rgb(0, 0, 0); }",
+            ".v83-purple-flash { position: fixed; z-index: 2147483647; pointer-events: none; box-sizing: border-box; background: rgba(var(--feedback-rgb),.18); border: 0px; border-radius: 50%; display: none; }"
+          ]
+        },
+        "links": [
+          {
+            "text": "国際音声学会公式PDF",
+            "color": "rgb(0, 0, 238)"
+          },
+          {
+            "text": "CC BY-SA 4.0",
+            "color": "rgb(0, 0, 238)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "initial": {
+      "panel": {
+        "client": 143,
+        "scroll": 148,
+        "overflow": "auto"
+      },
+      "out": {
+        "client": 53,
+        "scroll": 53,
+        "overflow": "auto"
+      },
+      "header": {
+        "x": 10,
+        "y": 10,
+        "width": 1260,
+        "height": 61.171875,
+        "top": 10,
+        "right": 1270,
+        "bottom": 71.171875,
+        "left": 10
+      }
+    },
+    "links": [
+      {
+        "text": "国際音声学会公式PDF",
+        "href": "https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf",
+        "target": "_blank",
+        "rel": "noopener",
+        "color": "rgb(0, 0, 238)"
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "target": "",
+        "rel": "license",
+        "color": "rgb(0, 0, 238)"
+      },
+      {
+        "text": "IPA Unicode Keyboard by Weston Ruter",
+        "href": "https://github.com/westonruter/ipa-chart",
+        "target": "",
+        "rel": "",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "target": "",
+        "rel": "license",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "IPA charts in other languages",
+        "href": "https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_T/IPA_charts_T.html",
+        "target": "",
+        "rel": "",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "Japanese chart (Japanese version 2020; revised to 2015/2005; © 2026 IPA)",
+        "href": "https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf",
+        "target": "",
+        "rel": "",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "target": "",
+        "rel": "license",
+        "color": "rgb(0, 0, 0)"
+      }
+    ],
+    "vowel": {
+      "viewBox": null,
+      "paths": [
+        {
+          "id": "36",
+          "d": "M418.4876552831632 103.7358189120101 L354.9168245297092 103.7358189120101 M294.3883053822938 103.7358189120101 L227.6502258766966 103.7358189120101"
+        },
+        {
+          "id": "37",
+          "d": "M413.2268675840958 26.83893870951349 L330.37940855218125 26.83893870951349 M301.99865237829266 26.83893870951349 L293.3305426015708 26.83893870951349 M273.5774255648033 26.83893870951349 L175.7982944186013 26.83893870951349"
+        },
+        {
+          "id": "38",
+          "d": "M338.1595924354087 260.24434894277675 L420.34354483644256 260.24434894277675"
+        },
+        {
+          "id": "39",
+          "d": "M424.727414124607 180.55918975669906 L378.933153178457 180.55918975669906 M321.6461919320652 180.55918975669906 L285.3226699957198 180.55918975669906"
+        },
+        {
+          "id": "40",
+          "d": "M296.8336534649411 26.833049838307883 L331.3261612317934 129.58825439856759 M340.0501185547214 155.57743516071358 L357.0902544334108 206.34099981031116 M366.1154218425387 233.2275030934025 L375.184069532595 260.24353668467944"
+        },
+        {
+          "id": "97",
+          "d": "M143.153 26.843 L300.6985805565223 260.2433336201551"
+        },
+        {
+          "id": "98",
+          "d": "M450.653 260.24434894277675 L450.653 26.844015322621743"
+        }
+      ],
+      "dots": [
+        {
+          "d": "M408.95700 328.64360 C408.95700 329.80560 408.01700 330.74560 406.85400 330.74560 C405.69300 330.74560 404.75000 329.80560 404.75000 328.64360 C404.75000 327.48260 405.69300 326.54260 406.85400 326.54260 C408.01700 326.54260 408.95700 327.48260 408.95700 328.64360",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M383.39450 290.77730 C383.39450 291.93830 382.45450 292.87930 381.29350 292.87930 C380.12950 292.87930 379.19050 291.93830 379.19050 290.77730 C379.19050 289.61630 380.12950 288.67630 381.29350 288.67630 C382.45450 288.67630 383.39450 289.61630 383.39450 290.77730",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M459.08010 290.77730 C459.08010 291.93830 458.13910 292.87930 456.97510 292.87930 C455.81210 292.87930 454.87210 291.93830 454.87210 290.77730 C454.87210 289.61630 455.81210 288.67630 456.97510 288.67630 C458.13910 288.67630 459.08010 289.61630 459.08010 290.77730",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 290.77730 C534.82520 291.93830 533.88420 292.87930 532.72320 292.87930 C531.55920 292.87930 530.62020 291.93830 530.62020 290.77730 C530.62020 289.61630 531.55920 288.67630 532.72320 288.67630 C533.88420 288.67630 534.82520 289.61630 534.82520 290.77730",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 328.64360 C534.82520 329.80560 533.88420 330.74560 532.72320 330.74560 C531.55920 330.74560 530.62020 329.80560 530.62020 328.64360 C530.62020 327.48260 531.55920 326.54260 532.72320 326.54260 C533.88420 326.54260 534.82520 327.48260 534.82520 328.64360",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 366.47750 C534.82520 367.64050 533.88420 368.58050 532.72320 368.58050 C531.55920 368.58050 530.62020 367.64050 530.62020 366.47750 C530.62020 365.31650 531.55920 364.37650 532.72320 364.37650 C533.88420 364.37650 534.82520 365.31650 534.82520 366.47750",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 405.71880 C534.82520 406.87780 533.88420 407.82080 532.72320 407.82080 C531.55920 407.82080 530.62020 406.87780 530.62020 405.71880 C530.62020 404.55780 531.55920 403.61680 532.72320 403.61680 C533.88420 403.61680 534.82520 404.55780 534.82520 405.71880",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M460.44920 405.71880 C460.44920 406.87780 459.50920 407.82080 458.34720 407.82080 C457.18320 407.82080 456.24420 406.87780 456.24420 405.71880 C456.24420 404.55780 457.18320 403.61680 458.34720 403.61680 C459.50920 403.61680 460.44920 404.55780 460.44920 405.71880",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M434.49410 366.47750 C434.49410 367.64050 433.55310 368.58050 432.39010 368.58050 C431.22710 368.58050 430.28610 367.64050 430.28610 366.47750 C430.28610 365.31650 431.22710 364.37650 432.39010 364.37650 C433.55310 364.37650 434.49410 365.31650 434.49410 366.47750",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M471.78710 328.64360 C471.78710 329.80560 470.84710 330.74560 469.68510 330.74560 C468.51910 330.74560 467.58210 329.80560 467.58210 328.64360 C467.58210 327.48260 468.51910 326.54260 469.68510 326.54260 C470.84710 326.54260 471.78710 327.48260 471.78710 328.64360",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M484.49510 366.47750 C484.49510 367.64050 483.55510 368.58050 482.39110 368.58050 C481.22910 368.58050 480.29110 367.64050 480.29110 366.47750 C480.29110 365.31650 481.22910 364.37650 482.39110 364.37650 C483.55510 364.37650 484.49510 365.31650 484.49510 366.47750",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        }
+      ]
+    },
+    "widthButtons": [
+      {
+        "delta": "-10",
+        "before": {
+          "x": 919,
+          "y": 296,
+          "width": 28,
+          "height": 32
+        },
+        "after": {
+          "x": 929,
+          "y": 296,
+          "width": 28,
+          "height": 32
+        },
+        "dx": 10,
+        "dy": 0
+      },
+      {
+        "delta": "10",
+        "before": {
+          "x": 1225,
+          "y": 296,
+          "width": 28,
+          "height": 32
+        },
+        "after": {
+          "x": 1225,
+          "y": 296,
+          "width": 28,
+          "height": 32
+        },
+        "dx": 0,
+        "dy": 0
+      }
+    ],
+    "panelOcclusion": {
+      "grip": {
+        "x": 197,
+        "y": 15,
+        "width": 395,
+        "height": 24,
+        "top": 15,
+        "right": 592,
+        "bottom": 39,
+        "left": 197
+      },
+      "header": {
+        "x": 10,
+        "y": 10,
+        "width": 1260,
+        "height": 61.171875,
+        "top": 10,
+        "right": 1270,
+        "bottom": 71.171875,
+        "left": 10
+      },
+      "hit": "app-header chart-expanded",
+      "reachable": false,
+      "panelZ": "2147483646",
+      "headerZ": "2147483647",
+      "bounds": {
+        "scale": 1,
+        "x": 8,
+        "y": 8,
+        "w": 1200,
+        "h": 704
+      }
+    },
+    "languageOcclusion": {
+      "rect": {
+        "x": 974,
+        "y": 68.078125,
+        "width": 200,
+        "height": 189.96875,
+        "top": 68.078125,
+        "right": 1174,
+        "bottom": 258.046875,
+        "left": 974
+      },
+      "z": "2147483647",
+      "points": [
+        {
+          "y": 20,
+          "hit": "map-title",
+          "inMenu": false
+        },
+        {
+          "y": 60,
+          "hit": "zoomMapWindow",
+          "inMenu": false
+        },
+        {
+          "y": 100,
+          "hit": "map-label",
+          "inMenu": false
+        },
+        {
+          "y": 140,
+          "hit": "map-label",
+          "inMenu": false
+        }
+      ]
+    },
+    "overflowSettings": {
+      "client": 407,
+      "scroll": 412,
+      "overflow": "auto"
+    },
+    "themes": [
+      {
+        "dark": false,
+        "language": {
+          "outline": "rgb(17, 17, 17) none 3px",
+          "shadow": "none"
+        },
+        "slider": {
+          "track": "none",
+          "css": [
+            "@media (min-width: 600px) and (hover: hover) and (pointer: fine) {\n  .zoom-viewport { margin-right: 64px; }\n  .zoom-controls { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 48px; padding: 8px 0px; background: rgb(247, 247, 249); border: 1px solid rgb(200, 200, 206); border-radius: 16px; box-shadow: rgba(0, 0, 0, 0.067) 0px 2px 8px; }\n  .zoom-controls button { display: grid; place-items: center; width: 40px; height: 36px; border: 0px; background: transparent; color: rgb(85, 85, 85); font: 30px / 1 sans-serif; cursor: pointer; border-radius: 8px; }\n  .zoom-controls input { writing-mode: vertical-lr; direction: rtl; appearance: none; width: 28px; height: clamp(80px, 28vh, 240px); margin: 0px; background: transparent; cursor: pointer; touch-action: none; }\n  .zoom-controls input::-webkit-slider-runnable-track { width: 8px; border-radius: 8px; background: linear-gradient(to top,#c8b6ef 0%,#c8b6ef var(--zoom-fill),#dddde2 var(--zoom-fill),#dddde2 100%); }\n  .zoom-controls input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-left: -7px; border-radius: 50%; background: rgb(96, 96, 101); box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 4px; }\n  .zoom-controls :focus-visible { outline: rgb(166, 128, 222) solid 2px; outline-offset: 2px; }\n}",
+            ":root { --feedback-rgb: 166,128,222; --feedback-strength: .6; }",
+            "html[data-inverse=\"true\"] { --feedback-rgb: 255,190,128; background: rgb(0, 0, 0); }",
+            ".v83-purple-flash { position: fixed; z-index: 2147483647; pointer-events: none; box-sizing: border-box; background: rgba(var(--feedback-rgb),.18); border: 0px; border-radius: 50%; display: none; }"
+          ]
+        },
+        "links": [
+          {
+            "text": "国際音声学会公式PDF",
+            "color": "rgb(0, 0, 238)"
+          },
+          {
+            "text": "CC BY-SA 4.0",
+            "color": "rgb(0, 0, 238)"
+          }
+        ]
+      },
+      {
+        "dark": true,
+        "language": {
+          "outline": "rgb(238, 238, 238) none 3px",
+          "shadow": "none"
+        },
+        "slider": {
+          "track": "none",
+          "css": [
+            "@media (min-width: 600px) and (hover: hover) and (pointer: fine) {\n  .zoom-viewport { margin-right: 64px; }\n  .zoom-controls { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 48px; padding: 8px 0px; background: rgb(247, 247, 249); border: 1px solid rgb(200, 200, 206); border-radius: 16px; box-shadow: rgba(0, 0, 0, 0.067) 0px 2px 8px; }\n  .zoom-controls button { display: grid; place-items: center; width: 40px; height: 36px; border: 0px; background: transparent; color: rgb(85, 85, 85); font: 30px / 1 sans-serif; cursor: pointer; border-radius: 8px; }\n  .zoom-controls input { writing-mode: vertical-lr; direction: rtl; appearance: none; width: 28px; height: clamp(80px, 28vh, 240px); margin: 0px; background: transparent; cursor: pointer; touch-action: none; }\n  .zoom-controls input::-webkit-slider-runnable-track { width: 8px; border-radius: 8px; background: linear-gradient(to top,#c8b6ef 0%,#c8b6ef var(--zoom-fill),#dddde2 var(--zoom-fill),#dddde2 100%); }\n  .zoom-controls input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-left: -7px; border-radius: 50%; background: rgb(96, 96, 101); box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 4px; }\n  .zoom-controls :focus-visible { outline: rgb(166, 128, 222) solid 2px; outline-offset: 2px; }\n}",
+            ":root { --feedback-rgb: 166,128,222; --feedback-strength: .6; }",
+            "html[data-inverse=\"true\"] { --feedback-rgb: 255,190,128; background: rgb(0, 0, 0); }",
+            ".v83-purple-flash { position: fixed; z-index: 2147483647; pointer-events: none; box-sizing: border-box; background: rgba(var(--feedback-rgb),.18); border: 0px; border-radius: 50%; display: none; }"
+          ]
+        },
+        "links": [
+          {
+            "text": "国際音声学会公式PDF",
+            "color": "rgb(0, 0, 238)"
+          },
+          {
+            "text": "CC BY-SA 4.0",
+            "color": "rgb(0, 0, 238)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "width": 393,
+    "initial": {
+      "panel": {
+        "client": 120,
+        "scroll": 125,
+        "overflow": "auto"
+      },
+      "out": {
+        "client": 38,
+        "scroll": 38,
+        "overflow": "auto"
+      },
+      "header": {
+        "x": 7,
+        "y": 7,
+        "width": 379,
+        "height": 61.15625,
+        "top": 7,
+        "right": 386,
+        "bottom": 68.15625,
+        "left": 7
+      }
+    },
+    "links": [
+      {
+        "text": "国際音声学会公式PDF",
+        "href": "https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf",
+        "target": "_blank",
+        "rel": "noopener",
+        "color": "rgb(0, 0, 238)"
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "target": "",
+        "rel": "license",
+        "color": "rgb(0, 0, 238)"
+      },
+      {
+        "text": "IPA Unicode Keyboard by Weston Ruter",
+        "href": "https://github.com/westonruter/ipa-chart",
+        "target": "",
+        "rel": "",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "target": "",
+        "rel": "license",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "IPA charts in other languages",
+        "href": "https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_T/IPA_charts_T.html",
+        "target": "",
+        "rel": "",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "Japanese chart (Japanese version 2020; revised to 2015/2005; © 2026 IPA)",
+        "href": "https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf",
+        "target": "",
+        "rel": "",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "target": "",
+        "rel": "license",
+        "color": "rgb(0, 0, 0)"
+      }
+    ],
+    "vowel": {
+      "viewBox": null,
+      "paths": [
+        {
+          "id": "36",
+          "d": "M437.83861319212804 103.7358189120101 L335.4555106699676 103.7358189120101 L309.8247064089805 103.7358189120101 L207.8660087426707 103.7358189120101"
+        },
+        {
+          "id": "37",
+          "d": "M437.83861319212804 26.83893870951349 L155.96068567856892 26.83893870951349"
+        },
+        {
+          "id": "38",
+          "d": "M312.43043038518863 260.24434894277675 L437.8390193211768 260.24434894277675"
+        },
+        {
+          "id": "39",
+          "d": "M437.83861319212804 180.55918975669906 L361.2589197766356 180.55918975669906 L335.638268741865 180.55918975669906 L259.7205656756898 180.55918975669906"
+        },
+        {
+          "id": "40",
+          "d": "M296.8336534649411 26.833049838307883 L375.184069532595 260.24353668467944"
+        },
+        {
+          "id": "97",
+          "d": "M143.153 26.843 L300.6985805565223 260.2433336201551"
+        },
+        {
+          "id": "98",
+          "d": "M450.653 260.24434894277675 L450.653 26.844015322621743"
+        }
+      ],
+      "dots": [
+        {
+          "d": "M408.95700 328.64360 C408.95700 329.80560 408.01700 330.74560 406.85400 330.74560 C405.69300 330.74560 404.75000 329.80560 404.75000 328.64360 C404.75000 327.48260 405.69300 326.54260 406.85400 326.54260 C408.01700 326.54260 408.95700 327.48260 408.95700 328.64360",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M383.39450 290.77730 C383.39450 291.93830 382.45450 292.87930 381.29350 292.87930 C380.12950 292.87930 379.19050 291.93830 379.19050 290.77730 C379.19050 289.61630 380.12950 288.67630 381.29350 288.67630 C382.45450 288.67630 383.39450 289.61630 383.39450 290.77730",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M459.08010 290.77730 C459.08010 291.93830 458.13910 292.87930 456.97510 292.87930 C455.81210 292.87930 454.87210 291.93830 454.87210 290.77730 C454.87210 289.61630 455.81210 288.67630 456.97510 288.67630 C458.13910 288.67630 459.08010 289.61630 459.08010 290.77730",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 290.77730 C534.82520 291.93830 533.88420 292.87930 532.72320 292.87930 C531.55920 292.87930 530.62020 291.93830 530.62020 290.77730 C530.62020 289.61630 531.55920 288.67630 532.72320 288.67630 C533.88420 288.67630 534.82520 289.61630 534.82520 290.77730",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 328.64360 C534.82520 329.80560 533.88420 330.74560 532.72320 330.74560 C531.55920 330.74560 530.62020 329.80560 530.62020 328.64360 C530.62020 327.48260 531.55920 326.54260 532.72320 326.54260 C533.88420 326.54260 534.82520 327.48260 534.82520 328.64360",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 366.47750 C534.82520 367.64050 533.88420 368.58050 532.72320 368.58050 C531.55920 368.58050 530.62020 367.64050 530.62020 366.47750 C530.62020 365.31650 531.55920 364.37650 532.72320 364.37650 C533.88420 364.37650 534.82520 365.31650 534.82520 366.47750",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 405.71880 C534.82520 406.87780 533.88420 407.82080 532.72320 407.82080 C531.55920 407.82080 530.62020 406.87780 530.62020 405.71880 C530.62020 404.55780 531.55920 403.61680 532.72320 403.61680 C533.88420 403.61680 534.82520 404.55780 534.82520 405.71880",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M460.44920 405.71880 C460.44920 406.87780 459.50920 407.82080 458.34720 407.82080 C457.18320 407.82080 456.24420 406.87780 456.24420 405.71880 C456.24420 404.55780 457.18320 403.61680 458.34720 403.61680 C459.50920 403.61680 460.44920 404.55780 460.44920 405.71880",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M434.49410 366.47750 C434.49410 367.64050 433.55310 368.58050 432.39010 368.58050 C431.22710 368.58050 430.28610 367.64050 430.28610 366.47750 C430.28610 365.31650 431.22710 364.37650 432.39010 364.37650 C433.55310 364.37650 434.49410 365.31650 434.49410 366.47750",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M471.78710 328.64360 C471.78710 329.80560 470.84710 330.74560 469.68510 330.74560 C468.51910 330.74560 467.58210 329.80560 467.58210 328.64360 C467.58210 327.48260 468.51910 326.54260 469.68510 326.54260 C470.84710 326.54260 471.78710 327.48260 471.78710 328.64360",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M484.49510 366.47750 C484.49510 367.64050 483.55510 368.58050 482.39110 368.58050 C481.22910 368.58050 480.29110 367.64050 480.29110 366.47750 C480.29110 365.31650 481.22910 364.37650 482.39110 364.37650 C483.55510 364.37650 484.49510 365.31650 484.49510 366.47750",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        }
+      ]
+    },
+    "widthButtons": [
+      {
+        "delta": "-10",
+        "before": {
+          "x": 92,
+          "y": 616,
+          "width": 28,
+          "height": 32
+        },
+        "after": {
+          "x": 92,
+          "y": 616,
+          "width": 28,
+          "height": 32
+        },
+        "dx": 0,
+        "dy": 0
+      },
+      {
+        "delta": "10",
+        "before": {
+          "x": 274,
+          "y": 616,
+          "width": 28,
+          "height": 32
+        },
+        "after": {
+          "x": 284,
+          "y": 616,
+          "width": 28,
+          "height": 32
+        },
+        "dx": 10,
+        "dy": 0
+      }
+    ],
+    "panelOcclusion": {
+      "grip": {
+        "x": 71,
+        "y": 14,
+        "width": 279,
+        "height": 22,
+        "top": 14,
+        "right": 350,
+        "bottom": 36,
+        "left": 71
+      },
+      "header": {
+        "x": 7,
+        "y": 7,
+        "width": 379,
+        "height": 61.15625,
+        "top": 7,
+        "right": 386,
+        "bottom": 68.15625,
+        "left": 7
+      },
+      "hit": "inputPanelDrag",
+      "reachable": true,
+      "panelZ": "2147483647",
+      "headerZ": "2147483647",
+      "bounds": {
+        "scale": 1,
+        "x": 8,
+        "y": 8,
+        "w": 377,
+        "h": 828
+      }
+    },
+    "overflowSettings": {
+      "client": 381,
+      "scroll": 386,
+      "overflow": "auto"
+    },
+    "themes": [
+      {
+        "dark": false,
+        "slider": {
+          "track": "",
+          "css": [
+            "@media (min-width: 600px) and (hover: hover) and (pointer: fine) {\n  .zoom-viewport { margin-right: 64px; }\n  .zoom-controls { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 48px; padding: 8px 0px; background: rgb(247, 247, 249); border: 1px solid rgb(200, 200, 206); border-radius: 16px; box-shadow: rgba(0, 0, 0, 0.067) 0px 2px 8px; }\n  .zoom-controls button { display: grid; place-items: center; width: 40px; height: 36px; border: 0px; background: none; color: rgb(85, 85, 85); font-style: normal; font-variant-caps: normal; font-weight: normal; font-width: normal; font-size: 30px; line-height: 1; font-family: sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; cursor: pointer; border-radius: 8px; }\n  .zoom-controls input { writing-mode: vertical-lr; direction: rtl; appearance: none; width: 28px; height: clamp(80px, 28vh, 240px); margin: 0px; background: none; cursor: pointer; touch-action: none; }\n  .zoom-controls input::-webkit-slider-runnable-track { width: 8px; border-radius: 8px; background: linear-gradient(to top,#c8b6ef 0%,#c8b6ef var(--zoom-fill),#dddde2 var(--zoom-fill),#dddde2 100%); }\n  .zoom-controls input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-left: -7px; border-radius: 50%; background: rgb(96, 96, 101); box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 4px; }\n  .zoom-controls :focus-visible { outline: 2px solid rgb(166, 128, 222); outline-offset: 2px; }\n}",
+            ":root { --feedback-rgb: 166,128,222; --feedback-strength: .6; }",
+            "html[data-inverse=\"true\"] { --feedback-rgb: 255,190,128; background: rgb(0, 0, 0); }",
+            ".v83-purple-flash { position: fixed; z-index: 2147483647; pointer-events: none; box-sizing: border-box; background: rgba(var(--feedback-rgb),.18); border: 0px; border-radius: 50%; display: none; }"
+          ]
+        },
+        "links": [
+          {
+            "text": "国際音声学会公式PDF",
+            "color": "rgb(0, 0, 238)"
+          },
+          {
+            "text": "CC BY-SA 4.0",
+            "color": "rgb(0, 0, 238)"
+          }
+        ]
+      },
+      {
+        "dark": true,
+        "slider": {
+          "track": "",
+          "css": [
+            "@media (min-width: 600px) and (hover: hover) and (pointer: fine) {\n  .zoom-viewport { margin-right: 64px; }\n  .zoom-controls { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 48px; padding: 8px 0px; background: rgb(247, 247, 249); border: 1px solid rgb(200, 200, 206); border-radius: 16px; box-shadow: rgba(0, 0, 0, 0.067) 0px 2px 8px; }\n  .zoom-controls button { display: grid; place-items: center; width: 40px; height: 36px; border: 0px; background: none; color: rgb(85, 85, 85); font-style: normal; font-variant-caps: normal; font-weight: normal; font-width: normal; font-size: 30px; line-height: 1; font-family: sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; cursor: pointer; border-radius: 8px; }\n  .zoom-controls input { writing-mode: vertical-lr; direction: rtl; appearance: none; width: 28px; height: clamp(80px, 28vh, 240px); margin: 0px; background: none; cursor: pointer; touch-action: none; }\n  .zoom-controls input::-webkit-slider-runnable-track { width: 8px; border-radius: 8px; background: linear-gradient(to top,#c8b6ef 0%,#c8b6ef var(--zoom-fill),#dddde2 var(--zoom-fill),#dddde2 100%); }\n  .zoom-controls input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-left: -7px; border-radius: 50%; background: rgb(96, 96, 101); box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 4px; }\n  .zoom-controls :focus-visible { outline: 2px solid rgb(166, 128, 222); outline-offset: 2px; }\n}",
+            ":root { --feedback-rgb: 166,128,222; --feedback-strength: .6; }",
+            "html[data-inverse=\"true\"] { --feedback-rgb: 255,190,128; background: rgb(0, 0, 0); }",
+            ".v83-purple-flash { position: fixed; z-index: 2147483647; pointer-events: none; box-sizing: border-box; background: rgba(var(--feedback-rgb),.18); border: 0px; border-radius: 50%; display: none; }"
+          ]
+        },
+        "links": [
+          {
+            "text": "国際音声学会公式PDF",
+            "color": "rgb(0, 0, 238)"
+          },
+          {
+            "text": "CC BY-SA 4.0",
+            "color": "rgb(0, 0, 238)"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "initial": {
+      "panel": {
+        "client": 143,
+        "scroll": 148,
+        "overflow": "auto"
+      },
+      "out": {
+        "client": 53,
+        "scroll": 53,
+        "overflow": "auto"
+      },
+      "header": {
+        "x": 10,
+        "y": 10,
+        "width": 1260,
+        "height": 61.15625,
+        "top": 10,
+        "right": 1270,
+        "bottom": 71.15625,
+        "left": 10
+      }
+    },
+    "links": [
+      {
+        "text": "国際音声学会公式PDF",
+        "href": "https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf",
+        "target": "_blank",
+        "rel": "noopener",
+        "color": "rgb(0, 0, 238)"
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "target": "",
+        "rel": "license",
+        "color": "rgb(0, 0, 238)"
+      },
+      {
+        "text": "IPA Unicode Keyboard by Weston Ruter",
+        "href": "https://github.com/westonruter/ipa-chart",
+        "target": "",
+        "rel": "",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "target": "",
+        "rel": "license",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "IPA charts in other languages",
+        "href": "https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_T/IPA_charts_T.html",
+        "target": "",
+        "rel": "",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "Japanese chart (Japanese version 2020; revised to 2015/2005; © 2026 IPA)",
+        "href": "https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf",
+        "target": "",
+        "rel": "",
+        "color": "rgb(0, 0, 0)"
+      },
+      {
+        "text": "CC BY-SA 4.0",
+        "href": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "target": "",
+        "rel": "license",
+        "color": "rgb(0, 0, 0)"
+      }
+    ],
+    "vowel": {
+      "viewBox": null,
+      "paths": [
+        {
+          "id": "36",
+          "d": "M418.7189669323922 103.7358189120101 L354.9299670032878 103.7358189120101 M294.2633053822938 103.7358189120101 L227.6592318043112 103.7358189120101"
+        },
+        {
+          "id": "37",
+          "d": "M413.23488246834023 26.83893870951349 L330.37954845166763 26.83893870951349 M301.99865237829266 26.83893870951349 L293.3306341321477 26.83893870951349 M273.57742556479445 26.83893870951349 L175.74406258008315 26.83893870951349"
+        },
+        {
+          "id": "38",
+          "d": "M338.1786056869826 260.24434894277675 L420.34324063576173 260.24434894277675"
+        },
+        {
+          "id": "39",
+          "d": "M424.70267459393534 180.55918975669906 L379.18340317845696 180.55918975669906 M321.89211367217763 180.55918975669906 L285.3089324257361 180.55918975669906"
+        },
+        {
+          "id": "40",
+          "d": "M296.8336534649411 26.833049838307883 L331.2962122775214 129.49903470647158 M340.03464945916926 155.5313518173809 L357.0847037135076 206.32446389001905 M366.0964129550718 233.17087450225077 L375.184069532595 260.24353668467944"
+        },
+        {
+          "id": "97",
+          "d": "M143.153 26.843 L300.6985805565223 260.2433336201551"
+        },
+        {
+          "id": "98",
+          "d": "M450.653 260.24434894277675 L450.653 26.844015322621743"
+        }
+      ],
+      "dots": [
+        {
+          "d": "M408.95700 328.64360 C408.95700 329.80560 408.01700 330.74560 406.85400 330.74560 C405.69300 330.74560 404.75000 329.80560 404.75000 328.64360 C404.75000 327.48260 405.69300 326.54260 406.85400 326.54260 C408.01700 326.54260 408.95700 327.48260 408.95700 328.64360",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M383.39450 290.77730 C383.39450 291.93830 382.45450 292.87930 381.29350 292.87930 C380.12950 292.87930 379.19050 291.93830 379.19050 290.77730 C379.19050 289.61630 380.12950 288.67630 381.29350 288.67630 C382.45450 288.67630 383.39450 289.61630 383.39450 290.77730",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M459.08010 290.77730 C459.08010 291.93830 458.13910 292.87930 456.97510 292.87930 C455.81210 292.87930 454.87210 291.93830 454.87210 290.77730 C454.87210 289.61630 455.81210 288.67630 456.97510 288.67630 C458.13910 288.67630 459.08010 289.61630 459.08010 290.77730",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 290.77730 C534.82520 291.93830 533.88420 292.87930 532.72320 292.87930 C531.55920 292.87930 530.62020 291.93830 530.62020 290.77730 C530.62020 289.61630 531.55920 288.67630 532.72320 288.67630 C533.88420 288.67630 534.82520 289.61630 534.82520 290.77730",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 328.64360 C534.82520 329.80560 533.88420 330.74560 532.72320 330.74560 C531.55920 330.74560 530.62020 329.80560 530.62020 328.64360 C530.62020 327.48260 531.55920 326.54260 532.72320 326.54260 C533.88420 326.54260 534.82520 327.48260 534.82520 328.64360",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 366.47750 C534.82520 367.64050 533.88420 368.58050 532.72320 368.58050 C531.55920 368.58050 530.62020 367.64050 530.62020 366.47750 C530.62020 365.31650 531.55920 364.37650 532.72320 364.37650 C533.88420 364.37650 534.82520 365.31650 534.82520 366.47750",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M534.82520 405.71880 C534.82520 406.87780 533.88420 407.82080 532.72320 407.82080 C531.55920 407.82080 530.62020 406.87780 530.62020 405.71880 C530.62020 404.55780 531.55920 403.61680 532.72320 403.61680 C533.88420 403.61680 534.82520 404.55780 534.82520 405.71880",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M460.44920 405.71880 C460.44920 406.87780 459.50920 407.82080 458.34720 407.82080 C457.18320 407.82080 456.24420 406.87780 456.24420 405.71880 C456.24420 404.55780 457.18320 403.61680 458.34720 403.61680 C459.50920 403.61680 460.44920 404.55780 460.44920 405.71880",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M434.49410 366.47750 C434.49410 367.64050 433.55310 368.58050 432.39010 368.58050 C431.22710 368.58050 430.28610 367.64050 430.28610 366.47750 C430.28610 365.31650 431.22710 364.37650 432.39010 364.37650 C433.55310 364.37650 434.49410 365.31650 434.49410 366.47750",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M471.78710 328.64360 C471.78710 329.80560 470.84710 330.74560 469.68510 330.74560 C468.51910 330.74560 467.58210 329.80560 467.58210 328.64360 C467.58210 327.48260 468.51910 326.54260 469.68510 326.54260 C470.84710 326.54260 471.78710 327.48260 471.78710 328.64360",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        },
+        {
+          "d": "M484.49510 366.47750 C484.49510 367.64050 483.55510 368.58050 482.39110 368.58050 C481.22910 368.58050 480.29110 367.64050 480.29110 366.47750 C480.29110 365.31650 481.22910 364.37650 482.39110 364.37650 C483.55510 364.37650 484.49510 365.31650 484.49510 366.47750",
+          "transform": "translate(143.153 26.843) scale(2.0306452433043187) translate(-381.2939 -290.7793)"
+        }
+      ]
+    },
+    "widthButtons": [
+      {
+        "delta": "-10",
+        "before": {
+          "x": 919,
+          "y": 296,
+          "width": 28,
+          "height": 32
+        },
+        "after": {
+          "x": 929,
+          "y": 296,
+          "width": 28,
+          "height": 32
+        },
+        "dx": 10,
+        "dy": 0
+      },
+      {
+        "delta": "10",
+        "before": {
+          "x": 1225,
+          "y": 296,
+          "width": 28,
+          "height": 32
+        },
+        "after": {
+          "x": 1225,
+          "y": 296,
+          "width": 28,
+          "height": 32
+        },
+        "dx": 0,
+        "dy": 0
+      }
+    ],
+    "panelOcclusion": {
+      "grip": {
+        "x": 197,
+        "y": 15,
+        "width": 395,
+        "height": 24,
+        "top": 15,
+        "right": 592,
+        "bottom": 39,
+        "left": 197
+      },
+      "header": {
+        "x": 10,
+        "y": 10,
+        "width": 1260,
+        "height": 61.15625,
+        "top": 10,
+        "right": 1270,
+        "bottom": 71.15625,
+        "left": 10
+      },
+      "hit": "app-header chart-expanded",
+      "reachable": false,
+      "panelZ": "2147483646",
+      "headerZ": "2147483647",
+      "bounds": {
+        "scale": 1,
+        "x": 8,
+        "y": 8,
+        "w": 1200,
+        "h": 704
+      }
+    },
+    "languageOcclusion": {
+      "rect": {
+        "x": 974,
+        "y": 68.078125,
+        "width": 200,
+        "height": 189.96875,
+        "top": 68.078125,
+        "right": 1174,
+        "bottom": 258.046875,
+        "left": 974
+      },
+      "z": "2147483647",
+      "points": [
+        {
+          "y": 20,
+          "hit": "map-title",
+          "inMenu": false
+        },
+        {
+          "y": 60,
+          "hit": "zoomMapWindow",
+          "inMenu": false
+        },
+        {
+          "y": 100,
+          "hit": "map-label",
+          "inMenu": false
+        },
+        {
+          "y": 140,
+          "hit": "map-label",
+          "inMenu": false
+        }
+      ]
+    },
+    "overflowSettings": {
+      "client": 407,
+      "scroll": 412,
+      "overflow": "auto"
+    },
+    "themes": [
+      {
+        "dark": false,
+        "language": {
+          "outline": "3px none rgb(17, 17, 17)",
+          "shadow": "none"
+        },
+        "slider": {
+          "track": "",
+          "css": [
+            "@media (min-width: 600px) and (hover: hover) and (pointer: fine) {\n  .zoom-viewport { margin-right: 64px; }\n  .zoom-controls { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 48px; padding: 8px 0px; background: rgb(247, 247, 249); border: 1px solid rgb(200, 200, 206); border-radius: 16px; box-shadow: rgba(0, 0, 0, 0.067) 0px 2px 8px; }\n  .zoom-controls button { display: grid; place-items: center; width: 40px; height: 36px; border: 0px; background: none; color: rgb(85, 85, 85); font-style: normal; font-variant-caps: normal; font-weight: normal; font-width: normal; font-size: 30px; line-height: 1; font-family: sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; cursor: pointer; border-radius: 8px; }\n  .zoom-controls input { writing-mode: vertical-lr; direction: rtl; appearance: none; width: 28px; height: clamp(80px, 28vh, 240px); margin: 0px; background: none; cursor: pointer; touch-action: none; }\n  .zoom-controls input::-webkit-slider-runnable-track { width: 8px; border-radius: 8px; background: linear-gradient(to top,#c8b6ef 0%,#c8b6ef var(--zoom-fill),#dddde2 var(--zoom-fill),#dddde2 100%); }\n  .zoom-controls input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-left: -7px; border-radius: 50%; background: rgb(96, 96, 101); box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 4px; }\n  .zoom-controls :focus-visible { outline: 2px solid rgb(166, 128, 222); outline-offset: 2px; }\n}",
+            ":root { --feedback-rgb: 166,128,222; --feedback-strength: .6; }",
+            "html[data-inverse=\"true\"] { --feedback-rgb: 255,190,128; background: rgb(0, 0, 0); }",
+            ".v83-purple-flash { position: fixed; z-index: 2147483647; pointer-events: none; box-sizing: border-box; background: rgba(var(--feedback-rgb),.18); border: 0px; border-radius: 50%; display: none; }"
+          ]
+        },
+        "links": [
+          {
+            "text": "国際音声学会公式PDF",
+            "color": "rgb(0, 0, 238)"
+          },
+          {
+            "text": "CC BY-SA 4.0",
+            "color": "rgb(0, 0, 238)"
+          }
+        ]
+      },
+      {
+        "dark": true,
+        "language": {
+          "outline": "3px none rgb(238, 238, 238)",
+          "shadow": "none"
+        },
+        "slider": {
+          "track": "",
+          "css": [
+            "@media (min-width: 600px) and (hover: hover) and (pointer: fine) {\n  .zoom-viewport { margin-right: 64px; }\n  .zoom-controls { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); z-index: 5; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 48px; padding: 8px 0px; background: rgb(247, 247, 249); border: 1px solid rgb(200, 200, 206); border-radius: 16px; box-shadow: rgba(0, 0, 0, 0.067) 0px 2px 8px; }\n  .zoom-controls button { display: grid; place-items: center; width: 40px; height: 36px; border: 0px; background: none; color: rgb(85, 85, 85); font-style: normal; font-variant-caps: normal; font-weight: normal; font-width: normal; font-size: 30px; line-height: 1; font-family: sans-serif; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; cursor: pointer; border-radius: 8px; }\n  .zoom-controls input { writing-mode: vertical-lr; direction: rtl; appearance: none; width: 28px; height: clamp(80px, 28vh, 240px); margin: 0px; background: none; cursor: pointer; touch-action: none; }\n  .zoom-controls input::-webkit-slider-runnable-track { width: 8px; border-radius: 8px; background: linear-gradient(to top,#c8b6ef 0%,#c8b6ef var(--zoom-fill),#dddde2 var(--zoom-fill),#dddde2 100%); }\n  .zoom-controls input::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-left: -7px; border-radius: 50%; background: rgb(96, 96, 101); box-shadow: rgba(0, 0, 0, 0.2) 0px 1px 4px; }\n  .zoom-controls :focus-visible { outline: 2px solid rgb(166, 128, 222); outline-offset: 2px; }\n}",
+            ":root { --feedback-rgb: 166,128,222; --feedback-strength: .6; }",
+            "html[data-inverse=\"true\"] { --feedback-rgb: 255,190,128; background: rgb(0, 0, 0); }",
+            ".v83-purple-flash { position: fixed; z-index: 2147483647; pointer-events: none; box-sizing: border-box; background: rgba(var(--feedback-rgb),.18); border: 0px; border-radius: 50%; display: none; }"
+          ]
+        },
+        "links": [
+          {
+            "text": "国際音声学会公式PDF",
+            "color": "rgb(0, 0, 238)"
+          },
+          {
+            "text": "CC BY-SA 4.0",
+            "color": "rgb(0, 0, 238)"
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1356,6 +1356,8 @@ function apply(){
 slider.addEventListener('input',()=>{strength=Number(slider.value);try{localStorage.setItem(key,String(strength));}catch(e){}apply();});
 frame.addEventListener('load',apply);document.getElementById('contrastToggle').addEventListener('click',apply);apply();window.esaI18n.ready.then(apply);
 window.addEventListener('esa-panel-position',positionPreview);document.getElementById('floatingEditor').addEventListener('scroll',positionPreview,{passive:true});document.getElementById('settingsToggle').addEventListener('click',positionPreview);
+function hideClosedPreview(){if(document.getElementById('settingsPanel').hidden)preview.style.display='none';}
+document.addEventListener('pointerdown',hideClosedPreview);document.addEventListener('keydown',e=>{if(e.key==='Escape')hideClosedPreview();});
 })();
 </script>
 <script id="panel-anchored-notice">

@@ -1,0 +1,31 @@
+name: Verify compact glow preview (no deployment)
+on:
+  push:
+    branches: [fix/glow-preview-size-20261203]
+permissions:
+  contents: read
+env:
+  WEBKIT_SKIA_ENABLE_CPU_RENDERING: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.61.1
+      - run: npx playwright install chromium webkit --with-deps
+      - name: Confirm actual chart glow unchanged and serve candidate
+        run: |
+          git diff --exit-code 048bd77b000e6b57be3fa54c724328d0ecf04e3a HEAD -- chart.html
+          nohup python3 qa/server.py >/tmp/compact-glow-http.log 2>&1 &
+      - run: node qa/dec2-stage3.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact-glow-preview-evidence
+          path: qa-production/

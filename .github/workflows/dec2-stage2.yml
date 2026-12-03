@@ -1,0 +1,47 @@
+name: December 2 stage 2 verification (no deployment)
+on:
+  push:
+    branches: [fix/dec2-stage2-20261202]
+permissions:
+  contents: read
+env:
+  WEBKIT_SKIA_ENABLE_CPU_RENDERING: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [ui, geometry]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.61.1 pngjs@7.0.0
+      - run: npx playwright install chromium webkit --with-deps
+      - name: Serve candidate and production baseline
+        run: |
+          nohup python3 qa/server.py >/tmp/dec2-stage2-http.log 2>&1 &
+          mkdir -p /tmp/dec2-reference
+          git archive 92069d07617dffb59c5485de31431c0457c96268 | tar -x -C /tmp/dec2-reference
+          nohup python3 -m http.server 8771 --bind 127.0.0.1 --directory /tmp/dec2-reference >/tmp/dec2-reference.log 2>&1 &
+      - name: UI regression
+        if: matrix.suite == 'ui'
+        run: |
+          node qa/dec2-stage2.cjs
+          node qa/editor-gestures.cjs
+          node qa/dialog-colors.cjs
+      - name: Exact source geometry and rendering regression
+        if: matrix.suite == 'geometry'
+        run: |
+          node qa/vowel-equivalence.cjs
+          node qa/phase2-chart.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dec2-stage2-${{ matrix.suite }}
+          path: qa-production/

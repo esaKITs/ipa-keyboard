@@ -682,10 +682,10 @@ body{padding:8px!important;overflow-x:hidden!important}
  .zoom-controls{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;width:48px;padding:8px 0;background:#f7f7f9;border:1px solid #c8c8ce;border-radius:16px;box-shadow:0 2px 8px #0001}
  .zoom-controls button{display:grid;place-items:center;width:40px;height:36px;border:0;background:transparent;color:#555;font:30px/1 sans-serif;cursor:pointer;border-radius:8px}
  .zoom-controls input{writing-mode:vertical-lr;direction:rtl;appearance:none;width:28px;height:clamp(80px,28vh,240px);margin:0;background:transparent;cursor:pointer;touch-action:none}
- .zoom-controls input::-webkit-slider-runnable-track{width:8px;border-radius:8px;background:linear-gradient(to top,#c8b6ef 0%,#c8b6ef var(--zoom-fill),#dddde2 var(--zoom-fill),#dddde2 100%)}
+ .zoom-controls input::-webkit-slider-runnable-track{width:8px;border-radius:8px;background:linear-gradient(to top,var(--zoom-track-active) 0%,var(--zoom-track-active) var(--zoom-fill),#dddde2 var(--zoom-fill),#dddde2 100%)}
  .zoom-controls input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-left:-7px;border-radius:50%;background:#606065;box-shadow:0 1px 4px #0003}
  .zoom-controls input::-moz-range-track{width:8px;border-radius:8px;background:#dddde2}
- .zoom-controls input::-moz-range-progress{width:8px;background:#c8b6ef}
+ .zoom-controls input::-moz-range-progress{width:8px;background:var(--zoom-track-active)}
  .zoom-controls input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#606065}
  .zoom-controls :focus-visible{outline:2px solid #a680de;outline-offset:2px}
 }
@@ -906,8 +906,25 @@ html[data-inverse="true"] .zoom-minimap .map-heading{background:#faf9f7;border-b
 html[data-inverse="true"] .zoom-minimap .map-canvas,html[data-inverse="true"] .zoom-minimap .map-region{background:#f1eee9;border-color:#cbc5bd}
 html[data-inverse="true"] .zoom-minimap .map-window{border-color:#68421c;background:rgba(104,66,28,.10)}
 html[data-inverse="true"] .zoom-minimap .map-window-resize::after{border-color:#68421c;background:#faf9f7}
+html[data-inverse="true"] .zoom-minimap button:focus-visible{outline-color:#68421c}
 @media(max-width:580px){.zoom-minimap{--map-label-size:9px;width:184px;height:204px}}
-</style><script>if(parent!==window)document.documentElement.classList.add("is-embedded-chart");</script><script src="ipa-fonts.js"></script><script src="i18n.js"></script></head><body><div class="chart-tool-row"><button type="button" id="chartZoomOpen" aria-haspopup="dialog" aria-controls="chartZoomDialog" data-i18n-key="⛶ 拡大表示">⛶ 拡大表示</button></div><div id="chartScaleShell"><div id="chartScaleContent"><div id="chart"><h1 id="title"><span class="chart-title-main">国際音声記号 </span></h1><div id="pulmonicConsonants">
+</style><script>if(parent!==window)document.documentElement.classList.add("is-embedded-chart");</script><script src="ipa-fonts.js"></script><script src="i18n.js"></script><style id="dec2-stage4-information-theme">
+:root{--chart-link:#6c4b98;--chart-accent:#9879d3;--zoom-track-active:#c8b6ef}
+html[data-inverse="true"]{--chart-link:#68421c;--chart-accent:#68421c;--zoom-track-active:#68421c}
+#chartInformation{--info-compensation:1;font:10px/1.3 'Noto Sans JP Local',sans-serif;color:#555;overflow-wrap:anywhere}
+#chartInformation p{margin:calc(4px * var(--info-compensation)) 0}
+#chartInformation summary{cursor:pointer}
+#chartInformation h3{font-size:1em;line-height:1.3;margin:.65em 0 .33em}
+#chartInformation .license-details{font:inherit}
+#chartInformation .mit-license{font:inherit;white-space:pre-wrap;margin:4px 0;overflow-wrap:anywhere}
+#chartInformation a:link,#chartInformation a:visited,#chartInformation a:hover,#chartInformation a:active{color:var(--chart-link);text-decoration:underline}
+#chartInformation a:focus-visible,#chartInformation summary:focus-visible{outline:2px solid var(--chart-accent);outline-offset:2px}
+#zoomSourceFooter #chartInformation{font-size:var(--zoom-information-size,10px);width:100%;max-width:100%;--info-compensation:1!important;margin:4px 0}
+.v83-ipa-key:focus-visible{outline-color:var(--chart-accent)!important}
+.zoom-controls :focus-visible,.zoom-minimap button:focus-visible{outline-color:var(--chart-accent)}
+.chart-tool-row #chartZoomOpen:focus-visible,.zoom-toolbar button:focus-visible,.zoom-minimap:focus-visible{outline-color:var(--chart-accent)}
+.zoom-toolbar input[type=range]{accent-color:var(--chart-accent)}
+</style></head><body><div class="chart-tool-row"><button type="button" id="chartZoomOpen" aria-haspopup="dialog" aria-controls="chartZoomDialog" data-i18n-key="⛶ 拡大表示">⛶ 拡大表示</button></div><div id="chartScaleShell"><div id="chartScaleContent"><div id="chart"><h1 id="title"><span class="chart-title-main">国際音声記号 </span></h1><div id="pulmonicConsonants">
 		<h2>子音（肺気流）</h2>
 		<table>
 			<!--<caption>記号が対になっている場合、右側は有声子音を表す。灰色の部分は調音が不可能と考えられる箇所を示す。</caption>-->
@@ -1653,13 +1670,30 @@ Update this chart to correspond to: http://upload.wikimedia.org/wikipedia/en/1/1
 				</tr>
 			</tbody>
 		</table>
-		</div></div></div></div><p class="source-note chart-reference">IPA Chart <span id="appVersion" aria-label="バージョン0.2.98">0.2.98</span> · <span id="alphabetRevision" data-i18n-key="（IPA 2015/2005改訂・2026年公開の日本語版資料に準拠）">（IPA 2015/2005改訂・2026年公開の日本語版資料に準拠）</span></p><p class="source-note" data-i18n-key="制作・編集：江崎哲也（山梨大学／esaKITs） / Tetsuya Esaki (University of Yamanashi)。© 2026 T. Esaki (esaKITs)。">制作・編集：江崎哲也（山梨大学／esaKITs） / Tetsuya Esaki (University of Yamanashi)。© 2026 T. Esaki (esaKITs)。</p><p class="source-note" data-i18n-key="本チャートは、Weston Ruter氏がMIT Licenseのもとで公開したIPA Chartの配置を基に制作しました。その先駆的な取り組みと、成果を広く公開されたことに深く感謝いたします。">本チャートは、Weston Ruter氏がMIT Licenseのもとで公開したIPA Chartの配置を基に制作しました。その先駆的な取り組みと、成果を広く公開されたことに深く感謝いたします。</p><p class="source-note" data-i18n-template="日本語表記は、国際音声学会（IPA）の公式日本語版（Japanese version 2020、© 2026 International Phonetic Association）を参照しました。資料：{資料リンク}（IPA Chart revised to 2015/2005）。">日本語表記は、国際音声学会（IPA）の公式日本語版（Japanese version 2020、© 2026 International Phonetic Association）を参照しました。資料：<a data-i18n-token="{資料リンク}" data-i18n-key="国際音声学会公式PDF" href="https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf" target="_blank" rel="noopener">国際音声学会公式PDF</a>（IPA Chart revised to 2015/2005）。</p><p class="source-note" data-i18n-key="母音四辺形は、IPA公式PDFからベクター座標を抽出し、輪郭線・交点・各母音記号の位置関係を計測したうえで再構成しました。">母音四辺形は、IPA公式PDFからベクター座標を抽出し、輪郭線・交点・各母音記号の位置関係を計測したうえで再構成しました。</p><p class="source-note license-summary">IPA chart and adaptations: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>.</p><details id="creditsLicenses"><summary data-i18n-key="クレジットとライセンス">クレジットとライセンス</summary><div class="license-details" lang="en" dir="ltr">
+		</div></div></div></div><section id="chartInformation" class="source-note" aria-label="Chart information">
+<p class="chart-reference">IPA Chart <span id="appVersion" aria-label="バージョン0.2.98">0.2.98</span> · <span data-i18n-key="（IPA 2015/2005改訂・2026年公開の日本語版資料に準拠）" id="alphabetRevision">（IPA 2015/2005改訂・2026年公開の日本語版資料に準拠）</span></p>
+<p data-i18n-key="制作・編集：江崎哲也（山梨大学／esaKITs） / Tetsuya Esaki (University of Yamanashi)">制作・編集：江崎哲也（山梨大学／esaKITs） / Tetsuya Esaki (University of Yamanashi)</p>
+<p lang="en" dir="ltr">© 2026 T. Esaki (esaKITs).</p>
+<p data-i18n-key="Original IPA chart © 2026 International Phonetic Association.">Original IPA chart © 2026 International Phonetic Association.</p>
+<p data-i18n-template="IPAチャートと翻案：{ライセンスリンク}.">IPAチャートと翻案：<a data-i18n-token="{ライセンスリンク}" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</p>
+<details id="creditsLicenses"><summary data-i18n-key="詳細情報">詳細情報</summary><div class="localized-details">
+<h3 data-i18n-key="制作経緯・謝辞">制作経緯・謝辞</h3>
+<p data-i18n-template="本チャートは、Weston Ruter氏がMIT Licenseのもとで公開した{原作リンク}のチャート配置を基に制作しました。その先駆的な取り組みと、成果を広く公開されたことに深く感謝いたします。">本チャートは、Weston Ruter氏がMIT Licenseのもとで公開した<a data-i18n-token="{原作リンク}" href="https://github.com/westonruter/ipa-chart" rel="noopener noreferrer" target="_blank">IPA Unicode Keyboard</a>のチャート配置を基に制作しました。その先駆的な取り組みと、成果を広く公開されたことに深く感謝いたします。</p>
+<h3 data-i18n-key="参照資料">参照資料</h3>
+<p data-i18n-key="日本語表記は、国際音声学会（IPA）の公式日本語版（Japanese version 2020、© 2026 International Phonetic Association）を参照しました。">日本語表記は、国際音声学会（IPA）の公式日本語版（Japanese version 2020、© 2026 International Phonetic Association）を参照しました。</p>
+<p><a data-i18n-key="国際音声学会公式PDF" href="https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf" rel="noopener noreferrer" target="_blank">国際音声学会公式PDF</a> (IPA Chart revised to 2015/2005)</p>
+<p><a data-i18n-key="各言語のIPAチャート" href="https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_T/IPA_charts_T.html" rel="noopener noreferrer" target="_blank">各言語のIPAチャート</a></p>
+<p data-i18n-key="参照日：2026年11月16日">参照日：2026年11月16日</p>
+<h3 data-i18n-key="チャートの再構成・編集">チャートの再構成・編集</h3>
+<p data-i18n-key="母音四辺形は、IPA公式PDFからベクター座標を抽出し、輪郭線・交点・各母音記号の位置関係を計測したうえで再構成しました。また、レイアウト、文字配置、多言語表記の追加・編集を行いました。">母音四辺形は、IPA公式PDFからベクター座標を抽出し、輪郭線・交点・各母音記号の位置関係を計測したうえで再構成しました。また、レイアウト、文字配置、多言語表記の追加・編集を行いました。</p>
+</div><div class="license-details" lang="en" dir="ltr"><h3>Copyright and Licenses</h3>
 <p>esaKITs — Enhanced Smart AI Kits<br>© 2026 Tetsuya Esaki / esaKITs</p>
-<p>Based on the <a href="https://github.com/westonruter/ipa-chart">IPA Unicode Keyboard by Weston Ruter</a> (MIT License). The software portions and their modifications are provided under the MIT License below; the chart content and fonts have the separate licenses stated here.</p>
-<p>IPA chart adapted from materials © 2026 International Phonetic Association, available under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Sources: <a href="https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_T/IPA_charts_T.html">IPA charts in other languages</a> and <a href="https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf">Japanese chart (Japanese version 2020; revised to 2015/2005; © 2026 IPA)</a>. Accessed 16 November 2026.</p>
-<p id="chartLicenseScope">The adapted chart content, including the reconstructed vowel diagram, chart layout adjustments, and translations or edits contributed by Tetsuya Esaki / esaKITs, is also licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Changes: reconstructed vowel geometry from PDF coordinates; adjusted layout and typography; added or edited multilingual labels. No endorsement by the International Phonetic Association is implied. See the linked license for its warranty disclaimer and terms.</p>
-<p>Bundled fonts are distributed under the SIL Open Font License 1.1: <a href="fonts/OFL-DoulosSIL.txt">Doulos SIL</a>, <a href="fonts/OFL-Andika.txt">Andika</a>, and <a href="fonts/OFL-NotoSansJP.txt">Noto Sans JP</a>.</p>
-<p><a href="CREDITS.md">Credits and license scope</a> · <a href="LICENSE-MIT.txt">MIT License</a></p></div><pre style="white-space:pre-wrap">MIT License
+<p>Based on the <a href="https://github.com/westonruter/ipa-chart" rel="noopener noreferrer" target="_blank">IPA Unicode Keyboard by Weston Ruter</a> (MIT License). The software portions and their modifications are provided under the MIT License below; the chart content and fonts have the separate licenses stated here.</p>
+<p>IPA chart adapted from materials © 2026 International Phonetic Association, available under <a rel="license noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>. Sources: <a href="https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_T/IPA_charts_T.html" rel="noopener noreferrer" target="_blank">IPA charts in other languages</a> and <a href="https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf" rel="noopener noreferrer" target="_blank">Japanese chart (Japanese version 2020; revised to 2015/2005; © 2026 IPA)</a>. Accessed 16 November 2026.</p>
+<p id="chartLicenseScope">The adapted chart content, including the reconstructed vowel diagram, chart layout adjustments, and translations or edits contributed by Tetsuya Esaki / esaKITs, is also licensed under <a rel="license noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>. Changes: reconstructed vowel geometry from PDF coordinates; adjusted layout and typography; added or edited multilingual labels. No endorsement by the International Phonetic Association is implied. See the linked license for its warranty disclaimer and terms.</p>
+<p>Bundled fonts are distributed under the SIL Open Font License 1.1: <a href="fonts/OFL-DoulosSIL.txt" rel="noopener noreferrer" target="_blank">Doulos SIL</a>, <a href="fonts/OFL-Andika.txt" rel="noopener noreferrer" target="_blank">Andika</a>, and <a href="fonts/OFL-NotoSansJP.txt" rel="noopener noreferrer" target="_blank">Noto Sans JP</a>.</p>
+<p>Toolbar icons: Lucide Icons and Contributors (ISC License), including Feather-derived icons by Cole Bemis (MIT License). <a href="third_party/lucide/LICENSE" rel="noopener noreferrer" target="_blank">Lucide license notices</a> · <a href="third_party/lucide/SOURCE.md" rel="noopener noreferrer" target="_blank">Pinned icon source</a>.</p>
+<p><a href="CREDITS.md" rel="noopener noreferrer" target="_blank">Credits and license scope</a> · <a href="LICENSE-MIT.txt" rel="noopener noreferrer" target="_blank">MIT License</a></p></div><pre class="mit-license" lang="en" dir="ltr" style="white-space:pre-wrap">MIT License
 
 Copyright (c) 2004-2006 Weston Ruter
 Copyright (c) 2026 Tetsuya Esaki / esaKITs (software modifications)
@@ -1681,7 +1715,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-</pre></details></div></div><script>
+</pre></details></section></div></div><script>
 (function(){
   "use strict";
   var shell=document.getElementById("chartScaleShell");
@@ -1695,7 +1729,7 @@ SOFTWARE.
     var available=Math.max(1,document.documentElement.clientWidth-16);
     var title=document.querySelector('#chart .chart-title-main');
     if(title)title.style.fontSize=(document.documentElement.clientWidth<=700?12/Math.min(1,available/BASE):20)+'px';
-    var s=scale();pan=Math.max(0,Math.min(Math.max(0,BASE*s-available),pan));
+    var s=scale();var info=document.getElementById('chartInformation');if(info)info.style.setProperty('--info-compensation',String(1/s));pan=Math.max(0,Math.min(Math.max(0,BASE*s-available),pan));
     content.style.transform="translateX("+(-pan)+"px) scale("+s+")";
     shell.style.width=Math.min(BASE*s,available)+"px";
     shell.style.height=(content.scrollHeight*s)+"px";
@@ -1736,6 +1770,8 @@ SOFTWARE.
   shell.addEventListener('gestureend',function(e){e.preventDefault();if(!safariPinch)return;var p=safariPinch;safariPinch=null;enterPinchedViewer(zoom,p);},{passive:false});
   shell.addEventListener('wheel',function(e){if(!(e.ctrlKey||e.metaKey)||e.deltaY>=0)return;e.preventDefault();var p=local(e),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?shell.clientHeight:1);enterPinchedViewer(Math.min(4,zoom*Math.exp(-delta*.002)),{x:(pan+p.x)/scale(),y:p.y/scale()});},{passive:false});
   window.addEventListener("resize",fitChart,{passive:true});
+  window.addEventListener("esa-chart-locale-change",fitChart);
+  document.getElementById("creditsLicenses").addEventListener("toggle",fitChart);
   window.addEventListener("orientationchange",fitChart,{passive:true});
   if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fitChart);}
   fitChart();
@@ -1861,6 +1897,8 @@ function sizeStage(){
  const blocksBottom=overlaps&&editorRect.bottom>=bottom-GUTTER-1;
  const clearance=blocksBottom?Math.max(0,bottom-Math.max(r.top,editorRect.top)+GUTTER):0;
  stage.style.width=(BASE*next+2*GUTTER)+"px";
+ // The footer sits outside the chart transform in the enlarged viewer.
+ viewerFooter.style.setProperty('--zoom-information-size',Math.min(10,10*next)+'px');
  viewerFooter.style.left=GUTTER+'px';viewerFooter.style.top=(height*next+GUTTER)+'px';
  viewerFooter.style.width=Math.max(1,Math.min(BASE*next,viewport.clientWidth-2*GUTTER))+'px';
  stage.style.height=(height*next+viewerFooter.offsetHeight+2*GUTTER+clearance)+"px";
@@ -2258,6 +2296,11 @@ function render(){
    const x=+el.getAttribute('x')+(+el.getAttribute('dx')||0),y=+el.getAttribute('y')+(+el.getAttribute('dy')||0);
    return {char:el.textContent,polygon:silhouette(el,size).map(p=>[x+p[0],y+p[1]])};
  });
+ // Rendering-only cleanup: an isolated glyph-cut fragment entirely beside one
+ // existing dot must not protrude from it. The PDF paths and all anchors stay unchanged.
+ const rootMatrix=svg.getCTM();
+ const dotBoxes=[...svg.querySelectorAll('.official-vowel-dot')].map(el=>{const b=el.getBBox(),m=rootMatrix.inverse().multiply(el.getCTM()),a=new DOMPoint(b.x,b.y).matrixTransform(m),z=new DOMPoint(b.x+b.width,b.y+b.height).matrixTransform(m);return{left:Math.min(a.x,z.x),right:Math.max(a.x,z.x),top:Math.min(a.y,z.y),bottom:Math.max(a.y,z.y)};});
+ const suppressedDotFragments=[];
  const rules=[];
  for(const {path,base,id} of window.__ipaBaseRulePaths){
    const coords=[...base.matchAll(/[ML]\s*([-\d.]+)\s+([-\d.]+)/g)].map(m=>[+m[1],+m[2]]),out=[],segments=[];
@@ -2267,13 +2310,13 @@ function render(){
      const intervals=glyphs.map(g=>{const v=cut(a,b,g.polygon,pad);return v&&{lo:v[0],hi:v[1],char:g.char};}).filter(Boolean).sort((u,v)=>u.lo-v.lo);
      const merged=[];for(const v of intervals){const last=merged.at(-1);if(last&&v.lo<=last.hi+EPS)last.hi=Math.max(last.hi,v.hi);else merged.push({lo:v.lo,hi:v.hi});}
      const point=t=>String(a[0]+(b[0]-a[0])*t)+' '+String(a[1]+(b[1]-a[1])*t);
-     const emit=(lo,hi)=>{if(hi-lo>EPS)out.push('M'+point(lo)+' L'+point(hi));};let cursor=0;
+     const emit=(lo,hi)=>{if(hi-lo<=EPS)return;const p=[a[0]+(b[0]-a[0])*lo,a[1]+(b[1]-a[1])*lo],q=[a[0]+(b[0]-a[0])*hi,a[1]+(b[1]-a[1])*hi];const isolated=dotBoxes.some(d=>[p,q].every(v=>v[0]>=d.left-pad&&v[0]<=d.right+pad&&v[1]>=d.top-pad&&v[1]<=d.bottom+pad)&&(()=>{const hit=convexClip(p,q,[[d.left,d.top],[d.right,d.top],[d.right,d.bottom],[d.left,d.bottom]]);return hit&&hit[0]<=1&&hit[1]>=0;})());if(isolated){suppressedDotFragments.push({id,from:p,to:q});return;}out.push('M'+point(lo)+' L'+point(hi));};let cursor=0;
      for(const v of merged){emit(cursor,v.lo);cursor=v.hi;}emit(cursor,1);
      segments.push({base:[a,b],cuts:intervals});
    }
    path.setAttribute('d',out.join(' '));rules.push({id,source:base,visible:path.getAttribute('d'),segments,stroke});
  }
- window.__ipaLineAudit={fontFamily:window.esaIPAFonts.family(document.documentElement.dataset.ipaFont),fontSize:font,officialGapEm,clearance:font*officialGapEm,glyphs,rules,baseline:'alphabetic',sampleScale:8};
+ window.__ipaLineAudit={fontFamily:window.esaIPAFonts.family(document.documentElement.dataset.ipaFont),fontSize:font,officialGapEm,clearance:font*officialGapEm,glyphs,rules,baseline:'alphabetic',sampleScale:8,suppressedDotFragments};
  window.dispatchEvent(new Event("resize"));
 }
 function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(render);}
@@ -2302,6 +2345,10 @@ const EXTRA_SELECTOR='#nonPulmonicConsonants tbody td,#otherSymbols #tiebarExamp
 const previousTargets=new Set(document.querySelectorAll(BASE_SELECTOR));
 const SELECTOR=BASE_SELECTOR+','+EXTRA_SELECTOR;
 const flash=document.createElement('div');flash.className='v83-purple-flash';flash.setAttribute('aria-hidden','true');document.body.appendChild(flash);
+// One paint definition for the real held-symbol halo and the settings preview.
+const feedbackBackground='radial-gradient(circle closest-side,rgba(var(--feedback-rgb),var(--feedback-strength)) 0%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.91)) 25%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.75)) 50%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.48)) 75%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.21)) 91%,rgba(var(--feedback-rgb),0) 100%)';
+const feedbackDiameter=96;
+window.esaFeedbackAppearance=Object.freeze({background:feedbackBackground,diameter:feedbackDiameter});
 /* v83.9: one shared glow and selection dot for every IPA key. */
 let glowReleasePending=false, glowReleaseTimer=null, symbolGlowAnimation=null;
 const selectedDot=document.createElement('div');
@@ -2416,11 +2463,11 @@ function flashHit(el,rect){
  // A 96 screen-pixel tap halo stays visible outside a fingertip at every chart zoom.
  // A soft radial gradient marks the selected sound without a rectangular border.
  {
-  const diameter=96/feedbackScreenScale();
+  const diameter=feedbackDiameter/feedbackScreenScale();
   const restScale=Math.min(1,13*feedbackScale(el)/diameter);flash.dataset.restScale=String(restScale);
   const centerX=a.left+a.width/2,centerY=a.top+a.height/2;
   const x=centerX-diameter/2,y=centerY-diameter/2;
-  const paint='background:radial-gradient(circle closest-side,rgba(var(--feedback-rgb),var(--feedback-strength)) 0%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.91)) 25%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.75)) 50%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.48)) 75%,rgba(var(--feedback-rgb),calc(var(--feedback-strength)*.21)) 91%,rgba(var(--feedback-rgb),0) 100%);border:0;box-shadow:none;';
+  const paint='background:'+feedbackBackground+';border:0;box-shadow:none;';
   clearTimeout(flashTimer);
   clearTimeout(glowReleaseTimer);glowReleasePending=false;
   if(symbolGlowAnimation){symbolGlowAnimation.cancel();symbolGlowAnimation=null;}
@@ -2539,6 +2586,7 @@ function applyLocale(){
  if(applying)return;applying=true;
  try{
   document.documentElement.lang=locale==='ja-osaka'?'ja':locale;
+  document.getElementById('chartInformation').setAttribute('dir',locale==='fa'?'rtl':'ltr');
   const root=document.getElementById('chart');
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){

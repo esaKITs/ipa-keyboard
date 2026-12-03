@@ -70,3 +70,11 @@ WebKitでは見出しをキーボードでフォーカスしたあと、タッ�
 Chromium・WebKitの幅393px・1280pxで、白黒両背景、見出しへのキーボードフォーカス、矢印キーでの移動、マップ側とチャート側のポインター操作、角の伸縮ハンドルを確認した。スマートフォン幅はブラウザで再現し、実機は未確認。
 
 [確認用サイト](https://esakits-ipa-phase3-20261126.esakit.chatgpt.site)に反映した。候補 `f493ad6bfcf0b4dd969eefbf6fc100b9e9f52a57`、配信元 `6506678caeae446ba44c4e3d3f1fbab7b986d252`。配信用30ファイルを候補と照合した。本番反映は承認後。
+
+## 全体図のフォーカス枠修正を本番公開
+
+[PR #6](https://github.com/esaKITs/ipa-keyboard/pull/6)で本番コミット `0ad7b6618aee9b7654573cf5d0af684c5c5b36fc` を公開した。ファイル内容は検証済み候補 `f493ad6bfcf0b4dd969eefbf6fc100b9e9f52a57` と一致。直前の本番は [復元用ブランチ](https://github.com/esaKITs/ipa-keyboard/tree/backup/before-overview-focus-production-20261203) に保存した。
+
+[公開URL](https://esakits.github.io/ipa-keyboard/)で主要5ファイルを照合した。ChromiumとWebKitで幅393px・1280pxのフォーカス表示、マウスやタッチへの切り替え、矢印キーとドラッグの移動、伸縮ハンドルを確認。タッチドラッグはChromiumでスマートフォン相当の条件を使い、実機は未確認。
+
+[公開後の自動検証](https://github.com/esaKITs/ipa-keyboard/actions/runs/47125452716)

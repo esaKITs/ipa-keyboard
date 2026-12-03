@@ -889,6 +889,7 @@ html[data-inverse="true"] .zoom-minimap.is-parent-map{filter:invert(1) hue-rotat
 .zoom-minimap .map-close{flex:none;width:32px;height:32px;padding:0;border:0;background:transparent;color:inherit;font:22px/1 Arial,sans-serif;cursor:pointer}
 .zoom-minimap .map-close:hover{background:#0001}
 .zoom-minimap button:focus-visible{outline:2px solid #a680de;outline-offset:-3px}
+.zoom-minimap .map-grip.has-pointer-input:focus-visible{outline:none}
 .zoom-minimap .map-zoom{flex:none;width:24px;height:32px;padding:0;border:0;background:transparent;color:inherit;font:18px/1 Arial,sans-serif;cursor:pointer}
 .zoom-minimap .map-canvas{overflow:hidden;position:absolute;inset:33px 0 0;background:#f1eef7;border:0}
 .zoom-minimap .map-region{position:absolute;display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid #cbc5d4;background:#f1eef7;padding:1px;font-size:var(--map-label-size);line-height:1.12;font-weight:500;text-align:center;overflow:hidden}
@@ -1863,6 +1864,11 @@ function constrainMap(){
 }
 function syncMapToggle(){const shown=active&&!map.hidden;mapToggle.setAttribute('aria-pressed',String(shown));mapToggle.setAttribute('aria-expanded',String(shown));}
 function showMap(show){mapShown=show;map.hidden=!active||!show;syncMapToggle();if(show){fitMapLabels();constrainMap();renderMinimap();}}
+// The overview can live in the parent while symbols are pressed in the chart frame.
+for(const doc of [document,window.frameElement?.ownerDocument].filter(Boolean)){
+ doc.addEventListener('pointerdown',()=>mapGrip.classList.add('has-pointer-input'),true);
+ doc.addEventListener('keydown',()=>mapGrip.classList.remove('has-pointer-input'),true);
+}
 mapGrip.addEventListener('pointerdown',e=>{if(e.button!==0||mapDrag)return;e.preventDefault();const bounds=mapBounds(),r=map.getBoundingClientRect();mapDrag={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left-bounds.left,top:r.top-bounds.top};try{mapGrip.setPointerCapture(e.pointerId);}catch{}mapGrip.focus({preventScroll:true});});
 mapGrip.addEventListener('pointermove',e=>{if(mapDrag?.id!==e.pointerId)return;e.preventDefault();mapManuallyPlaced=true;placeMap(mapDrag.left+e.clientX-mapDrag.x,mapDrag.top+e.clientY-mapDrag.y);});
 function endMapDrag(e){if(mapDrag?.id===e.pointerId)mapDrag=null;}

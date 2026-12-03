@@ -1240,8 +1240,8 @@ try{const p=JSON.parse(localStorage.getItem(key));if(p&&Number.isFinite(p.x)&&Nu
 function bounds(){
  const v=window.visualViewport,s=Math.max(.1,v?.scale||1),pad=8/s;
  const style=getComputedStyle(panel),safe=side=>(parseFloat(style.getPropertyValue('--float-safe-'+side))||0)/s;
- const header=document.querySelector('.app-header').getBoundingClientRect(),viewportTop=v?.offsetTop||0;
- const top=Math.max(safe('top'),header.bottom>viewportTop&&header.top<viewportTop+(v?.height||innerHeight)?header.bottom-viewportTop:0),left=safe('left'),right=safe('right'),bottom=safe('bottom');
+ // A manually moved editor can cover the title while its grip stays in the safe viewport.
+ const top=safe('top'),left=safe('left'),right=safe('right'),bottom=safe('bottom');
  const zoomGutter=document.getElementById('chartZoomToggle').getAttribute('aria-expanded')==='true'&&matchMedia('(min-width:600px) and (hover:hover) and (pointer:fine)').matches?64/s:0;
  return {scale:s,x:(v?.offsetLeft||0)+pad+left,y:(v?.offsetTop||0)+pad+top,w:Math.max(0,(v?.width||innerWidth)-2*pad-zoomGutter-left-right),h:Math.max(0,(v?.height||innerHeight)-2*pad-top-bottom)};
 }

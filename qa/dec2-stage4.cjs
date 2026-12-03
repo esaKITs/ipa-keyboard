@@ -79,5 +79,8 @@ for(const url of destinations){
     JSON.stringify({engine:name,width,expanded,url,input:width<=393?'tap':'click',before,after})+'\n');
 }
 await f.locator('#creditsLicenses').evaluate(e=>e.open=false);
+// Restore the panel position before the next header-driven mode change.
+await p.locator('#inputPanelDrag').press('Home');
+await settle(p);
 }
 assert.equal(await p.locator('#out').inputValue(),'ˈpʰãŋ̊');assert.deepEqual(errors,[]);console.log('PASS DEC2 STAGE4',name,width,'5 locales, 2 themes, normal/expanded, readable footer, licenses, safe links, retained state');await context.close();}await b.close();}fs.writeFileSync('qa-production/dec2-stage4-results.json',JSON.stringify(results,null,2));})().catch(e=>{console.error(e);process.exit(1)});

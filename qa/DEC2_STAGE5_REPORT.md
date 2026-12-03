@@ -54,3 +54,11 @@ ChromiumとWebKitで報告された欠落を再現し、修正後は幅320・393
 Chromium・WebKitで幅320・393・768・1280px、白黒背景、通常／拡大表示のドラッグとつまみの到達性、スクロール後の操作を確認した。Chromiumのスマートフォン幅ではタッチ操作も確認した。前回約3px動いた入力文字サイズのスライダーは、同じ試験で両ブラウザとも移動量0pxだった。ハイライト、下部情報、別タブ動作の回帰試験も成功した。外部リンク試験では、次の表示モードに移る前に試験用に移動したパネルを既定位置へ戻すようにした。
 
 [確認用サイト](https://esakits-ipa-phase3-20261126.esakit.chatgpt.site)に反映した。配信元 `300ef389f54e46a1b191d3482ce1495e30207877`。候補 `c3cf2aecab9a8347295e56f6ca5ce26458b8ccb3` と配信用30ファイルの内容が一致。スマートフォンの実機は未確認。本番反映は承認後。
+
+## タイトル行への移動修正を本番公開
+
+2026年12月3日、[PR #5](https://github.com/esaKITs/ipa-keyboard/pull/5)で本番コミット `8a93c37cb041795e077c3663cea4acae20b7739e` を公開した。コミットのファイル内容は検証済み候補 `c3cf2aecab9a8347295e56f6ca5ce26458b8ccb3` と一致。直前の本番は [復元用ブランチ](https://github.com/esaKITs/ipa-keyboard/tree/backup/before-editor-title-row-production-20261203) に保存した。
+
+[本番URL](https://esakits.github.io/ipa-keyboard/)で主要5ファイルを照合した。Chromium／WebKitでパネル操作の全8ケースとスライダー操作の全10ケースが成功。以前ずれが発生した幅768px・1280pxでは両ブラウザとも移動量0px。Chromiumのスマートフォン幅では通常表示・拡大表示のタッチドラッグも確認した。実機は未確認。
+
+[GitHub Pagesの配信結果](https://github.com/esaKITs/ipa-keyboard/actions/runs/47075475695) · [公開後の自動検証](https://github.com/esaKITs/ipa-keyboard/actions/runs/47075477369)

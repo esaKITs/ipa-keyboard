@@ -62,3 +62,11 @@ Chromium・WebKitで幅320・393・768・1280px、白黒背景、通常／拡大
 [本番URL](https://esakits.github.io/ipa-keyboard/)で主要5ファイルを照合した。Chromium／WebKitでパネル操作の全8ケースとスライダー操作の全10ケースが成功。以前ずれが発生した幅768px・1280pxでは両ブラウザとも移動量0px。Chromiumのスマートフォン幅では通常表示・拡大表示のタッチドラッグも確認した。実機は未確認。
 
 [GitHub Pagesの配信結果](https://github.com/esaKITs/ipa-keyboard/actions/runs/47075475695) · [公開後の自動検証](https://github.com/esaKITs/ipa-keyboard/actions/runs/47075477369)
+
+## 全体図の見出しのフォーカス枠
+
+WebKitでは見出しをキーボードでフォーカスしたあと、タッチに切り替えても `:focus-visible` の紫枠が残ることを再現した。全体図は親文書、チャート記号はiframeにあるため、両文書のポインター入力で見出しの枠を消し、キーボード入力で通常のフォーカス表示に戻す。
+
+Chromium・WebKitの幅393px・1280pxで、白黒両背景、見出しへのキーボードフォーカス、矢印キーでの移動、マップ側とチャート側のポインター操作、角の伸縮ハンドルを確認した。スマートフォン幅はブラウザで再現し、実機は未確認。
+
+[確認用サイト](https://esakits-ipa-phase3-20261126.esakit.chatgpt.site)に反映した。候補 `f493ad6bfcf0b4dd969eefbf6fc100b9e9f52a57`、配信元 `6506678caeae446ba44c4e3d3f1fbab7b986d252`。配信用30ファイルを候補と照合した。本番反映は承認後。

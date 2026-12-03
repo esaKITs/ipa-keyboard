@@ -911,16 +911,15 @@ html[data-inverse="true"] .zoom-minimap button:focus-visible{outline-color:#6842
 </style><script>if(parent!==window)document.documentElement.classList.add("is-embedded-chart");</script><script src="ipa-fonts.js"></script><script src="i18n.js"></script><style id="dec2-stage4-information-theme">
 :root{--chart-link:#6c4b98;--chart-accent:#9879d3;--zoom-track-active:#c8b6ef}
 html[data-inverse="true"]{--chart-link:#68421c;--chart-accent:#68421c;--zoom-track-active:#68421c}
-#chartInformation{--info-compensation:1;font:calc(11px * var(--info-compensation))/1.3 'Noto Sans JP Local',sans-serif;color:#555;overflow-wrap:anywhere}
+#chartInformation{--info-compensation:1;font:10px/1.3 'Noto Sans JP Local',sans-serif;color:#555;overflow-wrap:anywhere}
 #chartInformation p{margin:calc(4px * var(--info-compensation)) 0}
-#chartInformation details{font-size:calc(12px * var(--info-compensation));line-height:1.3}
 #chartInformation summary{cursor:pointer}
 #chartInformation h3{font-size:1em;line-height:1.3;margin:.65em 0 .33em}
 #chartInformation .license-details{font:inherit}
 #chartInformation .mit-license{font:inherit;white-space:pre-wrap;margin:4px 0;overflow-wrap:anywhere}
 #chartInformation a:link,#chartInformation a:visited,#chartInformation a:hover,#chartInformation a:active{color:var(--chart-link);text-decoration:underline}
 #chartInformation a:focus-visible,#chartInformation summary:focus-visible{outline:2px solid var(--chart-accent);outline-offset:2px}
-#zoomSourceFooter #chartInformation{width:100%;max-width:100%;--info-compensation:1!important;margin:4px 0}
+#zoomSourceFooter #chartInformation{font-size:var(--zoom-information-size,10px);width:100%;max-width:100%;--info-compensation:1!important;margin:4px 0}
 .v83-ipa-key:focus-visible{outline-color:var(--chart-accent)!important}
 .zoom-controls :focus-visible,.zoom-minimap button:focus-visible{outline-color:var(--chart-accent)}
 .chart-tool-row #chartZoomOpen:focus-visible,.zoom-toolbar button:focus-visible,.zoom-minimap:focus-visible{outline-color:var(--chart-accent)}
@@ -1898,6 +1897,8 @@ function sizeStage(){
  const blocksBottom=overlaps&&editorRect.bottom>=bottom-GUTTER-1;
  const clearance=blocksBottom?Math.max(0,bottom-Math.max(r.top,editorRect.top)+GUTTER):0;
  stage.style.width=(BASE*next+2*GUTTER)+"px";
+ // The footer sits outside the chart transform in the enlarged viewer.
+ viewerFooter.style.setProperty('--zoom-information-size',Math.min(10,10*next)+'px');
  viewerFooter.style.left=GUTTER+'px';viewerFooter.style.top=(height*next+GUTTER)+'px';
  viewerFooter.style.width=Math.max(1,Math.min(BASE*next,viewport.clientWidth-2*GUTTER))+'px';
  stage.style.height=(height*next+viewerFooter.offsetHeight+2*GUTTER+clearance)+"px";

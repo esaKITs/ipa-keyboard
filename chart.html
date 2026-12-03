@@ -682,10 +682,10 @@ body{padding:8px!important;overflow-x:hidden!important}
  .zoom-controls{position:absolute;right:8px;top:50%;transform:translateY(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:8px;width:48px;padding:8px 0;background:#f7f7f9;border:1px solid #c8c8ce;border-radius:16px;box-shadow:0 2px 8px #0001}
  .zoom-controls button{display:grid;place-items:center;width:40px;height:36px;border:0;background:transparent;color:#555;font:30px/1 sans-serif;cursor:pointer;border-radius:8px}
  .zoom-controls input{writing-mode:vertical-lr;direction:rtl;appearance:none;width:28px;height:clamp(80px,28vh,240px);margin:0;background:transparent;cursor:pointer;touch-action:none}
- .zoom-controls input::-webkit-slider-runnable-track{width:8px;border-radius:8px;background:linear-gradient(to top,#c8b6ef 0%,#c8b6ef var(--zoom-fill),#dddde2 var(--zoom-fill),#dddde2 100%)}
+ .zoom-controls input::-webkit-slider-runnable-track{width:8px;border-radius:8px;background:linear-gradient(to top,var(--zoom-track-active) 0%,var(--zoom-track-active) var(--zoom-fill),#dddde2 var(--zoom-fill),#dddde2 100%)}
  .zoom-controls input::-webkit-slider-thumb{appearance:none;width:22px;height:22px;margin-left:-7px;border-radius:50%;background:#606065;box-shadow:0 1px 4px #0003}
  .zoom-controls input::-moz-range-track{width:8px;border-radius:8px;background:#dddde2}
- .zoom-controls input::-moz-range-progress{width:8px;background:#c8b6ef}
+ .zoom-controls input::-moz-range-progress{width:8px;background:var(--zoom-track-active)}
  .zoom-controls input::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:50%;background:#606065}
  .zoom-controls :focus-visible{outline:2px solid #a680de;outline-offset:2px}
 }
@@ -907,7 +907,24 @@ html[data-inverse="true"] .zoom-minimap .map-canvas,html[data-inverse="true"] .z
 html[data-inverse="true"] .zoom-minimap .map-window{border-color:#68421c;background:rgba(104,66,28,.10)}
 html[data-inverse="true"] .zoom-minimap .map-window-resize::after{border-color:#68421c;background:#faf9f7}
 @media(max-width:580px){.zoom-minimap{--map-label-size:9px;width:184px;height:204px}}
-</style><script>if(parent!==window)document.documentElement.classList.add("is-embedded-chart");</script><script src="ipa-fonts.js"></script><script src="i18n.js"></script></head><body><div class="chart-tool-row"><button type="button" id="chartZoomOpen" aria-haspopup="dialog" aria-controls="chartZoomDialog" data-i18n-key="⛶ 拡大表示">⛶ 拡大表示</button></div><div id="chartScaleShell"><div id="chartScaleContent"><div id="chart"><h1 id="title"><span class="chart-title-main">国際音声記号 </span></h1><div id="pulmonicConsonants">
+</style><script>if(parent!==window)document.documentElement.classList.add("is-embedded-chart");</script><script src="ipa-fonts.js"></script><script src="i18n.js"></script><style id="dec2-stage4-information-theme">
+:root{--chart-link:#6c4b98;--chart-accent:#9879d3;--zoom-track-active:#c8b6ef}
+html[data-inverse="true"]{--chart-link:#68421c;--chart-accent:#68421c;--zoom-track-active:#68421c}
+#chartInformation{--info-compensation:1;font:calc(11px * var(--info-compensation))/1.3 'Noto Sans JP Local',sans-serif;color:#555;overflow-wrap:anywhere}
+#chartInformation p{margin:calc(4px * var(--info-compensation)) 0}
+#chartInformation details{font-size:calc(12px * var(--info-compensation));line-height:1.3}
+#chartInformation summary{cursor:pointer}
+#chartInformation h3{font-size:1em;line-height:1.3;margin:.65em 0 .33em}
+#chartInformation .license-details{font:inherit}
+#chartInformation .mit-license{font:inherit;white-space:pre-wrap;margin:4px 0;overflow-wrap:anywhere}
+#chartInformation a:link,#chartInformation a:visited,#chartInformation a:hover,#chartInformation a:active{color:var(--chart-link);text-decoration:underline}
+#chartInformation a:focus-visible,#chartInformation summary:focus-visible{outline:2px solid var(--chart-accent);outline-offset:2px}
+#zoomSourceFooter #chartInformation{width:100%;max-width:100%;--info-compensation:1!important;margin:4px 0}
+.v83-ipa-key:focus-visible{outline-color:var(--chart-accent)!important}
+.zoom-controls :focus-visible,.zoom-minimap button:focus-visible{outline-color:var(--chart-accent)}
+.chart-tool-row #chartZoomOpen:focus-visible,.zoom-toolbar button:focus-visible,.zoom-minimap:focus-visible{outline-color:var(--chart-accent)}
+.zoom-toolbar input[type=range]{accent-color:var(--chart-accent)}
+</style></head><body><div class="chart-tool-row"><button type="button" id="chartZoomOpen" aria-haspopup="dialog" aria-controls="chartZoomDialog" data-i18n-key="⛶ 拡大表示">⛶ 拡大表示</button></div><div id="chartScaleShell"><div id="chartScaleContent"><div id="chart"><h1 id="title"><span class="chart-title-main">国際音声記号 </span></h1><div id="pulmonicConsonants">
 		<h2>子音（肺気流）</h2>
 		<table>
 			<!--<caption>記号が対になっている場合、右側は有声子音を表す。灰色の部分は調音が不可能と考えられる箇所を示す。</caption>-->
@@ -1653,13 +1670,30 @@ Update this chart to correspond to: http://upload.wikimedia.org/wikipedia/en/1/1
 				</tr>
 			</tbody>
 		</table>
-		</div></div></div></div><p class="source-note chart-reference">IPA Chart <span id="appVersion" aria-label="バージョン0.2.98">0.2.98</span> · <span id="alphabetRevision" data-i18n-key="（IPA 2015/2005改訂・2026年公開の日本語版資料に準拠）">（IPA 2015/2005改訂・2026年公開の日本語版資料に準拠）</span></p><p class="source-note" data-i18n-key="制作・編集：江崎哲也（山梨大学／esaKITs） / Tetsuya Esaki (University of Yamanashi)。© 2026 T. Esaki (esaKITs)。">制作・編集：江崎哲也（山梨大学／esaKITs） / Tetsuya Esaki (University of Yamanashi)。© 2026 T. Esaki (esaKITs)。</p><p class="source-note" data-i18n-key="本チャートは、Weston Ruter氏がMIT Licenseのもとで公開したIPA Chartの配置を基に制作しました。その先駆的な取り組みと、成果を広く公開されたことに深く感謝いたします。">本チャートは、Weston Ruter氏がMIT Licenseのもとで公開したIPA Chartの配置を基に制作しました。その先駆的な取り組みと、成果を広く公開されたことに深く感謝いたします。</p><p class="source-note" data-i18n-template="日本語表記は、国際音声学会（IPA）の公式日本語版（Japanese version 2020、© 2026 International Phonetic Association）を参照しました。資料：{資料リンク}（IPA Chart revised to 2015/2005）。">日本語表記は、国際音声学会（IPA）の公式日本語版（Japanese version 2020、© 2026 International Phonetic Association）を参照しました。資料：<a data-i18n-token="{資料リンク}" data-i18n-key="国際音声学会公式PDF" href="https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf" target="_blank" rel="noopener">国際音声学会公式PDF</a>（IPA Chart revised to 2015/2005）。</p><p class="source-note" data-i18n-key="母音四辺形は、IPA公式PDFからベクター座標を抽出し、輪郭線・交点・各母音記号の位置関係を計測したうえで再構成しました。">母音四辺形は、IPA公式PDFからベクター座標を抽出し、輪郭線・交点・各母音記号の位置関係を計測したうえで再構成しました。</p><p class="source-note license-summary">IPA chart and adaptations: <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>.</p><details id="creditsLicenses"><summary data-i18n-key="クレジットとライセンス">クレジットとライセンス</summary><div class="license-details" lang="en" dir="ltr">
+		</div></div></div></div><section id="chartInformation" class="source-note" aria-label="Chart information">
+<p class="chart-reference">IPA Chart <span id="appVersion" aria-label="バージョン0.2.98">0.2.98</span> · <span data-i18n-key="（IPA 2015/2005改訂・2026年公開の日本語版資料に準拠）" id="alphabetRevision">（IPA 2015/2005改訂・2026年公開の日本語版資料に準拠）</span></p>
+<p data-i18n-key="制作・編集：江崎哲也（山梨大学／esaKITs） / Tetsuya Esaki (University of Yamanashi)">制作・編集：江崎哲也（山梨大学／esaKITs） / Tetsuya Esaki (University of Yamanashi)</p>
+<p lang="en" dir="ltr">© 2026 T. Esaki (esaKITs).</p>
+<p data-i18n-key="Original IPA chart © 2026 International Phonetic Association.">Original IPA chart © 2026 International Phonetic Association.</p>
+<p data-i18n-template="IPAチャートと翻案：{ライセンスリンク}.">IPAチャートと翻案：<a data-i18n-token="{ライセンスリンク}" href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener noreferrer" target="_blank">CC BY-SA 4.0</a>.</p>
+<details id="creditsLicenses"><summary data-i18n-key="詳細情報">詳細情報</summary><div class="localized-details">
+<h3 data-i18n-key="制作経緯・謝辞">制作経緯・謝辞</h3>
+<p data-i18n-template="本チャートは、Weston Ruter氏がMIT Licenseのもとで公開した{原作リンク}のチャート配置を基に制作しました。その先駆的な取り組みと、成果を広く公開されたことに深く感謝いたします。">本チャートは、Weston Ruter氏がMIT Licenseのもとで公開した<a data-i18n-token="{原作リンク}" href="https://github.com/westonruter/ipa-chart" rel="noopener noreferrer" target="_blank">IPA Unicode Keyboard</a>のチャート配置を基に制作しました。その先駆的な取り組みと、成果を広く公開されたことに深く感謝いたします。</p>
+<h3 data-i18n-key="参照資料">参照資料</h3>
+<p data-i18n-key="日本語表記は、国際音声学会（IPA）の公式日本語版（Japanese version 2020、© 2026 International Phonetic Association）を参照しました。">日本語表記は、国際音声学会（IPA）の公式日本語版（Japanese version 2020、© 2026 International Phonetic Association）を参照しました。</p>
+<p><a data-i18n-key="国際音声学会公式PDF" href="https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf" rel="noopener noreferrer" target="_blank">国際音声学会公式PDF</a> (IPA Chart revised to 2015/2005)</p>
+<p><a data-i18n-key="各言語のIPAチャート" href="https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_T/IPA_charts_T.html" rel="noopener noreferrer" target="_blank">各言語のIPAチャート</a></p>
+<p data-i18n-key="参照日：2026年11月16日">参照日：2026年11月16日</p>
+<h3 data-i18n-key="チャートの再構成・編集">チャートの再構成・編集</h3>
+<p data-i18n-key="母音四辺形は、IPA公式PDFからベクター座標を抽出し、輪郭線・交点・各母音記号の位置関係を計測したうえで再構成しました。また、レイアウト、文字配置、多言語表記の追加・編集を行いました。">母音四辺形は、IPA公式PDFからベクター座標を抽出し、輪郭線・交点・各母音記号の位置関係を計測したうえで再構成しました。また、レイアウト、文字配置、多言語表記の追加・編集を行いました。</p>
+</div><div class="license-details" lang="en" dir="ltr"><h3>Copyright and Licenses</h3>
 <p>esaKITs — Enhanced Smart AI Kits<br>© 2026 Tetsuya Esaki / esaKITs</p>
-<p>Based on the <a href="https://github.com/westonruter/ipa-chart">IPA Unicode Keyboard by Weston Ruter</a> (MIT License). The software portions and their modifications are provided under the MIT License below; the chart content and fonts have the separate licenses stated here.</p>
-<p>IPA chart adapted from materials © 2026 International Phonetic Association, available under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Sources: <a href="https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_T/IPA_charts_T.html">IPA charts in other languages</a> and <a href="https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf">Japanese chart (Japanese version 2020; revised to 2015/2005; © 2026 IPA)</a>. Accessed 16 November 2026.</p>
-<p id="chartLicenseScope">The adapted chart content, including the reconstructed vowel diagram, chart layout adjustments, and translations or edits contributed by Tetsuya Esaki / esaKITs, is also licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Changes: reconstructed vowel geometry from PDF coordinates; adjusted layout and typography; added or edited multilingual labels. No endorsement by the International Phonetic Association is implied. See the linked license for its warranty disclaimer and terms.</p>
-<p>Bundled fonts are distributed under the SIL Open Font License 1.1: <a href="fonts/OFL-DoulosSIL.txt">Doulos SIL</a>, <a href="fonts/OFL-Andika.txt">Andika</a>, and <a href="fonts/OFL-NotoSansJP.txt">Noto Sans JP</a>.</p>
-<p><a href="CREDITS.md">Credits and license scope</a> · <a href="LICENSE-MIT.txt">MIT License</a></p></div><pre style="white-space:pre-wrap">MIT License
+<p>Based on the <a href="https://github.com/westonruter/ipa-chart" rel="noopener noreferrer" target="_blank">IPA Unicode Keyboard by Weston Ruter</a> (MIT License). The software portions and their modifications are provided under the MIT License below; the chart content and fonts have the separate licenses stated here.</p>
+<p>IPA chart adapted from materials © 2026 International Phonetic Association, available under <a rel="license noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>. Sources: <a href="https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_T/IPA_charts_T.html" rel="noopener noreferrer" target="_blank">IPA charts in other languages</a> and <a href="https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf" rel="noopener noreferrer" target="_blank">Japanese chart (Japanese version 2020; revised to 2015/2005; © 2026 IPA)</a>. Accessed 16 November 2026.</p>
+<p id="chartLicenseScope">The adapted chart content, including the reconstructed vowel diagram, chart layout adjustments, and translations or edits contributed by Tetsuya Esaki / esaKITs, is also licensed under <a rel="license noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>. Changes: reconstructed vowel geometry from PDF coordinates; adjusted layout and typography; added or edited multilingual labels. No endorsement by the International Phonetic Association is implied. See the linked license for its warranty disclaimer and terms.</p>
+<p>Bundled fonts are distributed under the SIL Open Font License 1.1: <a href="fonts/OFL-DoulosSIL.txt" rel="noopener noreferrer" target="_blank">Doulos SIL</a>, <a href="fonts/OFL-Andika.txt" rel="noopener noreferrer" target="_blank">Andika</a>, and <a href="fonts/OFL-NotoSansJP.txt" rel="noopener noreferrer" target="_blank">Noto Sans JP</a>.</p>
+<p>Toolbar icons: Lucide Icons and Contributors (ISC License), including Feather-derived icons by Cole Bemis (MIT License). <a href="third_party/lucide/LICENSE" rel="noopener noreferrer" target="_blank">Lucide license notices</a> · <a href="third_party/lucide/SOURCE.md" rel="noopener noreferrer" target="_blank">Pinned icon source</a>.</p>
+<p><a href="CREDITS.md" rel="noopener noreferrer" target="_blank">Credits and license scope</a> · <a href="LICENSE-MIT.txt" rel="noopener noreferrer" target="_blank">MIT License</a></p></div><pre class="mit-license" lang="en" dir="ltr" style="white-space:pre-wrap">MIT License
 
 Copyright (c) 2004-2006 Weston Ruter
 Copyright (c) 2026 Tetsuya Esaki / esaKITs (software modifications)
@@ -1681,7 +1715,7 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-</pre></details></div></div><script>
+</pre></details></section></div></div><script>
 (function(){
   "use strict";
   var shell=document.getElementById("chartScaleShell");
@@ -1695,7 +1729,7 @@ SOFTWARE.
     var available=Math.max(1,document.documentElement.clientWidth-16);
     var title=document.querySelector('#chart .chart-title-main');
     if(title)title.style.fontSize=(document.documentElement.clientWidth<=700?12/Math.min(1,available/BASE):20)+'px';
-    var s=scale();pan=Math.max(0,Math.min(Math.max(0,BASE*s-available),pan));
+    var s=scale();var info=document.getElementById('chartInformation');if(info)info.style.setProperty('--info-compensation',String(1/s));pan=Math.max(0,Math.min(Math.max(0,BASE*s-available),pan));
     content.style.transform="translateX("+(-pan)+"px) scale("+s+")";
     shell.style.width=Math.min(BASE*s,available)+"px";
     shell.style.height=(content.scrollHeight*s)+"px";
@@ -1736,6 +1770,8 @@ SOFTWARE.
   shell.addEventListener('gestureend',function(e){e.preventDefault();if(!safariPinch)return;var p=safariPinch;safariPinch=null;enterPinchedViewer(zoom,p);},{passive:false});
   shell.addEventListener('wheel',function(e){if(!(e.ctrlKey||e.metaKey)||e.deltaY>=0)return;e.preventDefault();var p=local(e),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?shell.clientHeight:1);enterPinchedViewer(Math.min(4,zoom*Math.exp(-delta*.002)),{x:(pan+p.x)/scale(),y:p.y/scale()});},{passive:false});
   window.addEventListener("resize",fitChart,{passive:true});
+  window.addEventListener("esa-chart-locale-change",fitChart);
+  document.getElementById("creditsLicenses").addEventListener("toggle",fitChart);
   window.addEventListener("orientationchange",fitChart,{passive:true});
   if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fitChart);}
   fitChart();
@@ -2548,6 +2584,7 @@ function applyLocale(){
  if(applying)return;applying=true;
  try{
   document.documentElement.lang=locale==='ja-osaka'?'ja':locale;
+  document.getElementById('chartInformation').setAttribute('dir',locale==='fa'?'rtl':'ltr');
   const root=document.getElementById('chart');
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){

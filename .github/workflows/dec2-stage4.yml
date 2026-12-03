@@ -1,0 +1,46 @@
+name: December 2 stage 4 colors links information (no deployment)
+on:
+  push:
+    branches: [fix/dec2-stage4-20261203]
+permissions:
+  contents: read
+env:
+  WEBKIT_SKIA_ENABLE_CPU_RENDERING: '1'
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        suite: [information, regression]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright@1.61.1 pngjs@7.0.0
+      - run: npx playwright install chromium webkit --with-deps
+      - name: Static preservation and destination checks
+        if: matrix.suite == 'information'
+        run: |
+          python3 tools/export-translations.py translations.xlsx translations.csv --check
+          python3 qa/dec2-stage4-static.py
+      - name: Serve candidate
+        run: nohup python3 qa/server.py >/tmp/dec2-stage4-http.log 2>&1 &
+      - name: Colors, information and new-tab state
+        if: matrix.suite == 'information'
+        run: node qa/dec2-stage4.cjs
+      - name: Earlier controls and highlight regressions
+        if: matrix.suite == 'regression'
+        run: |
+          node qa/dec2-stage2.cjs
+          node qa/dec2-stage3.cjs
+          node qa/tap-feedback.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dec2-stage4-${{ matrix.suite }}
+          path: qa-production/

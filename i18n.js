@@ -2,8 +2,17 @@
 'use strict';
 const url=new URL('translations.csv',document.currentScript.src).href;
 try{if(parent!==window&&parent.esaI18n?.url===url){window.esaI18n=parent.esaI18n;return;}}catch(e){}
-let records=[],failed=false,imported=new Map(),customRtl=false;const maps=new Map();
-const langs={ja:'ja',en:'en',fa:'fa','pt-BR':'pt_BR','ja-osaka':'ja_osaka','x-custom':'custom'};
+let records=[],failed=false,imported=new Map();const maps=new Map();
+const langs={ja:'ja',en:'en',fa:'fa','pt-BR':'pt_BR','ja-osaka':'ja_osaka'};
+const ipaExamples={
+ tr0046:['sʼ'],tr0053:['ʃ','x'],tr0083:['e̝','ɹ̝'],tr0086:['e̞','β̞'],tr0091:['ŋ̊']
+};
+const templateTokens={
+ position:'位置',symbol:'記号',sourceLink:'資料リンク',originalLink:'原作リンク',
+ licenseLink:'ライセンスリンク',languageName:'言語名',itemId:'項目ID'
+};
+const fixedNames=['Doulos SIL','Andika','Noto Sans JP','IPA Keyboard','esaKITs','Tetsuya Esaki',
+ 'T. Esaki','University of Yamanashi','Weston Ruter','MIT License','CC BY-SA 4.0','.xlsx'];
 function parse(text){
  const rows=[];let row=[],cell='',quoted=false;
  text=text.replace(/^\uFEFF/,'');
@@ -26,27 +35,47 @@ function parse(text){
   return Object.freeze(value);
  });
 }
-function rows(scope){return records.filter(r=>r.scope.split(/\s+/).includes(scope)).map(r=>({ja:r.ja,en:r.en,fa:r.fa,pt_BR:r.pt_BR,ja_osaka:r.ja_osaka,get custom(){return imported.get(r.id)||r.en||r.ja;}}));}
+function rows(scope){return records.filter(r=>r.scope.split(/\s+/).includes(scope));}
+function isCustom(locale){return imported.has(locale);}
+function hasLocale(locale){return Object.hasOwn(langs,locale)||isCustom(locale);}
+function value(row,locale){
+ if(!row)return '';
+ const custom=imported.get(locale);
+ return custom?(custom.entries.get(row.id)||row.en||row.ja):row[langs[locale]||'ja'];
+}
 function t(ja,locale='ja',scope='ui'){
  if(!maps.has(scope))maps.set(scope,new Map(rows(scope).map(r=>[r.ja.trim(),r])));
- const row=maps.get(scope).get(ja.trim());return row?.[langs[locale]||'ja']||ja;
+ return value(maps.get(scope).get(ja.trim()),locale)||ja;
 }
 const ready=fetch(url).then(r=>{if(!r.ok)throw Error('Translation download failed');return r.text();}).then(text=>{
  records=Object.freeze(parse(text));maps.clear();return records;
 }).catch(error=>{failed=true;console.warn('Translations unavailable; Japanese display retained.',error);return records;});
-function isRtl(locale){return locale==='fa'||(locale==='x-custom'&&customRtl);}
-function setCustomTranslations(entries,rtl=false){
+function isRtl(locale){return locale==='fa'||imported.get(locale)?.rtl===true;}
+function setCustomTranslations(languages){
  const byId=new Map(records.map(record=>[record.id,record]));
  const next=new Map();
- const tokens=text=>[...text.matchAll(/\{[^{}]+\}/g)].map(match=>match[0]).sort().join('\n');
- for(const [id,text] of entries){
-  const record=byId.get(id);
-  if(!record||next.has(id)||tokens(record.en||record.ja)!==tokens(text))return id;
-  next.set(id,text);
+ const tokens=text=>[...text.matchAll(/\{([^{}]+)\}/g)].map(match=>match[1]).sort().join('\n');
+ for(const language of languages){
+  const entries=new Map();
+  for(const [id,text] of language.entries){
+   const record=byId.get(id);
+   const source=record?.en||record?.ja||'';
+   const examples=ipaExamples[id]||[];
+   const expected=examples.reduce((text,symbol)=>text.replace(symbol,()=>`{${symbol}}`),source);
+   const translated=text.replace(/\{([^{}]+)\}/g,(token,key)=>
+    Object.hasOwn(templateTokens,key)?`{${templateTokens[key]}}`:token);
+   if(!record||entries.has(id)||tokens(expected)!==tokens(translated)||
+      (expected.match(/[{}]/g)||[]).length!==(translated.match(/[{}]/g)||[]).length||
+      fixedNames.some(name=>source.includes(name)&&!translated.includes(name))){
+    return {name:language.name,id};
+   }
+   const display=translated.replace(/\{([^{}]+)\}/g,(token,key)=>examples.includes(key)?key:token);
+   entries.set(id,display);
+  }
+  next.set(language.locale,{entries,rtl:language.rtl});
  }
  imported=next;
- customRtl=rtl;
  return null;
 }
-window.esaI18n=Object.freeze({url,ready,rows,t,isRtl,setCustomTranslations,get failed(){return failed;}});
+window.esaI18n=Object.freeze({url,ready,rows,t,value,hasLocale,isCustom,isRtl,setCustomTranslations,get failed(){return failed;}});
 })();

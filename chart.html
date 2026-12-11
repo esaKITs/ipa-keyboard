@@ -2548,7 +2548,7 @@ window.__v83HitStats=()=>({all:all.size,bySection:Object.fromEntries(['pulmonicC
 // All visible translations share the same CSV catalog as the input panel.
 window.esaI18n.ready.then(function(){
 const dictionary=window.esaI18n.rows('chart');
-const langs={ja:'ja',en:'en','pt-BR':'pt_BR',fa:'fa','ja-osaka':'ja_osaka','x-custom':'custom'};
+const catalog=window.esaI18n;
 const mapping=new Map(dictionary.map(r=>[r.ja.trim(),r]));
 const vowelLabels=[...document.querySelectorAll('#vowelQuadrilateral .vowel-measured-label')].map(el=>({el,key:el.textContent}));
 const vowelNote=document.querySelector('#vowelQuadrilateral .vowel-note');
@@ -2572,9 +2572,8 @@ const original=new WeakMap(),originalAttrs=new WeakMap();
 let locale='ja',applying=false;
 function translate(raw){
  const key=raw.trim();if(!key)return raw;
- const lang=langs[locale]||'ja';
- const full=mapping.get(key);
- if(full&&full[lang])return raw.replace(key,()=>full[lang]);
+ const value=catalog.value(mapping.get(key),locale);
+ if(value)return raw.replace(key,()=>value);
  return raw;
 }
 
@@ -2592,9 +2591,9 @@ function translateBindings(){
 function applyLocale(){
  if(applying)return;applying=true;
  try{
-  document.documentElement.lang=locale==='ja-osaka'?'ja':locale==='x-custom'?'und':locale;
+  document.documentElement.lang=locale==='ja-osaka'?'ja':catalog.isCustom(locale)?'und':locale;
   const rtl=window.esaI18n.isRtl(locale);
- document.documentElement.classList.toggle('custom-rtl',locale==='x-custom'&&rtl);
+ document.documentElement.classList.toggle('custom-rtl',catalog.isCustom(locale)&&rtl);
  document.getElementById('chartInformation').setAttribute('dir',rtl?'rtl':'ltr');
   const root=document.getElementById('chart');
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
@@ -2616,7 +2615,7 @@ function applyLocale(){
  }finally{applying=false;}
  height();
 }
-window.esaSetLocale=function(v){locale=langs[v]?v:'ja';applyLocale();};
+window.esaSetLocale=function(v){locale=catalog.hasLocale(v)?v:'ja';applyLocale();};
 const oldResize=new ResizeObserver(()=>height());
 oldResize.observe(document.getElementById('chartScaleContent'));
 function height(){

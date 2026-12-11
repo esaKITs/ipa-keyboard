@@ -3,7 +3,6 @@
 'use strict';
 
 const scriptURL=document.currentScript.src;
-const locale='x-custom';
 const select=document.getElementById('languageSelect');
 const input=document.getElementById('translationFileInput');
 const choose=document.getElementById('translationFileChoose');
@@ -13,20 +12,23 @@ const title=document.getElementById('translationFileTitle');
 const download=document.getElementById('translationTemplateDownload');
 const catalog=window.esaI18n;
 
-let readerPromise,previousLocale,option,revision=0;
+let readerPromise,baseLocale=select.value,options=[],revision=0;
 let error=null;
 function relabel(){
  const t=key=>catalog.t(key,select.value);
  title.textContent=t('翻訳');
  download.textContent=t('翻訳テンプレートをダウンロード');
  choose.textContent=t('翻訳Excelを読み込む');
- restore.textContent=t('元の言語に戻す');
- restore.hidden=!option;
- status.textContent=error
+ restore.textContent=t('追加した言語を解除');
+ restore.hidden=!options.length;
+ const option=options.find(option=>option.value===select.value);
+ const message=error
   ? (error.id
-     ? t('項目IDや波括弧内の語を確認してください（{項目ID}）。').replace('{項目ID}',()=>error.id)
-     : t('指定のテンプレートから作った .xlsx を選んでください。言語名と訳文が少なくとも1件必要です。'))
+     ? t('項目ID・波括弧内の表記・固有名を確認してください（{項目ID}）。').replace('{項目ID}',()=>error.id)
+     : t('指定の .xlsx テンプレートを使い、言語ごとに異なる名前と訳文を少なくとも1件入力してください。'))
   : (option?t('翻訳を適用中: {言語名}').replace('{言語名}',()=>option.textContent):'');
+ const detail=error?.name?`${error.name} — ${message}`:message;
+ if(status.textContent!==detail)status.textContent=detail;
 }
 
 function loadReader(){
@@ -56,39 +58,52 @@ async function readTranslation(file){
   if(item.f||typeof item.v!=='string')throw Error('Expected text');
   return item.v.trim();
  }
- const name=plainText(4,2);
- if(!name||name.length>80||/[\n\r]/.test(name))throw Error('Invalid language name');
- const headers=Array.from({length:range.e.c+1},(_,c)=>plainText(8,c));
- const idColumn=headers.indexOf('Item ID'),translationColumn=headers.indexOf('Translation');
- if(idColumn<0||translationColumn<0||headers.lastIndexOf('Item ID')!==idColumn||headers.lastIndexOf('Translation')!==translationColumn)throw Error('Missing headers');
- const direction=plainText(7,2);
- if(direction&&!['Left to right','Right to left'].includes(direction))throw Error('Invalid text direction');
- const entries=[];
+ const columns=Array.from({length:10},(_,index)=>index+4);
+ if(plainText(8,3)!=='Item ID'||columns.some((column,index)=>plainText(8,column)!==`Language ${index+1}`)){
+  throw Error('Missing headers');
+ }
+ const rows=[];
  const ids=new Set();
  for(let row=9;row<=range.e.r;row++){
-  const id=plainText(row,idColumn),text=plainText(row,translationColumn);
-  if(!id&&!text)continue;
-  if(!/^tr\d{4,}$/.test(id)||ids.has(id)||text.length>2000)throw Error('Invalid translation row');
+  const id=plainText(row,3);
+  if(!id&&!columns.some(column=>cell(row,column)?.v!=null))continue;
+  if(!/^tr\d{4,}$/.test(id)||ids.has(id))throw Error('Invalid translation row');
   ids.add(id);
-  if(text)entries.push([id,text]);
+  rows.push({row,id});
  }
- if(!entries.length)throw Error('No translations');
- return {name,entries,rtl:direction==='Right to left'};
+ const languages=[];
+ const names=new Set([...select.options].filter(option=>!options.includes(option)).map(option=>option.textContent.normalize('NFC').toLowerCase()));
+ for(const column of columns){
+  const name=plainText(4,column);
+  const entries=[];
+  for(const {row,id} of rows){
+   let value;
+   try{value=plainText(row,column);}catch{throw {id,name};}
+   if(value.length>2000)throw {id,name};
+   if(value)entries.push([id,value]);
+  }
+  if(!name&&!entries.length)continue;
+  const key=name.normalize('NFC').toLowerCase();
+  if(!name||name.length>80||/[\n\r]/.test(name)||names.has(key)||!entries.length)throw {name};
+  names.add(key);
+  const direction=plainText(7,column);
+  if(direction&&!['Left to right','Right to left'].includes(direction))throw {name};
+  languages.push({name,entries,rtl:direction==='Right to left',locale:`x-custom-${column-3}`});
+ }
+ if(!languages.length)throw Error('No translations');
+ return languages;
 }
 
-function discard(){
- if(!option)return;
- option.remove();
- option=undefined;
- previousLocale=undefined;
- catalog.setCustomTranslations([]);
+function removeOptions(){
+ for(const option of options)option.remove();
+ options=[];
 }
 function changeLanguage(value){
  select.value=value;
  select.dispatchEvent(new Event('change',{bubbles:true}));
 }
 select.addEventListener('change',()=>{
- if(select.value!==locale)discard();
+ if(!catalog.isCustom(select.value))baseLocale=select.value;
  error=null;
  relabel();
 });
@@ -101,30 +116,34 @@ input.addEventListener('change',async()=>{
  choose.disabled=true;
  error=null;
  try{
-  const [{name,entries,rtl}]=await Promise.all([readTranslation(file),catalog.ready]);
+  const [languages]=await Promise.all([readTranslation(file),catalog.ready]);
   if(attempt!==revision)return;
   if(catalog.failed)throw Error('Catalog unavailable');
-  const mismatch=catalog.setCustomTranslations(entries,rtl);
-  if(mismatch){error={id:mismatch};return;}
-  if(!option){
-   previousLocale=select.value;
-   option=new Option(name,locale);
+  const current=options.find(option=>option.value===select.value)?.textContent;
+  const mismatch=catalog.setCustomTranslations(languages);
+  if(mismatch){error=mismatch;return;}
+  removeOptions();
+  options=languages.map(language=>{
+   const option=new Option(language.name,language.locale);
    option.lang='und';
+   option.dir=language.rtl?'rtl':'ltr';
    select.add(option);
-  }else option.textContent=name;
-  changeLanguage(locale);
- }catch{
-  if(attempt===revision)error={};
+   return option;
+  });
+  changeLanguage((options.find(option=>option.textContent===current)||options[0]).value);
+ }catch(problem){
+  if(attempt===revision)error={id:problem?.id,name:problem?.name};
  }finally{
   choose.disabled=false;
   relabel();
  }
 });
 restore.addEventListener('click',()=>{
- if(!option)return;
+ if(!options.length)return;
  revision++;
- const value=previousLocale;
- discard();
+ const value=catalog.isCustom(select.value)?baseLocale:select.value;
+ removeOptions();
+ catalog.setCustomTranslations([]);
  changeLanguage(value);
  choose.focus();
 });

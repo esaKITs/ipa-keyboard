@@ -38,10 +38,13 @@ function parse(text){
 function rows(scope){return records.filter(r=>r.scope.split(/\s+/).includes(scope));}
 function isCustom(locale){return imported.has(locale);}
 function hasLocale(locale){return Object.hasOwn(langs,locale)||isCustom(locale);}
+function isBrandCredit(row){return row.ja.includes('esaKITs')||row.en.includes('esaKITs');}
 function value(row,locale){
  if(!row)return '';
  const custom=imported.get(locale);
- return custom?(custom.entries.get(row.id)||row.en||row.ja):row[langs[locale]||'ja'];
+ if(!custom)return row[langs[locale]||'ja'];
+ if(isBrandCredit(row))return row.ja;
+ return custom.entries.get(row.id)||row.en||row.ja;
 }
 function t(ja,locale='ja',scope='ui'){
  if(!maps.has(scope))maps.set(scope,new Map(rows(scope).map(r=>[r.ja.trim(),r])));
@@ -59,12 +62,13 @@ function setCustomTranslations(languages){
   const entries=new Map();
   for(const [id,text] of language.entries){
    const record=byId.get(id);
-   const source=record?.en||record?.ja||'';
+   if(!record||isBrandCredit(record)||entries.has(id))return {name:language.name,id};
+   const source=record.en||record.ja;
    const examples=ipaExamples[id]||[];
    const expected=examples.reduce((text,symbol)=>text.replace(symbol,()=>`{${symbol}}`),source);
    const translated=text.replace(/\{([^{}]+)\}/g,(token,key)=>
     Object.hasOwn(templateTokens,key)?`{${templateTokens[key]}}`:token);
-   if(!record||entries.has(id)||tokens(expected)!==tokens(translated)||
+   if(tokens(expected)!==tokens(translated)||
       (expected.match(/[{}]/g)||[]).length!==(translated.match(/[{}]/g)||[]).length||
       fixedNames.some(name=>source.includes(name)&&!translated.includes(name))){
     return {name:language.name,id};

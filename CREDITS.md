@@ -37,3 +37,7 @@ The display layer uses SVG glyph outlines extracted from the bundled Doulos SIL 
 ## Toolbar icons — Lucide
 
 The six bundled toolbar icons use the pinned Lucide sources documented in [SOURCE.md](third_party/lucide/SOURCE.md). Copyright © 2026 Lucide Icons and Contributors (ISC License); Feather-derived icons retain the Cole Bemis MIT notice. The full, unchanged notices are distributed in [third_party/lucide/LICENSE](third_party/lucide/LICENSE).
+
+## Excel translation import
+
+The Excel reader uses [SheetJS Community Edition 0.20.3](https://docs.sheetjs.com/), distributed under the [Apache License 2.0](third_party/sheetjs/LICENSE.txt).

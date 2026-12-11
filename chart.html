@@ -909,6 +909,7 @@ html[data-inverse="true"] .zoom-minimap .map-window{border-color:#68421c;backgro
 html[data-inverse="true"] .zoom-minimap .map-window-resize::after{border-color:#68421c;background:#faf9f7}
 html[data-inverse="true"] .zoom-minimap button:focus-visible{outline-color:#68421c}
 @media(max-width:580px){.zoom-minimap{--map-label-size:9px;width:184px;height:204px}}
+.custom-rtl #chart h2,.custom-rtl #chart th,.custom-rtl #diacriticsNote{direction:rtl;unicode-bidi:plaintext}
 </style><script>if(parent!==window)document.documentElement.classList.add("is-embedded-chart");</script><script src="ipa-fonts.js"></script><script src="i18n.js"></script><style id="dec2-stage4-information-theme">
 :root{--chart-link:#6c4b98;--chart-accent:#9879d3;--zoom-track-active:#c8b6ef}
 html[data-inverse="true"]{--chart-link:#68421c;--chart-accent:#68421c;--zoom-track-active:#68421c}
@@ -2547,15 +2548,15 @@ window.__v83HitStats=()=>({all:all.size,bySection:Object.fromEntries(['pulmonicC
 // All visible translations share the same CSV catalog as the input panel.
 window.esaI18n.ready.then(function(){
 const dictionary=window.esaI18n.rows('chart');
-const langs={ja:'ja',en:'en','pt-BR':'pt_BR',fa:'fa','ja-osaka':'ja_osaka'};
+const langs={ja:'ja',en:'en','pt-BR':'pt_BR',fa:'fa','ja-osaka':'ja_osaka','x-custom':'custom'};
 const mapping=new Map(dictionary.map(r=>[r.ja.trim(),r]));
 const vowelLabels=[...document.querySelectorAll('#vowelQuadrilateral .vowel-measured-label')].map(el=>({el,key:el.textContent}));
 const vowelNote=document.querySelector('#vowelQuadrilateral .vowel-note');
 const vowelNoteKey=vowelNote.textContent;
 const originalNoteLines=[...vowelNote.querySelectorAll('tspan')].map(el=>el.textContent);
 function translateVowelSVG(){
- for(const {el,key}of vowelLabels){el.textContent=translate(key);el.setAttribute('direction',locale==='fa'?'rtl':'ltr');}
- const value=translate(vowelNoteKey),rtl=locale==='fa';
+ for(const {el,key}of vowelLabels){el.textContent=translate(key);el.setAttribute('direction',window.esaI18n.isRtl(locale)?'rtl':'ltr');}
+ const value=translate(vowelNoteKey),rtl=window.esaI18n.isRtl(locale);
  let lines;
  if(value===vowelNoteKey)lines=originalNoteLines;
  else{
@@ -2573,7 +2574,7 @@ function translate(raw){
  const key=raw.trim();if(!key)return raw;
  const lang=langs[locale]||'ja';
  const full=mapping.get(key);
- if(full&&full[lang])return raw.replace(key,full[lang]);
+ if(full&&full[lang])return raw.replace(key,()=>full[lang]);
  return raw;
 }
 
@@ -2591,8 +2592,10 @@ function translateBindings(){
 function applyLocale(){
  if(applying)return;applying=true;
  try{
-  document.documentElement.lang=locale==='ja-osaka'?'ja':locale;
-  document.getElementById('chartInformation').setAttribute('dir',locale==='fa'?'rtl':'ltr');
+  document.documentElement.lang=locale==='ja-osaka'?'ja':locale==='x-custom'?'und':locale;
+  const rtl=window.esaI18n.isRtl(locale);
+ document.documentElement.classList.toggle('custom-rtl',locale==='x-custom'&&rtl);
+ document.getElementById('chartInformation').setAttribute('dir',rtl?'rtl':'ltr');
   const root=document.getElementById('chart');
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){

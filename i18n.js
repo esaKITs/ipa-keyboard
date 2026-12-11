@@ -2,8 +2,8 @@
 'use strict';
 const url=new URL('translations.csv',document.currentScript.src).href;
 try{if(parent!==window&&parent.esaI18n?.url===url){window.esaI18n=parent.esaI18n;return;}}catch(e){}
-let records=[],failed=false;const maps=new Map();
-const langs={ja:'ja',en:'en',fa:'fa','pt-BR':'pt_BR','ja-osaka':'ja_osaka'};
+let records=[],failed=false,imported=new Map(),customRtl=false;const maps=new Map();
+const langs={ja:'ja',en:'en',fa:'fa','pt-BR':'pt_BR','ja-osaka':'ja_osaka','x-custom':'custom'};
 function parse(text){
  const rows=[];let row=[],cell='',quoted=false;
  text=text.replace(/^\uFEFF/,'');
@@ -26,7 +26,7 @@ function parse(text){
   return Object.freeze(value);
  });
 }
-function rows(scope){return records.filter(r=>r.scope.split(/\s+/).includes(scope)).map(r=>({ja:r.ja,en:r.en,fa:r.fa,pt_BR:r.pt_BR,ja_osaka:r.ja_osaka}));}
+function rows(scope){return records.filter(r=>r.scope.split(/\s+/).includes(scope)).map(r=>({ja:r.ja,en:r.en,fa:r.fa,pt_BR:r.pt_BR,ja_osaka:r.ja_osaka,get custom(){return imported.get(r.id)||r.en||r.ja;}}));}
 function t(ja,locale='ja',scope='ui'){
  if(!maps.has(scope))maps.set(scope,new Map(rows(scope).map(r=>[r.ja.trim(),r])));
  const row=maps.get(scope).get(ja.trim());return row?.[langs[locale]||'ja']||ja;
@@ -34,5 +34,19 @@ function t(ja,locale='ja',scope='ui'){
 const ready=fetch(url).then(r=>{if(!r.ok)throw Error('Translation download failed');return r.text();}).then(text=>{
  records=Object.freeze(parse(text));maps.clear();return records;
 }).catch(error=>{failed=true;console.warn('Translations unavailable; Japanese display retained.',error);return records;});
-window.esaI18n=Object.freeze({url,ready,rows,t,get failed(){return failed;}});
+function isRtl(locale){return locale==='fa'||(locale==='x-custom'&&customRtl);}
+function setCustomTranslations(entries,rtl=false){
+ const byId=new Map(records.map(record=>[record.id,record]));
+ const next=new Map();
+ const tokens=text=>[...text.matchAll(/\{[^{}]+\}/g)].map(match=>match[0]).sort().join('\n');
+ for(const [id,text] of entries){
+  const record=byId.get(id);
+  if(!record||next.has(id)||tokens(record.en||record.ja)!==tokens(text))return id;
+  next.set(id,text);
+ }
+ imported=next;
+ customRtl=rtl;
+ return null;
+}
+window.esaI18n=Object.freeze({url,ready,rows,t,isRtl,setCustomTranslations,get failed(){return failed;}});
 })();

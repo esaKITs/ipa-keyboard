@@ -16,7 +16,7 @@ fs.mkdirSync('qa-production',{recursive:true});
   await page.waitForFunction(()=>navigator.serviceWorker.controller?.scriptURL.endsWith('?cache-fix=1'));
   const fresh=await page.evaluate(async app=>(await fetch(app+'chart.html')).text(),app);
   assert(fresh.includes('mapManuallyPlaced')&&!fresh.includes('old-http-chart'),'network fetch uses current chart');
-  const cached=await page.evaluate(async app=>{const r=await(await caches.open('esakits-ipa-keyboard-v83.34')).match(app+'chart.html');return r.text();},app);
+  const cached=await page.evaluate(async app=>{const r=await(await caches.open('esakits-ipa-keyboard-v83.35')).match(app+'chart.html');return r.text();},app);
   assert(cached.includes('mapManuallyPlaced'),'installation replaces stale CORE chart');
   assert(await page.evaluate(async()=>(await caches.keys()).includes('unrelated-app-cache')),'unrelated cache retained');
   if(name==='chromium')await context.setOffline(true);else await context.addCookies([{name:'ipa_test_network_down',value:'1',url:app}]);

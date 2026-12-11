@@ -8,7 +8,7 @@ async function ready(p){await p.locator('#out').waitFor();const f=await(await p.
   const context=await browser.newContext({viewport:{width,height:844},hasTouch:true,serviceWorkers:'block'}),p=await context.newPage(),errors=[],badAssets=[];
   p.on('pageerror',e=>errors.push(String(e)));p.on('response',r=>{if(/\.(woff2|csv|js|html)(\?|$)/.test(r.url())&&r.status()>=400)badAssets.push(r.status()+' '+r.url());});
   await p.goto(app);const f=await ready(p);
-  assert.equal(await p.title(),'Free Online IPA Keyboard – Interactive IPA Chart | esaKITs');assert.equal(await p.locator('.v83-label').textContent(),'v83.34');assert.equal(await f.locator('.v83-ipa-key').count(),235);
+  assert.equal(await p.title(),'Free Online IPA Keyboard – Interactive IPA Chart | esaKITs');assert.equal(await p.locator('.v83-label').textContent(),'v83.35');assert.equal(await f.locator('.v83-ipa-key').count(),235);
   for(const surface of[p,f])assert(await surface.evaluate(()=>document.fonts.check('20px "Doulos SIL Local"')&&document.fonts.check('20px "Noto Sans JP Local"')&&document.fonts.check('700 20px "Noto Sans JP Local"')),'local fonts load at production paths');
   for(const locale of ['ja','en','pt-BR','fa','ja-osaka','ja']){await p.locator('#languageSelect').selectOption(locale);await f.waitForFunction(locale=>document.documentElement.lang===(locale==='ja-osaka'?'ja':locale),locale);}
   const key=f.locator('#pulmonicConsonants [data-v83-sym="p"]').first();await key.scrollIntoViewIfNeeded();await key.dispatchEvent('pointerdown',{pointerType:'touch',button:0});assert((await f.evaluate(()=>__v831PopupState())).show,'popup remains enabled');await key.dispatchEvent('pointerup',{pointerType:'touch',button:0});assert.equal(await p.locator('#out').inputValue(),'p');

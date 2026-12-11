@@ -13,28 +13,20 @@ const title=document.getElementById('translationFileTitle');
 const download=document.getElementById('translationTemplateDownload');
 const catalog=window.esaI18n;
 
-const labels={
- ja:['翻訳','翻訳テンプレートをダウンロード','翻訳Excelを読み込む','元の言語に戻す','適用中','指定のテンプレートから作った .xlsx を選んでください。言語名と訳文が少なくとも1件必要です。','項目IDや { } 内の語を確認してください'],
- en:['Translation','Download translation template','Load translation Excel','Restore original language','Active','Choose an .xlsx file made from the template, with a language name and at least one translation.','Check the item ID and any text in braces'],
- 'pt-BR':['Tradução','Baixar modelo de tradução','Carregar tradução do Excel','Restaurar idioma original','Ativo','Selecione um arquivo .xlsx criado com o modelo, com o nome do idioma e pelo menos uma tradução.','Verifique o ID do item e o texto entre chaves'],
- fa:['ترجمه','بارگیری الگوی ترجمه','بارگذاری ترجمهٔ اکسل','بازگشت به زبان قبلی','فعال','یک فایل ‎.xlsx‎ ساخته‌شده از الگو، با نام زبان و دست‌کم یک ترجمه انتخاب کنید.','شناسهٔ مورد و متن داخل آکولادها را بررسی کنید'],
-};
 let readerPromise,previousLocale,option,revision=0;
 let error=null;
-function currentLabels(){
- const value=select.value===locale?previousLocale:select.value;
- return labels[value==='ja-osaka'?'ja':value]||labels.en;
-}
 function relabel(){
- const [heading,template,load,back,active,invalid,mismatch]=currentLabels();
- title.textContent=heading;
- download.textContent=template;
- choose.textContent=load;
- restore.textContent=back;
+ const t=key=>catalog.t(key,select.value);
+ title.textContent=t('翻訳');
+ download.textContent=t('翻訳テンプレートをダウンロード');
+ choose.textContent=t('翻訳Excelを読み込む');
+ restore.textContent=t('元の言語に戻す');
  restore.hidden=!option;
  status.textContent=error
-  ? (error.id?mismatch+' ('+error.id+').':invalid)
-  : (option?active+': '+option.textContent:'');
+  ? (error.id
+     ? t('項目IDや波括弧内の語を確認してください（{項目ID}）。').replace('{項目ID}',()=>error.id)
+     : t('指定のテンプレートから作った .xlsx を選んでください。言語名と訳文が少なくとも1件必要です。'))
+  : (option?t('翻訳を適用中: {言語名}').replace('{言語名}',()=>option.textContent):'');
 }
 
 function loadReader(){
@@ -136,5 +128,6 @@ restore.addEventListener('click',()=>{
  changeLanguage(value);
  choose.focus();
 });
+catalog.ready.then(relabel);
 relabel();
 })();

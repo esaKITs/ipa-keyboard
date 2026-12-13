@@ -7,6 +7,7 @@ const langs={ja:'ja',en:'en',fa:'fa','pt-BR':'pt_BR','ja-osaka':'ja_osaka'};
 const ipaExamples={
  tr0046:['sʼ'],tr0053:['ʃ','x'],tr0083:['e̝','ɹ̝'],tr0086:['e̞','β̞'],tr0091:['ŋ̊']
 };
+const sharedChartTranslations={tr0053:'tr0184',tr0091:'tr0185'};
 const templateTokens={
  position:'位置',symbol:'記号',sourceLink:'資料リンク',originalLink:'原作リンク',
  licenseLink:'ライセンスリンク',languageName:'言語名',itemId:'項目ID'
@@ -44,7 +45,11 @@ function value(row,locale){
  const custom=imported.get(locale);
  if(!custom)return row[langs[locale]||'ja'];
  if(isBrandCredit(row))return row.ja;
- return custom.entries.get(row.id)||row.en||row.ja;
+ const exact=custom.entries.get(row.id);
+ if(exact)return exact;
+ const shared=custom.entries.get(sharedChartTranslations[row.id]);
+ if(shared)return shared.replace(/\{([^{}]+)\}/g,(token,key)=>ipaExamples[row.id].includes(key)?key:token);
+ return row.en||row.ja;
 }
 function t(ja,locale='ja',scope='ui'){
  if(!maps.has(scope))maps.set(scope,new Map(rows(scope).map(r=>[r.ja.trim(),r])));

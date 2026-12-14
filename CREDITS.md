@@ -41,3 +41,12 @@ The six bundled toolbar icons use the pinned Lucide sources documented in [SOURC
 ## Excel translation import
 
 The Excel reader uses [SheetJS Community Edition 0.20.3](https://docs.sheetjs.com/), distributed under the [Apache License 2.0](third_party/sheetjs/LICENSE.txt).
+
+### Unicode 17 IPA font additions
+
+esaKITs IPA Serif and esaKITs IPA Sans are OFL 1.1 derivatives of Doulos SIL
+Regular 7.000 and Andika Regular 7.000. They add U+1ADB and U+1AE0-U+1AE5,
+including above-mark attachment and stacking. Existing outlines are retained.
+See [extension notice](fonts/OFL-esaKITsIPA.txt), [Doulos SIL notice](fonts/OFL-DoulosSIL.txt),
+and [Andika notice](fonts/OFL-Andika.txt). Original fonts are by SIL Global.
+Additions are copyright (c) 2026 Tetsuya Esaki / esaKITs.

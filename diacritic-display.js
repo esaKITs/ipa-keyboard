@@ -2,8 +2,8 @@
 (()=>{
 'use strict';
 const out=document.getElementById('out'),NS='http://www.w3.org/2000/svg';
-const fixed=new Set(['\u032c','\u030c','\u0330','\u0303','\u0324','\u0308','\u032a','\u0346']);
-const spacing=new Set(['ʰ','ʷ','ʲ','ˠ','ˤ','˞','ⁿ','ˡ']);
+const fixed=new Set();
+const spacing=new Set(['ʰ','ʷ','ʲ','ˠ','ˤ','˞','ⁿ','ˡ','ʼ']);
 const surface=document.createElement('div');surface.className='ipa-output-surface';out.before(surface);surface.appendChild(out);
 const visual=document.createElement('div');visual.id='outVisual';visual.hidden=true;visual.setAttribute('aria-hidden','true');surface.appendChild(visual);
 const inner=document.createElement('div');inner.id='outVisualText';visual.appendChild(inner);
@@ -11,7 +11,7 @@ const ctx=document.createElement('canvas').getContext('2d');let data=null,text=o
 const eligible=c=>!fixed.has(c)&&(/\p{M}/u.test(c)||spacing.has(c));
 function splice(a,b,insert,pos){
  const delta=insert.length-(b-a);records=records.filter(r=>r.index<a||r.index>=b).map(r=>({...r,index:r.index>=b?r.index+delta:r.index}));
- if(pos==='above'||pos==='below'){let n=a;for(const c of insert){if(eligible(c))records.push({index:n,char:c,position:pos});n+=c.length;}everPositioned=true;}
+ if(Array.isArray(pos)){for(const mark of pos){if(eligible(mark.char)&&insert.slice(mark.offset,mark.offset+mark.char.length)===mark.char)records.push({index:a+mark.offset,char:mark.char,position:mark.position});}everPositioned=everPositioned||pos.length>0;}else if(pos==='above'||pos==='below'){let n=a;for(const c of insert){if(eligible(c))records.push({index:n,char:c,position:pos});n+=c.length;}everPositioned=true;}
  text=text.slice(0,a)+insert+text.slice(b);records.sort((a,b)=>a.index-b.index);queue();
 }
 function reconcile(){const next=out.value;if(next===text){pendingEdit=null;return;}if(pendingEdit){const {a,b}=pendingEdit;pendingEdit=null;const n=next.length-(text.length-(b-a));if(n>=0&&next.slice(0,a)===text.slice(0,a)&&next.slice(a+n)===text.slice(b)){splice(a,b,next.slice(a,a+n),'auto');return;}}let a=0,b=text.length,c=next.length;while(a<b&&a<c&&text[a]===next[a])a++;while(b>a&&c>a&&text[b-1]===next[c-1]){b--;c--;}splice(a,b,next.slice(a,c),'auto');}

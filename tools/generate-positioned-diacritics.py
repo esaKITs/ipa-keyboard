@@ -6,10 +6,11 @@ from fontTools.ttLib import TTFont
 from fontTools.pens.boundsPen import BoundsPen
 from fontTools.pens.svgPathPen import SVGPathPen
 root=Path(__file__).resolve().parents[1]
-chars=set('̥̬ʰ̹̜̟̠̩̯̈̽˞̤̰̼ʷʲˠˤ̴̝̞̘̙̪̺̻̃ⁿˡ̊̚')
+chars=set('ʼ̥̬ʰ̹̜̟̠̩̯̈̽˞̤̰̼ʷʲˠˤ̴̝̞̘̙̪̺̻̃ⁿˡ̊̚')
+chars.update(chr(c) for c in [0x1ADB, *range(0x1AE0, 0x1AE6)])
 chars.update(c for c in html.unescape((root/'chart.html').read_text()) if unicodedata.category(c).startswith('M'))
-result={'license':'Glyph outlines extracted from the bundled SIL OFL 1.1 fonts; see fonts/OFL-DoulosSIL.txt and fonts/OFL-Andika.txt. Display assets, not additional Unicode characters.','fonts':{}}
-for key,file in [('doulos','DoulosSIL-Regular.woff2'),('andika','Andika-Regular.woff2')]:
+result={'license':'Glyph outlines extracted from the esaKITs IPA extensions under SIL OFL 1.1; see fonts/OFL-esaKITsIPA.txt, fonts/OFL-DoulosSIL.txt and fonts/OFL-Andika.txt. Display assets, not additional Unicode characters.','fonts':{}}
+for key,file in [('doulos','esaKITsIPASerif-Regular.woff2'),('andika','esaKITsIPASans-Regular.woff2')]:
  f=TTFont(root/'fonts'/file);gs=f.getGlyphSet();cmap=f.getBestCmap();marks={}
  for c in sorted(chars):
   if ord(c) not in cmap:continue

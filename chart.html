@@ -1,6 +1,6 @@
 <!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>IPA Chart — esaKITs 日本語版 v0.2.98</title><style>@font-face{font-family:'Noto Sans JP Local';src:url('./fonts/NotoSansJP-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
 @font-face{font-family:'Noto Sans JP Local';src:url('./fonts/NotoSansJP-Bold.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
-@font-face{font-family:'Doulos SIL Local';src:url('./fonts/DoulosSIL-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:'esaKITs IPA Serif';src:url('./fonts/esaKITsIPASerif-Regular.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
 /**
  * MIT License
  *
@@ -634,26 +634,26 @@ body{padding:8px!important;overflow-x:hidden!important}
 /* v0.2.60 — local fonts only; chart layout, sizes, and scaling unchanged. */
 #chart{font-family:'Noto Sans JP Local',sans-serif}
 #chart h1,#chart h2,#chart th{font-family:'Noto Sans JP Local',sans-serif}
-#chart td{font-family:'Doulos SIL Local',serif}
-#chart :is(.ipa,.symbol,.phonetic,.vowel){font-family:'Doulos SIL Local',serif}
+#chart td{font-family:'esaKITs IPA Serif',serif}
+#chart :is(.ipa,.symbol,.phonetic,.vowel){font-family:'esaKITs IPA Serif',serif}
 #chart td:has(> .japanese){font-family:'Noto Sans JP Local',sans-serif}
-#chart .ipa-text-arrow{font-family:'Doulos SIL Local',serif!important}
+#chart .ipa-text-arrow{font-family:'esaKITs IPA Serif',serif!important}
 #chart #appVersion{font-family:'Noto Sans JP Local',sans-serif!important}
 #chartScaleContent .source-note,#chartScaleContent>details{font-family:'Noto Sans JP Local',sans-serif}
 /* IPA glyphs inside vowel diagrams and mixed-language headings must not inherit Japanese fonts. */
-#chart #vowelSymbols span{font-family:'Doulos SIL Local',serif}
-#chart th .ipa,#chart #tiebarExample .ipa{font-family:'Doulos SIL Local',serif}
-#chart #diacritics th .ipa,#chart #otherSymbols th .ipa{font-family:'Doulos SIL Local',serif}
+#chart #vowelSymbols span{font-family:'esaKITs IPA Serif',serif}
+#chart th .ipa,#chart #tiebarExample .ipa{font-family:'esaKITs IPA Serif',serif}
+#chart #diacritics th .ipa,#chart #otherSymbols th .ipa{font-family:'esaKITs IPA Serif',serif}
 
 /* v0.2.60 vowel-only redesign: measured trapezoid 250:123:190 at 1040px canvas */
 #chart #vowelQuadrilateral{width:520px;height:340px;max-width:100%;overflow:visible;position:relative}
 #chart .vowel-chart-svg{display:block;width:100%;height:auto;overflow:visible}
 #chart .vowel-chart-svg .vowel-axis-labels{font-family:'Noto Sans JP Local',sans-serif;font-size:15px;fill:#29323a}
-#chart .vowel-chart-svg .vowel-glyph{font-family:'Doulos SIL Local',serif;font-size:23px;fill:#101820;paint-order:stroke fill;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
+#chart .vowel-chart-svg .vowel-glyph{font-family:'esaKITs IPA Serif',serif;font-size:23px;fill:#101820;paint-order:stroke fill;stroke:#fff;stroke-width:3.5px;stroke-linejoin:round}
 #chart #vowels p.caption{margin-left:0;font-size:11px;line-height:1.4}
 
 /* v0.2.60: official chart nodes and vowel symbols flank each black dot */
-#chart .vowel-chart-svg .vowel-symbols text{font-family:'Doulos SIL Local',serif;font-size:24px;fill:#101820;text-anchor:middle;dominant-baseline:central;paint-order:stroke fill;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+#chart .vowel-chart-svg .vowel-symbols text{font-family:'esaKITs IPA Serif',serif;font-size:24px;fill:#101820;text-anchor:middle;dominant-baseline:central;paint-order:stroke fill;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
 #chart .vowel-chart-svg .vowel-dots circle{stroke:#fff;stroke-width:.45px}
 /* v0.2.60: three anatomical horizontal positions (front/central/back) and explanatory note fixed beneath the quadrilateral. */
 #chart .vowel-chart-svg .vowel-note{font-family:'Noto Sans JP Local',sans-serif;font-size:11px;fill:#222}
@@ -735,7 +735,7 @@ html[data-inverse="true"] .zoom-map-open[aria-pressed="true"]{box-shadow:0 0 10p
 
 /* v0.2.60: relative anchor layout and dynamic type-size controls */
 .chart-tool-row{display:flex;align-items:center;justify-content:flex-end;gap:12px}
-#chart .vowel-chart-svg .vowel-dynamic-glyph{font-family:'Doulos SIL Local',serif;font-size:32px;fill:#101820;stroke:none;paint-order:normal;dominant-baseline:alphabetic;text-anchor:middle}
+#chart .vowel-chart-svg .vowel-dynamic-glyph{font-family:'esaKITs IPA Serif',serif;font-size:32px;fill:#101820;stroke:none;paint-order:normal;dominant-baseline:alphabetic;text-anchor:middle}
 
 /* v0.2.60: pulmonary consonant table only; reference full chart width = 100%. */
 #chart>#pulmonicConsonants{width:100%}
@@ -875,17 +875,17 @@ html[data-inverse="true"] #chartScaleShell,html[data-inverse="true"] .chart-tool
 /* A single smooth key-preview silhouette, with no entrance delay. */
 .v831-symbol-popup{--preview-fill:#fff;--preview-ink:#171717;--preview-edge:rgba(0,0,0,.12);position:fixed;z-index:2147483647;display:none;width:64px;height:80px;pointer-events:none;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.14));}
 .v831-symbol-popup.show{display:block}
-.v831-symbol-popup svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.v831-symbol-popup > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .v831-symbol-popup path{fill:var(--preview-fill);stroke:var(--preview-edge);stroke-width:.8;stroke-linejoin:round}
-.v831-symbol-popup .preview-symbol{position:absolute;top:0;left:6px;right:6px;height:55px;display:flex;align-items:center;justify-content:center;color:var(--preview-ink);white-space:nowrap;font:38px/1 'Doulos SIL Local','Doulos SIL','Times New Roman',serif;}
+.v831-symbol-popup .preview-symbol{position:absolute;top:0;left:6px;right:6px;height:55px;display:flex;align-items:center;justify-content:center;color:var(--preview-ink);white-space:nowrap;font:38px/1 'esaKITs IPA Serif','Doulos SIL','Times New Roman',serif;}
 .v831-symbol-popup[data-placement="below"]{transform:translate(-50%,0)}
-.v831-symbol-popup[data-placement="below"] svg{transform:scaleY(-1)}
+.v831-symbol-popup[data-placement="below"] > svg{transform:scaleY(-1)}
 .v831-symbol-popup[data-placement="below"] .preview-symbol{top:25px}
 html[data-inverse="true"] .v831-symbol-popup{--preview-fill:#303033;--preview-ink:#fafafa;--preview-edge:rgba(255,255,255,.14);filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}
 
 .is-embedded-chart .chart-tool-row{display:none}
 #chart>h1#title{gap:0;margin:0 0 6px;text-align:center}
-#chart .v83-ipa-key,#chart .v83-ipa-key *,#chart .ipa,.v831-symbol-popup .preview-symbol{font-family:var(--ipa-font,'Doulos SIL Local'),serif!important}
+#chart .v83-ipa-key,#chart .v83-ipa-key *,#chart .ipa,.v831-symbol-popup .preview-symbol{font-family:var(--ipa-font,'esaKITs IPA Serif'),serif!important}
 </style><style id="overviewStyleRules">
 /* Shared by the chart and its parent-hosted, draggable overview. */
 .zoom-minimap{--float-safe-top:env(safe-area-inset-top,0px);--float-safe-bottom:env(safe-area-inset-bottom,0px);--float-safe-left:env(safe-area-inset-left,0px);--float-safe-right:env(safe-area-inset-right,0px);--map-label-size:10px;position:absolute;z-index:4;right:12px;top:72px;width:224px;height:224px;box-sizing:border-box;overflow:hidden;background:#faf9fc;color:#26323c;border:1px solid #b7b2bf;border-radius:10px;box-shadow:0 3px 12px #0002;touch-action:none;user-select:none;cursor:crosshair;font-family:'Noto Sans JP Local',sans-serif}
@@ -921,7 +921,7 @@ html[data-inverse="true"] .zoom-minimap .map-window-resize::after{border-color:#
 html[data-inverse="true"] .zoom-minimap button:focus-visible{outline-color:#68421c}
 @media(max-width:580px){.zoom-minimap{--map-label-size:9px;width:184px;height:204px}}
 .custom-rtl #chart h2,.custom-rtl #chart th,.custom-rtl #diacriticsNote{direction:rtl;unicode-bidi:plaintext}
-</style><script>if(parent!==window)document.documentElement.classList.add("is-embedded-chart");</script><script src="ipa-fonts.js"></script><script src="i18n.js"></script><style id="dec2-stage4-information-theme">
+</style><script>if(parent!==window)document.documentElement.classList.add("is-embedded-chart");</script><script src="ipa-fonts.js"></script><script src="ipa-marks.js"></script><script src="i18n.js"></script><style id="dec2-stage4-information-theme">
 :root{--chart-link:#6c4b98;--chart-accent:#9879d3;--zoom-track-active:#c8b6ef}
 html[data-inverse="true"]{--chart-link:#68421c;--chart-accent:#68421c;--zoom-track-active:#68421c}
 #chartInformation{--info-compensation:1;font:10px/1.3 'Noto Sans JP Local',sans-serif;color:#555;overflow-wrap:anywhere}
@@ -1702,6 +1702,7 @@ Update this chart to correspond to: http://upload.wikimedia.org/wikipedia/en/1/1
 <p>IPA chart adapted from materials © 2026 International Phonetic Association, available under <a rel="license noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>. Sources: <a href="https://www.internationalphoneticassociation.org/IPAcharts/IPA_charts_T/IPA_charts_T.html" rel="noopener noreferrer" target="_blank">IPA charts in other languages</a> and <a href="https://www.internationalphoneticassociation.org/IPAcharts/common_files/pdfs/pdfs_IPA_charts_T/IPA_Kiel_jpn.pdf" rel="noopener noreferrer" target="_blank">Japanese chart (Japanese version 2020; revised to 2015/2005; © 2026 IPA)</a>. Accessed 16 November 2026.</p>
 <p id="chartLicenseScope">The adapted chart content, including the reconstructed vowel diagram, chart layout adjustments, and translations or edits contributed by Tetsuya Esaki / esaKITs, is also licensed under <a rel="license noopener noreferrer" href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank">CC BY-SA 4.0</a>. Changes: reconstructed vowel geometry from PDF coordinates; adjusted layout and typography; added or edited multilingual labels. No endorsement by the International Phonetic Association is implied. See the linked license for its warranty disclaimer and terms.</p>
 <p>Bundled fonts are distributed under the SIL Open Font License 1.1: <a href="fonts/OFL-DoulosSIL.txt" rel="noopener noreferrer" target="_blank">Doulos SIL</a>, <a href="fonts/OFL-Andika.txt" rel="noopener noreferrer" target="_blank">Andika</a>, and <a href="fonts/OFL-NotoSansJP.txt" rel="noopener noreferrer" target="_blank">Noto Sans JP</a>.</p>
+<p>esaKITs IPA Serif and esaKITs IPA Sans are modified OFL 1.1 fonts based on Doulos SIL and Andika. <a href="fonts/OFL-esaKITsIPA.txt" rel="noopener noreferrer" target="_blank">Font extension notice</a>.</p>
 <p>Toolbar icons: Lucide Icons and Contributors (ISC License), including Feather-derived icons by Cole Bemis (MIT License). <a href="third_party/lucide/LICENSE" rel="noopener noreferrer" target="_blank">Lucide license notices</a> · <a href="third_party/lucide/SOURCE.md" rel="noopener noreferrer" target="_blank">Pinned icon source</a>.</p>
 <p><a href="CREDITS.md" rel="noopener noreferrer" target="_blank">Credits and license scope</a> · <a href="LICENSE-MIT.txt" rel="noopener noreferrer" target="_blank">MIT License</a></p></div><pre class="mit-license" lang="en" dir="ltr" style="white-space:pre-wrap">MIT License
 
@@ -2335,7 +2336,7 @@ function render(){
  window.dispatchEvent(new Event("resize"));
 }
 function schedule(){if(scheduled)return;scheduled=true;requestAnimationFrame(render);}
-Promise.all([document.fonts.load('32px "Doulos SIL Local"',letters.map(el=>el.textContent).join("")),document.fonts.ready]).then(()=>{fontReady=true;schedule();});
+Promise.all([document.fonts.load('32px "esaKITs IPA Serif"',letters.map(el=>el.textContent).join("")),document.fonts.ready]).then(()=>{fontReady=true;schedule();});
 window.addEventListener("load",schedule,{once:true});schedule();
 window.addEventListener('esa-vowel-labels-change',schedule);
 window.addEventListener('esa-ipa-font-change',schedule);
@@ -2404,7 +2405,7 @@ new MutationObserver(()=>requestAnimationFrame(repositionSelectedDot)).observe(d
 const popup=document.createElement('div');popup.className='v831-symbol-popup';popup.id='v831SymbolPopup';popup.setAttribute('aria-hidden','true');
 popup.innerHTML='<svg aria-hidden="true" focusable="false"><path/></svg><span class="preview-symbol"></span>';document.body.appendChild(popup);
 const popupShape=popup.querySelector('path'),popupSVG=popup.querySelector('svg'),popupLabel=popup.querySelector('.preview-symbol');
-const previewMeasure=document.createElement('canvas').getContext('2d');previewMeasure.font='38px "Doulos SIL Local", "Doulos SIL", "Times New Roman", serif';
+const previewMeasure=document.createElement('canvas').getContext('2d');previewMeasure.font='38px "esaKITs IPA Serif", "Doulos SIL", "Times New Roman", serif';
 let popupActive=null,popupShownAt=0;
 function showSymbolPopup(el,rect){
  if(!el)return;
@@ -2426,7 +2427,8 @@ function showSymbolPopup(el,rect){
   }
  }catch(e){}
  previewMeasure.font='38px "'+window.esaIPAFonts.family(document.documentElement.dataset.ipaFont)+'"';
- const pad=4,h=80,w=Math.max(40,Math.min(Math.max(64,Math.ceil(previewMeasure.measureText(sym).width+18)),right-left-2*pad));
+ const sample=window.esaIPAMarks.preview(sym),metrics=previewMeasure.measureText(sample);
+ const pad=4,h=80,w=Math.max(40,Math.min(Math.max(64,Math.ceil(metrics.width+18)),right-left-2*pad));
  const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
  const x=Math.max(left+w/2+pad,Math.min(right-w/2-pad,cx));
  let below=cy-h<top+pad&&bottom-cy>cy-top;
@@ -2439,7 +2441,13 @@ function showSymbolPopup(el,rect){
  const tip=Math.max(10,Math.min(w-10,cx-(x-w/2))),l=Math.max(14,tip-20),r=Math.min(w-14,tip+20),nl=Math.max(.5,tip-10),nr=Math.min(w-.5,tip+10);
  const d=`M14 .5H${w-14}Q${w-.5} .5 ${w-.5} 14V43Q${w-.5} 55.5 ${w-14} 55.5H${r}C${nr} 55.5 ${nr} 65 ${nr} 70V77Q${nr} 79.5 ${tip+7} 79.5H${tip-7}Q${nl} 79.5 ${nl} 77V70C${nl} 65 ${nl} 55.5 ${l} 55.5H14Q.5 55.5 .5 43V14Q.5 .5 14 .5Z`;
  // Width and outline are computed without forcing layout of a newly shown bubble.
- popupLabel.textContent=sym;popup.style.width=w+'px';popup.style.left=x+'px';popup.style.top=y+'px';popup.dataset.placement=below?'below':'above';
+ const inkHeight=metrics.actualBoundingBoxAscent+metrics.actualBoundingBoxDescent;
+ const fit=Math.min(1,43/Math.max(1,inkHeight),(w-12)/Math.max(1,metrics.width));
+ const ns='http://www.w3.org/2000/svg',labelSVG=document.createElementNS(ns,'svg'),labelText=document.createElementNS(ns,'text');
+ labelSVG.setAttribute('viewBox',`0 0 ${w-12} 55`);labelSVG.style.cssText='width:100%;height:55px;overflow:visible';
+ labelText.setAttribute('x',(w-12)/2);labelText.setAttribute('y',(55+(metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent)*fit)/2);
+ labelText.setAttribute('text-anchor','middle');labelText.setAttribute('fill','currentColor');labelText.style.fontSize=38*fit+'px';labelText.textContent=sample;
+ labelSVG.appendChild(labelText);popupLabel.replaceChildren(labelSVG);popup.style.width=w+'px';popup.style.left=x+'px';popup.style.top=y+'px';popup.dataset.placement=below?'below':'above';
  popupSVG.setAttribute('viewBox',`0 0 ${w} 80`);popupShape.setAttribute('d',d);popup.classList.add('show');popupActive=el;popupShownAt=performance.now();
 }
 function hideSymbolPopup(){popup.classList.remove('show');popupActive=null;}

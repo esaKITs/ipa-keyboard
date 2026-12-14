@@ -5,8 +5,8 @@ let shared;try{shared=parent!==window?parent.esaIPAFonts:null;}catch(e){}
 const base=new URL('.',document.currentScript.src);
 if(!shared){
  const options=Object.freeze([
-  {key:'doulos',name:'Doulos SIL',family:'Doulos SIL Local',file:'DoulosSIL-Regular.woff2'},
-  {key:'andika',name:'Andika',family:'Andika Local',file:'Andika-Regular.woff2'}
+  {key:'doulos',name:'esaKITs IPA Serif',family:'esaKITs IPA Serif',file:'esaKITsIPASerif-Regular.woff2'},
+  {key:'andika',name:'esaKITs IPA Sans',family:'esaKITs IPA Sans',file:'esaKITsIPASans-Regular.woff2'}
  ]);
  const find=key=>options.find(o=>o.key===key)||options[0];
  shared={options,family:key=>find(key).family,prepare(doc){

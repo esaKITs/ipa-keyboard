@@ -427,6 +427,8 @@ html[data-inverse="true"] #v83ChartFrame{filter:none}
 #floatingEditor.input-panel-phone{--editor-button:28px;--editor-icon:16px;padding:6px}
 #floatingEditor .output{min-height:44px;max-height:min(420px,calc(var(--panel-vh,100dvh)*.55));padding:5px 7px;line-height:1.35;border-width:1px}
 #floatingEditor.input-panel-phone .output{min-height:36px;max-height:min(120px,calc(var(--panel-vh,100dvh)*.25));padding:4px 6px}
+#floatingEditor.input-font-stepping .output{max-height:min(420px,calc(var(--panel-vh,100dvh)*.55),var(--input-step-height))}
+#floatingEditor.input-panel-phone.input-font-stepping .output{max-height:min(120px,calc(var(--panel-vh,100dvh)*.25),var(--input-step-height))}
 #floatingEditor .input-panel-grip{gap:5px;margin:-2px -1px 4px}
 #floatingEditor .input-panel-grip{position:sticky;top:0;z-index:6;background:#fafaf9}
 #floatingEditor #inputPanelDrag{min-height:24px;padding:0 3px;font-size:11px;gap:5px;min-width:0}
@@ -453,9 +455,6 @@ html[data-inverse="true"] #v83ChartFrame{filter:none}
 #floatingEditor .setting-row[hidden]{display:none!important}
 #floatingEditor .setting-row{grid-template-columns:64px 10px minmax(0,1fr) 18px;gap:4px}
 #floatingEditor .setting-label{font-size:11px}
-#floatingEditor .panel-size-note{font:10px/1.4 system-ui,sans-serif;margin:4px 0 6px;color:#666}
-
-#floatingEditor .glow-setting-row{grid-template-columns:64px 10px minmax(0,1fr) 34px}#glowStrengthValue{font:11px system-ui,sans-serif;text-align:right;white-space:nowrap}
 #floatingEditor .placement-icon{width:16px;height:16px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 /* Equal toolbar cells keep the spacing consistent at both panel widths. */
 #floatingEditor .main-controls{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;justify-content:start}
@@ -570,7 +569,6 @@ html[data-inverse="true"] #headerOverviewSlot #zoomMapToggle[aria-pressed="true"
 .app-header .language-control.mobile-portuguese .language-picker-button{border-color:#888;border-radius:7px}
 #headerOverviewSlot #zoomMapToggle svg,#chartZoomToggle svg{display:block;flex:none;width:20px;height:20px}
 #floatingEditor .setting-row{grid-template-columns:64px 28px minmax(0,1fr) 28px}
-#floatingEditor .glow-setting-row{grid-template-columns:64px 28px minmax(0,1fr) 38px}
 #floatingEditor .range-step{display:flex;align-items:center;justify-content:center;width:100%;height:32px;min-height:32px;border:0;border-radius:4px;padding:0;background:transparent;color:inherit;touch-action:manipulation;cursor:pointer}
 #floatingEditor .range-step:focus-visible{outline:2px solid #9879d3;outline-offset:-2px}
 #floatingEditor .size-slider{touch-action:pan-y}
@@ -594,11 +592,12 @@ html[data-inverse="true"] .language-control{--language-glow-near:rgba(255,175,95
 .language-picker-menu[popover]{margin:0;inset:auto}
 
 /* Keep the settings reset separate from the informational links. */
-#floatingEditor .settings-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px}
+#floatingEditor .settings-footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding-top:8px;border-top:1px solid #d5ccdf}
 #floatingEditor .settings-footer .info-links{margin:0}
 #floatingEditor #settingsReset{margin-left:auto;min-height:28px;padding:3px 6px;font-size:10px;color:inherit;white-space:normal;max-width:58%}
 #settingsPanel{--settings-accent:#8063ad;--settings-link:#6c4b98}
-#settingsPanel .size-slider,#settingsPanel input[type="checkbox"]{accent-color:var(--settings-accent)}
+#settingsPanel .size-slider{accent-color:var(--settings-slider-accent,var(--settings-accent))}
+#settingsPanel input[type="checkbox"]{accent-color:var(--settings-accent)}
 #settingsPanel .info-link{color:var(--settings-link)}
 #settingsPanel .info-link:focus-visible,#settingsReset:focus-visible{outline:2px solid var(--settings-accent);outline-offset:2px}
 #ipaFontChoices button{position:relative;padding-inline:13px 3px;font-size:12px;line-height:1.2;font-weight:400}
@@ -608,10 +607,8 @@ html[data-inverse="true"] .language-control{--language-glow-near:rgba(255,175,95
 #ipaFontChoices button[aria-pressed="true"]::before{content:'✓';position:absolute;left:3px;color:var(--settings-accent);font:11px system-ui,sans-serif}
 #ipaFontChoices button:focus-visible{outline-color:var(--settings-accent)}
 html[data-inverse="true"] #ipaFontChoices button[aria-pressed="true"]{background:#e4eaf0}
-#settingsPanel .compact-setting{display:flex;align-items:center;justify-content:space-between;gap:8px}
-#settingsPanel .compact-setting label{flex-shrink:0}
 /* The panel is inverted as a surface: these input colours render pale orange. */
-html[data-inverse="true"] #settingsPanel{--settings-accent:#68421c;--settings-link:#68421c}
+html[data-inverse="true"] #settingsPanel{--settings-accent:#68421c;--settings-link:#68421c;--settings-slider-accent:#a04700}
 /* Keep the version next to the title rather than across the flexible gap. */
 .app-header .title{margin-right:0}
 .app-header .v83-label{margin:2px auto 0 0;padding:0;align-self:flex-start}
@@ -639,13 +636,32 @@ html[data-inverse="true"] .info-dialog,html[data-inverse="true"] .confirm-dialog
 /* Enlarge the Japanese label while preserving other labels and button geometry. */
 html:lang(ja) #floatingEditor #diaPosition [data-pos="auto"]{font-size:12px}
 html:lang(ja) #floatingEditor.input-panel-phone #diaPosition [data-pos="auto"]{font-size:11px}
-#settingsPanel .setting-row{position:relative;z-index:1}
-#floatingEditor .glow-setting-row{grid-template-columns:92px 28px minmax(0,1fr) 38px;isolation:isolate;z-index:0}
-#floatingEditor .glow-setting-row>button,#floatingEditor .glow-setting-row>input{position:relative;z-index:1}
+#settingsPanel{container-type:inline-size}
+#floatingEditor #settingsPanel .setting-row{grid-template-columns:minmax(0,124px) minmax(0,1fr);gap:4px 8px;min-height:32px}
+#settingsPanel .setting-label{white-space:normal;overflow-wrap:anywhere}
+#settingsPanel .setting-control{min-width:0}
+#settingsPanel .range-controls{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:center;gap:6px}
+#settingsPanel .range-controls input{min-width:0;width:100%;margin:0}
+#settingsPanel .range-step{width:100%;height:28px;min-height:28px;border:1px solid #ada5b8;border-radius:5px}
+#settingsPanel .range-step.range-symbol svg{display:block;flex:none;width:14px;height:14px}
+#floatingEditor #panelWidthSlider{touch-action:none}
+#floatingEditor.input-width-dragging #settingsPanel .setting-row{grid-template-columns:minmax(0,min(124px,44%)) minmax(0,1fr)}
+#floatingEditor.input-width-dragging.input-width-stacked #settingsPanel .setting-row{grid-template-columns:minmax(0,1fr);padding-block:3px}
+#settingsPanel #ipaFontChoices,#settingsPanel #inputColorPicker{grid-column:auto;width:100%}
+#settingsPanel .warning-setting{display:flex;align-items:center;gap:5px;min-height:26px;overflow-wrap:anywhere}
+#settingsPanel .zoom-setting-note{font:11px/1.55 system-ui,sans-serif;margin:8px 0 0;color:#514b5b}
+#settingsPanel .zoom-setting-note svg{width:1.15em;height:1.15em;vertical-align:-.2em;margin-inline:.12em}
 #glowStrengthLabel{display:flex;align-items:center;gap:4px;white-space:normal}
 #glowStrengthLabel .glow-label-text{flex:1;min-width:0;position:relative;z-index:1}
+#glowStrengthValue{flex:none;inline-size:3em;font:10px system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:end}
 #glowPreviewSlot{position:relative;flex:0 0 28px;width:28px;height:28px;pointer-events:none}
-#glowStrengthPreview{position:fixed;display:none;z-index:2147483647;width:28px;height:28px;transform:translate(-50%,-50%);border:0;border-radius:50%;box-shadow:none;pointer-events:none}
+.settings-glow-preview{position:fixed;display:none;place-items:center;z-index:2147483647;width:28px;height:28px;transform:translate(-50%,-50%);pointer-events:none;color:#101820;font:16px/1 'Doulos SIL Local',serif}
+.settings-glow-preview::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--glow-preview-paint)}
+html[data-inverse="true"] .settings-glow-preview{color:#faf7f2}
+@container (max-width:270px){
+ #floatingEditor:not(.input-width-dragging) #settingsPanel .setting-row,
+ #floatingEditor.input-width-stacked #settingsPanel .setting-row{grid-template-columns:minmax(0,1fr);padding-block:3px}
+}
 </style><script src="ipa-fonts.js"></script><script src="i18n.js"></script><style id="dec2-stage4-theme-audit">
 html[data-inverse="true"] #headerOverviewSlot #zoomMapToggle:focus-visible,html[data-inverse="true"] #chartZoomToggle:focus-visible{outline-color:#d8b28c}
 html[data-inverse="true"] #inputPanelDrag:focus-visible,html[data-inverse="true"] #contrastToggle:focus-visible,html[data-inverse="true"] #floatingEditor .range-step:focus-visible{outline-color:#68421c}
@@ -796,13 +812,13 @@ SOFTWARE.
 <span id="status" aria-live="polite" style="font-size:12px;align-self:center"></span>
 </div>
 <div class="settings-panel" id="settingsPanel" hidden>
-<div class="setting-row"><span class="setting-label">入力文字</span><button type="button" class="size-a small-a range-step" data-range="inputSizeSlider" data-delta="-1">A</button><input id="inputSizeSlider" class="size-slider" type="range" min="16" max="60" step="0.1" value="22" aria-label="入力文字サイズ"><button type="button" class="size-a large-a range-step" data-range="inputSizeSlider" data-delta="1">A</button></div>
-<div class="setting-row"><span class="setting-label">パネルの幅</span><button type="button" class="size-a small-a range-step" data-range="panelWidthSlider" data-delta="-10">−</button><input id="panelWidthSlider" class="size-slider" type="range" min="240" max="640" step="10" value="320" aria-label="入力パネルの幅"><button type="button" class="size-a large-a range-step" data-range="panelWidthSlider" data-delta="10">＋</button></div>
-<div class="setting-row glow-setting-row"><span class="setting-label" id="glowStrengthLabel"><span class="glow-label-text">ハイライト</span><span id="glowPreviewSlot" aria-hidden="true"><span id="glowStrengthPreview"></span></span></span><button type="button" class="size-a small-a range-step" data-range="glowStrengthSlider" data-delta="-5">−</button><input id="glowStrengthSlider" class="size-slider" type="range" min="0" max="100" step="5" value="60" aria-label="ハイライト"><button type="button" class="range-step" data-range="glowStrengthSlider" data-delta="5"><output id="glowStrengthValue" for="glowStrengthSlider">60%</output></button></div>
-<p class="panel-size-note">チャートの拡大はチャート側で変更できます。</p>
-<div class="setting-row" hidden><span class="setting-label">チャート内の文字</span><button type="button" class="size-a small-a range-step" data-range="chartSizeSlider" data-delta="-1">A</button><input id="chartSizeSlider" class="size-slider" type="range" min="0" max="8" step="1" value="3" aria-label="チャート文字サイズ"><button type="button" class="size-a large-a range-step" data-range="chartSizeSlider" data-delta="1">A</button></div>
-<div class="setting-row"><span id="ipaFontLabel" class="setting-label">IPAフォント</span><div id="ipaFontChoices" role="group" aria-labelledby="ipaFontLabel"><button type="button" data-ipa-font="doulos" aria-pressed="true">Doulos SIL</button><button type="button" data-ipa-font="andika" aria-pressed="false">Andika</button></div><select id="ipaFontSelect" hidden aria-hidden="true" tabindex="-1" aria-label="IPAフォント"><option value="doulos">Doulos SIL</option><option value="andika">Andika</option></select></div><div class="setting-row"><label class="setting-label" for="inputColorPicker">入力文字色</label><input id="inputColorPicker" type="color" value="#17365d"></div><div class="setting-row compact-setting"><label><input id="warnToggle" type="checkbox" checked> 組合せ警告</label><button type="button" class="ctl" id="settingsReset" title="設定を初期値に戻す" aria-label="設定を初期値に戻す">設定を初期値に戻す</button></div>
-<div class="settings-footer"><div class="info-links"><button type="button" class="info-link" id="fontInfoBtn">フォントについて</button><button type="button" class="info-link" id="offlineInfoBtn">オフラインで使う</button></div></div>
+<div class="setting-row"><span class="setting-label">入力文字</span><div class="setting-control range-controls"><button type="button" class="size-a small-a range-step" data-range="inputSizeSlider" data-delta="-1">A</button><input id="inputSizeSlider" class="size-slider" type="range" min="16" max="60" step="0.1" value="22" aria-label="入力文字サイズ"><button type="button" class="size-a large-a range-step" data-range="inputSizeSlider" data-delta="1">A</button></div></div>
+<div class="setting-row"><span class="setting-label">パネルの幅</span><div class="setting-control range-controls"><button type="button" class="range-step range-symbol" data-range="panelWidthSlider" data-delta="-10"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 8h10"/></svg></button><input id="panelWidthSlider" class="size-slider" type="range" min="240" max="640" step="10" value="320" aria-label="入力パネルの幅"><button type="button" class="range-step range-symbol" data-range="panelWidthSlider" data-delta="10"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 8h10M8 3v10"/></svg></button></div></div>
+<div class="setting-row glow-setting-row"><span class="setting-label" id="glowStrengthLabel"><span class="glow-label-text">ハイライト</span><span id="glowPreviewSlot" aria-hidden="true"><span class="settings-glow-preview" id="glowStrengthPreview" aria-hidden="true">ə</span></span><output id="glowStrengthValue" for="glowStrengthSlider">60%</output></span><div class="setting-control range-controls"><button type="button" class="range-step range-symbol" data-range="glowStrengthSlider" data-delta="-5"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 8h10"/></svg></button><input id="glowStrengthSlider" class="size-slider" type="range" min="0" max="100" step="5" value="60" aria-label="ハイライト"><button type="button" class="range-step range-symbol" data-range="glowStrengthSlider" data-delta="5"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M3 8h10M8 3v10"/></svg></button></div></div>
+<div class="setting-row" hidden><span class="setting-label">チャート内の文字</span><div class="setting-control range-controls"><button type="button" class="size-a small-a range-step" data-range="chartSizeSlider" data-delta="-1">A</button><input id="chartSizeSlider" class="size-slider" type="range" min="0" max="8" step="1" value="3" aria-label="チャート文字サイズ"><button type="button" class="size-a large-a range-step" data-range="chartSizeSlider" data-delta="1">A</button></div></div>
+<div class="setting-row"><span id="ipaFontLabel" class="setting-label">IPAフォント</span><div id="ipaFontChoices" class="setting-control" role="group" aria-labelledby="ipaFontLabel"><button type="button" data-ipa-font="doulos" aria-pressed="true">Doulos SIL</button><button type="button" data-ipa-font="andika" aria-pressed="false">Andika</button></div><select id="ipaFontSelect" hidden aria-hidden="true" tabindex="-1" aria-label="IPAフォント"><option value="doulos">Doulos SIL</option><option value="andika">Andika</option></select></div><div class="setting-row"><label class="setting-label" for="inputColorPicker">入力文字色</label><input class="setting-control" id="inputColorPicker" type="color" value="#17365d"></div><label class="setting-label warning-setting"><input id="warnToggle" type="checkbox" checked> 組合せ警告</label>
+<div class="settings-footer"><div class="info-links"><button type="button" class="info-link" id="fontInfoBtn">フォントについて</button><button type="button" class="info-link" id="offlineInfoBtn">オフラインで使う</button></div><button type="button" class="ctl" id="settingsReset" title="設定を初期値に戻す" aria-label="設定を初期値に戻す">設定を初期値に戻す</button></div>
+<p class="zoom-setting-note" id="zoomSettingNote"></p>
 <details class="file-settings" id="translationFiles">
  <summary id="translationFileTitle">翻訳</summary>
  <div class="translation-file-actions">
@@ -895,10 +911,18 @@ function loadInputProfile(){
  applyInputSize(size);document.getElementById('floatingEditor').classList.toggle('input-panel-phone',inputDevice.matches);
  window.dispatchEvent(new Event('esa-panel-layout'));
 }
-let inputSizeFrame=0,pendingInputSize=null;
-function queueInputSize(size){
+let inputSizeFrame=0,pendingInputSize=null,pendingInputSizeButton=null;
+function queueInputSize(size,button=null){
+ pendingInputSizeButton=button;
  pendingInputSize=Number(size);if(inputSizeFrame)return;
- inputSizeFrame=requestAnimationFrame(()=>{inputSizeFrame=0;const value=applyInputSize(pendingInputSize);try{localStorage.setItem('esakits.ipa.input-font.'+inputProfile()+'.v1',String(value));}catch(e){}});
+ inputSizeFrame=requestAnimationFrame(()=>{
+  inputSizeFrame=0;
+  const geometry=window.esaPanelGeometry,button=pendingInputSizeButton;
+  const apply=()=>applyInputSize(pendingInputSize);
+  if(!button)geometry?.endInputStep();
+  const value=button&&geometry?geometry.stepInput(button,apply):apply();
+  try{localStorage.setItem('esakits.ipa.input-font.'+inputProfile()+'.v1',String(value));}catch(e){}
+ });
 }
 inputSizeSlider.addEventListener('input',function(){queueInputSize(this.value);});
 window.esaSetInputPixels=queueInputSize;
@@ -921,17 +945,19 @@ byId('settingsReset').addEventListener('click',function(){
 document.querySelectorAll('.range-step').forEach(button=>{
  const slider=document.getElementById(button.dataset.range),delta=Number(button.dataset.delta);
  function label(){button.setAttribute('aria-label',slider.getAttribute('aria-label')+(delta<0?' −':' ＋'));}
- button.addEventListener('click',()=>{const anchor=slider.id==='panelWidthSlider'?button.getBoundingClientRect():null;slider.value=String(Math.max(Number(slider.min),Math.min(Number(slider.max),(slider.id==='panelWidthSlider'?document.getElementById('floatingEditor').getBoundingClientRect().width*(window.visualViewport?.scale||1):Number(slider.value))+delta)));slider.dispatchEvent(new Event('input',{bubbles:true}));if(anchor&&window.esaPanelGeometry){const after=button.getBoundingClientRect(),panel=document.getElementById('floatingEditor').getBoundingClientRect();window.esaPanelGeometry.move(panel.left+anchor.left-after.left,panel.top+anchor.top-after.top,true);}});
+ button.addEventListener('click',()=>{const anchor=slider.id==='panelWidthSlider'?button.getBoundingClientRect():null;slider.value=String(Math.max(Number(slider.min),Math.min(Number(slider.max),(slider.id==='panelWidthSlider'?document.getElementById('floatingEditor').getBoundingClientRect().width*(window.visualViewport?.scale||1):Number(slider.value))+delta)));
+ if(slider===inputSizeSlider){queueInputSize(slider.value,button);return;}
+ slider.dispatchEvent(new Event('input',{bubbles:true}));if(anchor&&window.esaPanelGeometry){const after=button.getBoundingClientRect(),panel=document.getElementById('floatingEditor').getBoundingClientRect();window.esaPanelGeometry.move(panel.left+anchor.left-after.left,panel.top+anchor.top-after.top,true);}});
  document.getElementById('languageSelect').addEventListener('change',()=>queueMicrotask(label));window.esaI18n.ready.then(label);label();
 });
 chartSizeSlider.addEventListener('input',function(){applyChartSize(this.value);});
 window.addEventListener('esa-settings-import',()=>{
  if(inputSizeFrame)cancelAnimationFrame(inputSizeFrame);
- inputSizeFrame=0;pendingInputSize=null;
+ inputSizeFrame=0;pendingInputSize=null;pendingInputSizeButton=null;
  loadInputProfile();
 });
 loadInputProfile();inputDevice.addEventListener('change',loadInputProfile);applyChartSize(chartSizeSlider.value);
-var settingsToggle=byId('settingsToggle'),settingsPanel=byId('settingsPanel');
+var settingsToggle=byId('settingsToggle'),settingsPanel=byId('settingsPanel'),settingsEditor=byId('floatingEditor');
 settingsToggle.addEventListener('click',function(){
  var opening=settingsPanel.hidden;
  settingsPanel.hidden=!opening;
@@ -939,7 +965,7 @@ settingsToggle.addEventListener('click',function(){
 });
 document.addEventListener('pointerdown',function(e){
  if(settingsPanel.hidden||document.querySelector('#fontInfoDialog[open],#offlineInfoDialog[open]'))return;
- if(settingsPanel.contains(e.target)||settingsToggle.contains(e.target))return;
+ if(settingsEditor.contains(e.target))return;
  settingsPanel.hidden=true;settingsToggle.setAttribute('aria-expanded','false');
 });
 document.addEventListener('keydown',function(e){
@@ -1124,6 +1150,11 @@ window.esaI18n.ready.then(function(){
  const catalog=window.esaI18n;
  const selector=document.getElementById("languageSelect");if(!selector)return;
  const bySource=new Map(rows.filter(r=>r.ja).map(r=>[r.ja.trim(),r]));
+ const zoomNote=document.getElementById("zoomSettingNote");
+ const zoomIcon=document.querySelector("#chartZoomToggle svg").cloneNode(true);
+ const zoomNoteBefore=document.createTextNode(""),zoomNoteAfter=document.createTextNode("");
+ const zoomNoteKey="チャートの文字を拡大したいときは、メインウィンドウ右上の {zoomIcon} ボタンを押してください。";
+ zoomNote.append(zoomNoteBefore,zoomIcon,zoomNoteAfter);
  const originalText=new WeakMap(),originalAttrs=new WeakMap();let active="ja";
  function translateText(raw){
   const key=raw.trim();if(!key)return raw;
@@ -1147,11 +1178,16 @@ window.esaI18n.ready.then(function(){
   const caption=document.querySelector(".v83-label");const captionValue='v84.0';if(caption.textContent!==captionValue)caption.textContent=captionValue;
   document.documentElement.dir="ltr";
   document.documentElement.classList.toggle("is-persian",window.esaI18n.isRtl(active));
+  zoomNote.dir=catalog.isRtl(active)?"rtl":"ltr";
+  const parts=window.esaI18n.t(zoomNoteKey,active).split("{zoomIcon}");
+  const [before,after]=parts.length===2?parts:zoomNoteKey.split("{zoomIcon}");
+  if(zoomNoteBefore.data!==before)zoomNoteBefore.data=before;
+  if(zoomNoteAfter.data!==after)zoomNoteAfter.data=after;
   const root=document.querySelector("main.app")||document.body;
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   while(walker.nextNode()){
    const n=walker.currentNode;
-   if(n.parentElement&&n.parentElement.closest("#languageSelect,.v83-label,#toast,#languagePickerButton,#languagePickerMenu,#outVisual,#translationFiles,#settingsFiles"))continue;
+   if(n.parentElement&&n.parentElement.closest("#languageSelect,.v83-label,#toast,#languagePickerButton,#languagePickerMenu,#outVisual,#translationFiles,#settingsFiles,#zoomSettingNote"))continue;
    if(!originalText.has(n))originalText.set(n,n.nodeValue);
    const raw=originalText.get(n),value=translateText(raw);
    if(n.nodeValue!==value)n.nodeValue=value;
@@ -1264,13 +1300,13 @@ const key='esakits.ipa.floating-editor.v1';
 const widthSlider=document.getElementById('panelWidthSlider');
 function panelProfile(){return matchMedia('(max-width:700px)').matches?'phone':'desktop';}
 function preferredWidth(){var n=panelProfile()==='phone'?320:440;try{const v=Number(localStorage.getItem('esakits.ipa.panel-width.'+panelProfile()+'.v1'));if(v>=240&&v<=(panelProfile()==='phone'?640:1200))n=v;}catch(e){}return n;}
-let position=null,drag=null,placeFrame=0;
+let position=null,drag=null,placeFrame=0,inputStep=null;
 function readPosition(){
  try{const p=JSON.parse(localStorage.getItem(key));if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))return {x:Math.max(0,Math.min(1,p.x)),y:Math.max(0,Math.min(1,p.y))};}catch(e){}
  return null;
 }
 position=readPosition();
-window.addEventListener('esa-settings-import',()=>{position=readPosition();place();});
+window.addEventListener('esa-settings-import',()=>{endInputStep();position=readPosition();place();});
 function bounds(){
  const v=window.visualViewport,s=Math.max(.1,v?.scale||1),pad=8/s;
  const style=getComputedStyle(panel),safe=side=>(parseFloat(style.getPropertyValue('--float-safe-'+side))||0)/s;
@@ -1281,6 +1317,7 @@ function bounds(){
 }
 function place(){
  placeFrame=0;const b=bounds();
+ if(inputStep&&document.getElementById('settingsPanel').hidden)endInputStep();
  panel.style.transformOrigin='0 0';panel.style.transform='scale('+(1/b.scale)+')';
  panel.style.setProperty('--panel-vh',(b.h*b.scale+16)+'px');
  const phone=panelProfile()==='phone';
@@ -1294,15 +1331,33 @@ function place(){
  try{const saved=Number(localStorage.getItem('esakits.ipa.panel-width-font.'+panelProfile()+'.v1'));if(saved>=16&&saved<=120)baselineFont=saved;}catch(e){}
  const extraWidth=Math.max(0,Math.round((fontPx-baselineFont)*(phone?2.4:3.2)));
  const range=window.esaEditorGeometry?.range;
- const width=Math.min(b.w*b.scale,range?.freezeWidth?range.width:Number(widthSlider.value)+extraWidth);
+ const width=Math.min(b.w*b.scale,range?.freezeWidth?range.width:inputStep?.width??Number(widthSlider.value)+extraWidth);
  panel.style.width=width+'px';
- panel.classList.toggle('input-panel-phone',phone);panel.classList.toggle('input-panel-compact',width<316);
+ panel.classList.toggle('input-panel-phone',phone);if(!range?.widthDrag)panel.classList.toggle('input-panel-compact',width<316);
  const r=panel.getBoundingClientRect(),dx=Math.max(0,b.w-r.width),dy=Math.max(0,b.h-r.height);
  const x=position?b.x+position.x*dx:b.x+((innerWidth>700)?dx:0);
  const y=position?b.y+position.y*dy:b.y+((innerWidth>700&&document.getElementById('chartZoomToggle').getAttribute('aria-expanded')!=='true')?Math.min(Math.max(0,110/b.scale-b.y),dy):dy);
  panel.style.left=x+'px';panel.style.top=y+'px';
- if(range){const r=range.control.getBoundingClientRect(),pr=panel.getBoundingClientRect();panel.style.left=Math.max(b.x,Math.min(b.x+b.w-pr.width,x+range.left-r.left))+'px';panel.style.top=Math.max(b.y,Math.min(b.y+b.h-pr.height,y+range.top-r.top))+'px';}
+ const anchor=range||inputStep;
+ if(anchor){const r=anchor.control.getBoundingClientRect(),pr=panel.getBoundingClientRect();panel.style.left=Math.max(b.x,Math.min(b.x+b.w-pr.width,x+anchor.left-r.left))+'px';panel.style.top=Math.max(b.y,Math.min(b.y+b.h-pr.height,y+anchor.top-r.top))+'px';}
  notifyPanel();
+}
+function stepInput(control,apply){
+ const b=bounds(),r=panel.getBoundingClientRect(),target=control.getBoundingClientRect(),input=document.getElementById('out');
+ inputStep={control,left:target.left,top:target.top,width:r.width*b.scale};
+ const room=input.getBoundingClientRect().height+Math.max(0,r.top-b.y);
+ panel.style.setProperty('--input-step-height',room*b.scale+'px');
+ panel.classList.add('input-font-stepping');
+ const value=apply();
+ if(placeFrame)cancelAnimationFrame(placeFrame);
+ place();
+ return value;
+}
+function endInputStep(){
+ if(!inputStep)return;
+ inputStep=null;
+ panel.classList.remove('input-font-stepping');
+ panel.style.removeProperty('--input-step-height');
 }
 function notifyPanel(){
  const f=document.getElementById('v83ChartFrame'),fr=f.getBoundingClientRect(),r=panel.getBoundingClientRect(),sx=fr.width/f.clientWidth,sy=fr.height/f.clientHeight;
@@ -1319,6 +1374,7 @@ function move(x,y,save=false){
 }
 handle.addEventListener('pointerdown',e=>{
  if(e.button!==0)return;e.preventDefault();
+ endInputStep();
  const r=panel.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top};
  handle.setPointerCapture(e.pointerId);document.body.classList.add('input-panel-dragging');
 });
@@ -1329,11 +1385,11 @@ function end(e){
  const r=panel.getBoundingClientRect();move(r.left,r.top,true);
 }
 handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end);handle.addEventListener('lostpointercapture',end);
-function home(){position=null;try{localStorage.removeItem(key);}catch(e){}place();}
+function home(){endInputStep();position=null;try{localStorage.removeItem(key);}catch(e){}place();}
 handle.addEventListener('keydown',e=>{
  if(e.key==='Home'){e.preventDefault();home();return;}
  const shifts={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},d=shifts[e.key];if(!d)return;
- e.preventDefault();const r=panel.getBoundingClientRect(),step=(e.shiftKey?40:10)/bounds().scale;move(r.left+d[0]*step,r.top+d[1]*step,true);
+ e.preventDefault();endInputStep();const r=panel.getBoundingClientRect(),step=(e.shiftKey?40:10)/bounds().scale;move(r.left+d[0]*step,r.top+d[1]*step,true);
 });
 function labels(){
  const lang=document.getElementById('languageSelect').value;
@@ -1341,7 +1397,7 @@ function labels(){
  document.getElementById('inputPanelTitle').textContent='IPA Keyboard';handle.setAttribute('aria-label',t[1]);panel.setAttribute('aria-label',t[0]);
 }
 document.getElementById('languageSelect').addEventListener('change',()=>{labels();requestAnimationFrame(place);});
-function setWidthReference(){try{localStorage.setItem('esakits.ipa.panel-width-font.'+panelProfile()+'.v1',String(parseFloat(getComputedStyle(document.getElementById('out')).fontSize)));}catch(e){}}
+function setWidthReference(){endInputStep();try{localStorage.setItem('esakits.ipa.panel-width-font.'+panelProfile()+'.v1',String(parseFloat(getComputedStyle(document.getElementById('out')).fontSize)));}catch(e){}}
 widthSlider.addEventListener('input',()=>{setWidthReference();try{localStorage.setItem('esakits.ipa.panel-width.'+panelProfile()+'.v1',widthSlider.value);}catch(e){}place();});
 window.addEventListener('esa-panel-layout',queuePlace);
 window.addEventListener('resize',queuePlace);
@@ -1349,7 +1405,7 @@ window.addEventListener('scroll',queuePlace,{passive:true});
 window.visualViewport?.addEventListener('resize',queuePlace);
 window.visualViewport?.addEventListener('scroll',queuePlace);
 new ResizeObserver(queuePlace).observe(panel);
-window.esaPanelGeometry={bounds,place,move,profile:panelProfile,setWidthReference};
+window.esaPanelGeometry={bounds,place,move,profile:panelProfile,setWidthReference,stepInput,endInputStep};
 labels();place();window.esaI18n.ready.then(labels);
 })();
 </script>
@@ -1375,22 +1431,34 @@ picker.addEventListener('change',apply);document.getElementById('v83ChartFrame')
 <script id="v8315-feedback-settings">
 (function(){
 'use strict';
-const slider=document.getElementById('glowStrengthSlider'),value=document.getElementById('glowStrengthValue'),frame=document.getElementById('v83ChartFrame'),preview=document.getElementById('glowStrengthPreview'),key='esakits.ipa.glow-strength.v1';
+const slider=document.getElementById('glowStrengthSlider'),value=document.getElementById('glowStrengthValue'),frame=document.getElementById('v83ChartFrame'),key='esakits.ipa.glow-strength.v1';
+const slot=document.getElementById('glowPreviewSlot'),settings=document.getElementById('settingsPanel'),panel=document.getElementById('floatingEditor');
+const preview=document.getElementById('glowStrengthPreview');
 // The chart halo is outside its inverted chart surface. Match that compositing
-// by painting the preview outside the inverted editor, anchored to its label.
-preview.setAttribute('aria-hidden','true');document.body.appendChild(preview);
+// and paint order in the preview.
+document.body.append(preview);
 function positionPreview(){
- const slot=document.getElementById('glowPreviewSlot'),settings=document.getElementById('settingsPanel'),panel=document.getElementById('floatingEditor'),r=slot.getBoundingClientRect(),p=panel.getBoundingClientRect(),grip=panel.querySelector('.input-panel-grip').getBoundingClientRect();
+ const r=slot.getBoundingClientRect(),p=panel.getBoundingClientRect(),grip=panel.querySelector('.input-panel-grip').getBoundingClientRect();
+ const scale=1/(window.visualViewport?.scale||1);
  const visible=!settings.hidden&&r.width>0&&r.top>=Math.max(p.top,grip.bottom)&&r.bottom<=p.bottom&&r.left>=p.left&&r.right<=p.right;
- preview.style.display=visible?'block':'none';if(!visible)return;
- preview.style.left=(r.left+r.width/2)+'px';preview.style.top=(r.top+r.height/2)+'px';preview.style.transform='translate(-50%,-50%) scale('+(1/(window.visualViewport?.scale||1))+')';
+ preview.style.display=visible?'grid':'none';if(!visible)return;
+ preview.style.left=(r.left+r.width/2)+'px';preview.style.top=(r.top+r.height/2)+'px';preview.style.transform='translate(-50%,-50%) scale('+scale+')';
 }
 let strength=60;
 try{const saved=localStorage.getItem(key);if(saved!==null&&Number.isFinite(Number(saved)))strength=Math.max(0,Math.min(100,Number(saved)));}catch(e){}
 function apply(){
  slider.value=String(strength);value.value=strength+'%';slider.setAttribute('aria-valuetext',strength+'%');
  const root=frame.contentDocument?.documentElement;
- if(root){root.style.setProperty('--feedback-strength',String(strength/100));const appearance=frame.contentWindow?.esaFeedbackAppearance;if(appearance){preview.style.backgroundImage=appearance.background;preview.style.setProperty('--feedback-rgb',getComputedStyle(root).getPropertyValue('--feedback-rgb'));preview.style.setProperty('--feedback-strength',String(strength/100));preview.style.width=preview.style.height='28px';}}positionPreview();
+ if(root){
+  root.style.setProperty('--feedback-strength',String(strength/100));
+  const appearance=frame.contentWindow?.esaFeedbackAppearance;
+  if(appearance){
+   preview.style.setProperty('--glow-preview-paint',appearance.background);
+   preview.style.setProperty('--feedback-rgb',getComputedStyle(root).getPropertyValue('--feedback-rgb'));
+   preview.style.setProperty('--feedback-strength',String(strength/100));
+  }
+ }
+ positionPreview();
 }
 slider.addEventListener('input',()=>{strength=Number(slider.value);try{localStorage.setItem(key,String(strength));}catch(e){}apply();});
 frame.addEventListener('load',apply);document.getElementById('contrastToggle').addEventListener('click',apply);apply();window.esaI18n.ready.then(apply);

@@ -31,7 +31,7 @@ for(const control of document.querySelectorAll('#settingsPanel input[type="range
 function endRange(e){if(range?.id!==e.pointerId)return;range=null;requestAnimationFrame(()=>{apply();const r=panel.getBoundingClientRect();api.move(r.left,r.top,true);api.place();});}
 for(const type of ['pointerup','pointercancel'])document.addEventListener(type,endRange,true);
 function begin(e,axis){
- if(e.button!==0||active)return;e.preventDefault();e.stopPropagation();
+ if(e.button!==0||active)return;e.preventDefault();e.stopPropagation();api.endInputStep();
  const b=api.bounds(),r=panel.getBoundingClientRect();active={id:e.pointerId,axis,x:e.clientX,y:e.clientY,left:r.left,top:r.top,panelHeight:r.height,width:r.width*b.scale,height:out.getBoundingClientRect().height*b.scale,scale:b.scale};e.currentTarget.setPointerCapture(e.pointerId);document.body.classList.add('editor-resizing');
 }
 function moving(e){if(!active||active.id!==e.pointerId)return;e.preventDefault();const a=active,dx=(e.clientX-a.x)*a.scale,dy=(e.clientY-a.y)*a.scale;if(/[ew]/.test(a.axis))setWidth(a.width+(a.axis.includes('w')?-dx:dx));if(/[ns]/.test(a.axis))setHeight(a.height+(a.axis.includes('n')?-dy:dy));const r=panel.getBoundingClientRect();api.move(a.left+(a.axis.includes('w')?a.width/a.scale-r.width:0),a.top+(a.axis.includes('n')?a.panelHeight-r.height:0));}
@@ -39,7 +39,7 @@ function end(e){if(!active||active.id!==e.pointerId)return;const r=panel.getBoun
 function autoHeight(){try{localStorage.removeItem(heightKey());localStorage.removeItem(heightFontKey());}catch(e){}delete out.dataset.manualHeight;out.style.height='auto';const phone=api.profile()==='phone';out.style.height=Math.min(phone?120:420,Math.max(phone?36:44,out.scrollHeight+2))+'px';window.dispatchEvent(new Event('esa-panel-layout'));}
 for(const h of[...handles,divider]){
  const axis=h.dataset.axis||'s';h.addEventListener('pointerdown',e=>begin(e,axis));h.addEventListener('pointermove',moving);for(const type of['pointerup','pointercancel','lostpointercapture'])h.addEventListener(type,end);
- h.addEventListener('keydown',e=>{if(e.key==='Home'){e.preventDefault();autoHeight();return;}const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];if(!delta)return;e.preventDefault();const step=delta*(e.shiftKey?40:10),r=panel.getBoundingClientRect(),scale=api.bounds().scale;if(/[ew]/.test(axis)&&/Left|Right/.test(e.key))setWidth(r.width*scale+step);if(/[ns]/.test(axis)&&/Up|Down/.test(e.key))setHeight(out.getBoundingClientRect().height*scale+step);api.move(r.left,r.top,true);api.place();});
+ h.addEventListener('keydown',e=>{if(e.key==='Home'){e.preventDefault();autoHeight();return;}const delta={ArrowLeft:-1,ArrowRight:1,ArrowUp:-1,ArrowDown:1}[e.key];if(!delta)return;e.preventDefault();api.endInputStep();const step=delta*(e.shiftKey?40:10),r=panel.getBoundingClientRect(),scale=api.bounds().scale;if(/[ew]/.test(axis)&&/Left|Right/.test(e.key))setWidth(r.width*scale+step);if(/[ns]/.test(axis)&&/Up|Down/.test(e.key))setHeight(out.getBoundingClientRect().height*scale+step);api.move(r.left,r.top,true);api.place();});
 }
 divider.addEventListener('dblclick',autoHeight);
 const distance=t=>Math.hypot(t[0].clientX-t[1].clientX,t[0].clientY-t[1].clientY);

@@ -427,6 +427,8 @@ html[data-inverse="true"] #v83ChartFrame{filter:none}
 #floatingEditor.input-panel-phone{--editor-button:28px;--editor-icon:16px;padding:6px}
 #floatingEditor .output{min-height:44px;max-height:min(420px,calc(var(--panel-vh,100dvh)*.55));padding:5px 7px;line-height:1.35;border-width:1px}
 #floatingEditor.input-panel-phone .output{min-height:36px;max-height:min(120px,calc(var(--panel-vh,100dvh)*.25));padding:4px 6px}
+#floatingEditor.input-font-stepping .output{max-height:min(420px,calc(var(--panel-vh,100dvh)*.55),var(--input-step-height))}
+#floatingEditor.input-panel-phone.input-font-stepping .output{max-height:min(120px,calc(var(--panel-vh,100dvh)*.25),var(--input-step-height))}
 #floatingEditor .input-panel-grip{gap:5px;margin:-2px -1px 4px}
 #floatingEditor .input-panel-grip{position:sticky;top:0;z-index:6;background:#fafaf9}
 #floatingEditor #inputPanelDrag{min-height:24px;padding:0 3px;font-size:11px;gap:5px;min-width:0}
@@ -634,7 +636,7 @@ html[data-inverse="true"] .info-dialog,html[data-inverse="true"] .confirm-dialog
 html:lang(ja) #floatingEditor #diaPosition [data-pos="auto"]{font-size:12px}
 html:lang(ja) #floatingEditor.input-panel-phone #diaPosition [data-pos="auto"]{font-size:11px}
 #settingsPanel{container-type:inline-size}
-#floatingEditor #settingsPanel .setting-row{grid-template-columns:minmax(0,112px) minmax(0,1fr);gap:4px 8px;min-height:32px}
+#floatingEditor #settingsPanel .setting-row{grid-template-columns:minmax(0,124px) minmax(0,1fr);gap:4px 8px;min-height:32px}
 #settingsPanel .setting-label{white-space:normal;overflow-wrap:anywhere}
 #settingsPanel .setting-control{min-width:0}
 #settingsPanel .range-controls{display:grid;grid-template-columns:28px minmax(0,1fr) 28px;align-items:center;gap:6px}
@@ -646,8 +648,8 @@ html:lang(ja) #floatingEditor.input-panel-phone #diaPosition [data-pos="auto"]{f
 #settingsPanel .zoom-setting-note svg{width:1.15em;height:1.15em;vertical-align:-.2em;margin-inline:.12em}
 #glowStrengthLabel{display:flex;align-items:center;gap:4px;white-space:normal}
 #glowStrengthLabel .glow-label-text{flex:1;min-width:0;position:relative;z-index:1}
-#glowStrengthValue{font:10px system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums}
-#glowPreviewSlot{position:relative;flex:0 0 15px;width:15px;height:20px;pointer-events:none}
+#glowStrengthValue{flex:none;inline-size:3em;font:10px system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:end}
+#glowPreviewSlot{position:relative;flex:0 0 28px;width:28px;height:28px;pointer-events:none}
 #glowStrengthPreview{position:fixed;display:none;z-index:2147483647;width:28px;height:28px;transform:translate(-50%,-50%);border:0;border-radius:50%;box-shadow:none;pointer-events:none}
 @container (max-width:270px){
  #floatingEditor #settingsPanel .setting-row{grid-template-columns:minmax(0,1fr);padding-block:3px}
@@ -877,10 +879,18 @@ function loadInputProfile(){
  applyInputSize(size);document.getElementById('floatingEditor').classList.toggle('input-panel-phone',inputDevice.matches);
  window.dispatchEvent(new Event('esa-panel-layout'));
 }
-let inputSizeFrame=0,pendingInputSize=null;
-function queueInputSize(size){
+let inputSizeFrame=0,pendingInputSize=null,pendingInputSizeButton=null;
+function queueInputSize(size,button=null){
+ pendingInputSizeButton=button;
  pendingInputSize=Number(size);if(inputSizeFrame)return;
- inputSizeFrame=requestAnimationFrame(()=>{inputSizeFrame=0;const value=applyInputSize(pendingInputSize);try{localStorage.setItem('esakits.ipa.input-font.'+inputProfile()+'.v1',String(value));}catch(e){}});
+ inputSizeFrame=requestAnimationFrame(()=>{
+  inputSizeFrame=0;
+  const geometry=window.esaPanelGeometry,button=pendingInputSizeButton;
+  const apply=()=>applyInputSize(pendingInputSize);
+  if(!button)geometry?.endInputStep();
+  const value=button&&geometry?geometry.stepInput(button,apply):apply();
+  try{localStorage.setItem('esakits.ipa.input-font.'+inputProfile()+'.v1',String(value));}catch(e){}
+ });
 }
 inputSizeSlider.addEventListener('input',function(){queueInputSize(this.value);});
 window.esaSetInputPixels=queueInputSize;
@@ -903,12 +913,14 @@ byId('settingsReset').addEventListener('click',function(){
 document.querySelectorAll('.range-step').forEach(button=>{
  const slider=document.getElementById(button.dataset.range),delta=Number(button.dataset.delta);
  function label(){button.setAttribute('aria-label',slider.getAttribute('aria-label')+(delta<0?' −':' ＋'));}
- button.addEventListener('click',()=>{const anchor=slider.id==='panelWidthSlider'?button.getBoundingClientRect():null;slider.value=String(Math.max(Number(slider.min),Math.min(Number(slider.max),(slider.id==='panelWidthSlider'?document.getElementById('floatingEditor').getBoundingClientRect().width*(window.visualViewport?.scale||1):Number(slider.value))+delta)));slider.dispatchEvent(new Event('input',{bubbles:true}));if(anchor&&window.esaPanelGeometry){const after=button.getBoundingClientRect(),panel=document.getElementById('floatingEditor').getBoundingClientRect();window.esaPanelGeometry.move(panel.left+anchor.left-after.left,panel.top+anchor.top-after.top,true);}});
+ button.addEventListener('click',()=>{const anchor=slider.id==='panelWidthSlider'?button.getBoundingClientRect():null;slider.value=String(Math.max(Number(slider.min),Math.min(Number(slider.max),(slider.id==='panelWidthSlider'?document.getElementById('floatingEditor').getBoundingClientRect().width*(window.visualViewport?.scale||1):Number(slider.value))+delta)));
+ if(slider===inputSizeSlider){queueInputSize(slider.value,button);return;}
+ slider.dispatchEvent(new Event('input',{bubbles:true}));if(anchor&&window.esaPanelGeometry){const after=button.getBoundingClientRect(),panel=document.getElementById('floatingEditor').getBoundingClientRect();window.esaPanelGeometry.move(panel.left+anchor.left-after.left,panel.top+anchor.top-after.top,true);}});
  document.getElementById('languageSelect').addEventListener('change',()=>queueMicrotask(label));window.esaI18n.ready.then(label);label();
 });
 chartSizeSlider.addEventListener('input',function(){applyChartSize(this.value);});
 loadInputProfile();inputDevice.addEventListener('change',loadInputProfile);applyChartSize(chartSizeSlider.value);
-var settingsToggle=byId('settingsToggle'),settingsPanel=byId('settingsPanel');
+var settingsToggle=byId('settingsToggle'),settingsPanel=byId('settingsPanel'),settingsEditor=byId('floatingEditor');
 settingsToggle.addEventListener('click',function(){
  var opening=settingsPanel.hidden;
  settingsPanel.hidden=!opening;
@@ -916,7 +928,7 @@ settingsToggle.addEventListener('click',function(){
 });
 document.addEventListener('pointerdown',function(e){
  if(settingsPanel.hidden||document.querySelector('#fontInfoDialog[open],#offlineInfoDialog[open]'))return;
- if(settingsPanel.contains(e.target)||settingsToggle.contains(e.target))return;
+ if(settingsEditor.contains(e.target))return;
  settingsPanel.hidden=true;settingsToggle.setAttribute('aria-expanded','false');
 });
 document.addEventListener('keydown',function(e){
@@ -1251,7 +1263,7 @@ const key='esakits.ipa.floating-editor.v1';
 const widthSlider=document.getElementById('panelWidthSlider');
 function panelProfile(){return matchMedia('(max-width:700px)').matches?'phone':'desktop';}
 function preferredWidth(){var n=panelProfile()==='phone'?320:440;try{const v=Number(localStorage.getItem('esakits.ipa.panel-width.'+panelProfile()+'.v1'));if(v>=240&&v<=(panelProfile()==='phone'?640:1200))n=v;}catch(e){}return n;}
-let position=null,drag=null,placeFrame=0;
+let position=null,drag=null,placeFrame=0,inputStep=null;
 try{const p=JSON.parse(localStorage.getItem(key));if(p&&Number.isFinite(p.x)&&Number.isFinite(p.y))position={x:Math.max(0,Math.min(1,p.x)),y:Math.max(0,Math.min(1,p.y))};}catch(e){}
 function bounds(){
  const v=window.visualViewport,s=Math.max(.1,v?.scale||1),pad=8/s;
@@ -1263,6 +1275,7 @@ function bounds(){
 }
 function place(){
  placeFrame=0;const b=bounds();
+ if(inputStep&&document.getElementById('settingsPanel').hidden)endInputStep();
  panel.style.transformOrigin='0 0';panel.style.transform='scale('+(1/b.scale)+')';
  panel.style.setProperty('--panel-vh',(b.h*b.scale+16)+'px');
  const phone=panelProfile()==='phone';
@@ -1276,15 +1289,33 @@ function place(){
  try{const saved=Number(localStorage.getItem('esakits.ipa.panel-width-font.'+panelProfile()+'.v1'));if(saved>=16&&saved<=120)baselineFont=saved;}catch(e){}
  const extraWidth=Math.max(0,Math.round((fontPx-baselineFont)*(phone?2.4:3.2)));
  const range=window.esaEditorGeometry?.range;
- const width=Math.min(b.w*b.scale,range?.freezeWidth?range.width:Number(widthSlider.value)+extraWidth);
+ const width=Math.min(b.w*b.scale,range?.freezeWidth?range.width:inputStep?.width??Number(widthSlider.value)+extraWidth);
  panel.style.width=width+'px';
  panel.classList.toggle('input-panel-phone',phone);panel.classList.toggle('input-panel-compact',width<316);
  const r=panel.getBoundingClientRect(),dx=Math.max(0,b.w-r.width),dy=Math.max(0,b.h-r.height);
  const x=position?b.x+position.x*dx:b.x+((innerWidth>700)?dx:0);
  const y=position?b.y+position.y*dy:b.y+((innerWidth>700&&document.getElementById('chartZoomToggle').getAttribute('aria-expanded')!=='true')?Math.min(Math.max(0,110/b.scale-b.y),dy):dy);
  panel.style.left=x+'px';panel.style.top=y+'px';
- if(range){const r=range.control.getBoundingClientRect(),pr=panel.getBoundingClientRect();panel.style.left=Math.max(b.x,Math.min(b.x+b.w-pr.width,x+range.left-r.left))+'px';panel.style.top=Math.max(b.y,Math.min(b.y+b.h-pr.height,y+range.top-r.top))+'px';}
+ const anchor=range||inputStep;
+ if(anchor){const r=anchor.control.getBoundingClientRect(),pr=panel.getBoundingClientRect();panel.style.left=Math.max(b.x,Math.min(b.x+b.w-pr.width,x+anchor.left-r.left))+'px';panel.style.top=Math.max(b.y,Math.min(b.y+b.h-pr.height,y+anchor.top-r.top))+'px';}
  notifyPanel();
+}
+function stepInput(control,apply){
+ const b=bounds(),r=panel.getBoundingClientRect(),target=control.getBoundingClientRect(),input=document.getElementById('out');
+ inputStep={control,left:target.left,top:target.top,width:r.width*b.scale};
+ const room=input.getBoundingClientRect().height+Math.max(0,r.top-b.y);
+ panel.style.setProperty('--input-step-height',room*b.scale+'px');
+ panel.classList.add('input-font-stepping');
+ const value=apply();
+ if(placeFrame)cancelAnimationFrame(placeFrame);
+ place();
+ return value;
+}
+function endInputStep(){
+ if(!inputStep)return;
+ inputStep=null;
+ panel.classList.remove('input-font-stepping');
+ panel.style.removeProperty('--input-step-height');
 }
 function notifyPanel(){
  const f=document.getElementById('v83ChartFrame'),fr=f.getBoundingClientRect(),r=panel.getBoundingClientRect(),sx=fr.width/f.clientWidth,sy=fr.height/f.clientHeight;
@@ -1301,6 +1332,7 @@ function move(x,y,save=false){
 }
 handle.addEventListener('pointerdown',e=>{
  if(e.button!==0)return;e.preventDefault();
+ endInputStep();
  const r=panel.getBoundingClientRect();drag={id:e.pointerId,x:e.clientX,y:e.clientY,left:r.left,top:r.top};
  handle.setPointerCapture(e.pointerId);document.body.classList.add('input-panel-dragging');
 });
@@ -1311,11 +1343,11 @@ function end(e){
  const r=panel.getBoundingClientRect();move(r.left,r.top,true);
 }
 handle.addEventListener('pointerup',end);handle.addEventListener('pointercancel',end);handle.addEventListener('lostpointercapture',end);
-function home(){position=null;try{localStorage.removeItem(key);}catch(e){}place();}
+function home(){endInputStep();position=null;try{localStorage.removeItem(key);}catch(e){}place();}
 handle.addEventListener('keydown',e=>{
  if(e.key==='Home'){e.preventDefault();home();return;}
  const shifts={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]},d=shifts[e.key];if(!d)return;
- e.preventDefault();const r=panel.getBoundingClientRect(),step=(e.shiftKey?40:10)/bounds().scale;move(r.left+d[0]*step,r.top+d[1]*step,true);
+ e.preventDefault();endInputStep();const r=panel.getBoundingClientRect(),step=(e.shiftKey?40:10)/bounds().scale;move(r.left+d[0]*step,r.top+d[1]*step,true);
 });
 function labels(){
  const lang=document.getElementById('languageSelect').value;
@@ -1323,7 +1355,7 @@ function labels(){
  document.getElementById('inputPanelTitle').textContent='IPA Keyboard';handle.setAttribute('aria-label',t[1]);panel.setAttribute('aria-label',t[0]);
 }
 document.getElementById('languageSelect').addEventListener('change',()=>{labels();requestAnimationFrame(place);});
-function setWidthReference(){try{localStorage.setItem('esakits.ipa.panel-width-font.'+panelProfile()+'.v1',String(parseFloat(getComputedStyle(document.getElementById('out')).fontSize)));}catch(e){}}
+function setWidthReference(){endInputStep();try{localStorage.setItem('esakits.ipa.panel-width-font.'+panelProfile()+'.v1',String(parseFloat(getComputedStyle(document.getElementById('out')).fontSize)));}catch(e){}}
 widthSlider.addEventListener('input',()=>{setWidthReference();try{localStorage.setItem('esakits.ipa.panel-width.'+panelProfile()+'.v1',widthSlider.value);}catch(e){}place();});
 window.addEventListener('esa-panel-layout',queuePlace);
 window.addEventListener('resize',queuePlace);
@@ -1331,7 +1363,7 @@ window.addEventListener('scroll',queuePlace,{passive:true});
 window.visualViewport?.addEventListener('resize',queuePlace);
 window.visualViewport?.addEventListener('scroll',queuePlace);
 new ResizeObserver(queuePlace).observe(panel);
-window.esaPanelGeometry={bounds,place,move,profile:panelProfile,setWidthReference};
+window.esaPanelGeometry={bounds,place,move,profile:panelProfile,setWidthReference,stepInput,endInputStep};
 labels();place();window.esaI18n.ready.then(labels);
 })();
 </script>

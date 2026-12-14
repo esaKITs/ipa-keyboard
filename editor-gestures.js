@@ -27,9 +27,58 @@ function apply(){
 function setHeight(n){try{localStorage.setItem(heightFontKey(),String(parseFloat(getComputedStyle(out).fontSize)));localStorage.setItem(heightKey(),String(Math.round(Math.max(api.profile()==='phone'?36:44,Math.min(1200,n)))));}catch(e){}apply();}
 function setWidth(n){const max=Math.min(api.profile()==='phone'?640:1200,Number(widthSlider.max));const width=Math.round(Math.max(240,Math.min(max,n)));try{localStorage.setItem(`esakits.ipa.panel-width.${api.profile()}.v1`,String(width));}catch(e){}api.setWidthReference();widthSlider.value=String(width);panel.style.width=width+'px';panel.classList.toggle('input-panel-compact',width<316);}
 window.esaEditorGeometry={apply,get range(){return range;},get active(){return !!active;}};
-for(const control of document.querySelectorAll('#settingsPanel input[type="range"]'))control.addEventListener('pointerdown',e=>{const r=control.getBoundingClientRect();range={id:e.pointerId,control,freezeWidth:control.id==='inputSizeSlider',left:r.left,top:r.top,width:panel.getBoundingClientRect().width*api.bounds().scale};});
-function endRange(e){if(range?.id!==e.pointerId)return;range=null;requestAnimationFrame(()=>{apply();const r=panel.getBoundingClientRect();api.move(r.left,r.top,true);api.place();});}
+for(const control of document.querySelectorAll('#settingsPanel input[type="range"]:not(#panelWidthSlider)'))control.addEventListener('pointerdown',e=>{const r=control.getBoundingClientRect();range={id:e.pointerId,control,freezeWidth:control.id==='inputSizeSlider',left:r.left,top:r.top,width:panel.getBoundingClientRect().width*api.bounds().scale};});
+function endRange(e){if(range?.id!==e.pointerId||range.widthDrag)return;range=null;requestAnimationFrame(()=>{apply();const r=panel.getBoundingClientRect();api.move(r.left,r.top,true);api.place();});}
 for(const type of ['pointerup','pointercancel'])document.addEventListener(type,endRange,true);
+let widthFrame=0,pendingWidthX=0;
+function updateWidthFromPointer(){
+ widthFrame=0;
+ // Resizing the panel also resizes its slider. Keep the gesture mapped to its
+ // original track so the new layout cannot feed back into the next value.
+ const {trackLeft,trackWidth,min,max,rtl}=range;
+ const progress=Math.max(0,Math.min(1,(pendingWidthX-trackLeft)/trackWidth));
+ const width=String(Math.round(min+(max-min)*(rtl?1-progress:progress)));
+ if(width===widthSlider.value)return;
+ widthSlider.value=width;
+ widthSlider.dispatchEvent(new Event('input',{bubbles:true}));
+}
+widthSlider.addEventListener('pointerdown',e=>{
+ if(e.button!==0||!e.isPrimary||range)return;
+ e.preventDefault();
+ api.endInputStep();
+ const r=widthSlider.getBoundingClientRect(),scale=api.bounds().scale;
+ const min=Number(widthSlider.min),max=Number(widthSlider.max),rtl=getComputedStyle(widthSlider).direction==='rtl';
+ const padding=7/scale,trackWidth=Math.max(1,r.width-2*padding),left=r.left+padding;
+ const fraction=(Number(widthSlider.value)-min)/Math.max(1,max-min);
+ const thumb=left+trackWidth*(rtl?1-fraction:fraction);
+ const grabOffset=Math.abs(e.clientX-thumb)<=padding?e.clientX-thumb:0;
+ range={id:e.pointerId,control:widthSlider,widthDrag:true,top:r.top,left:r.left,trackLeft:left,trackWidth,min,max,rtl,grabOffset};
+ panel.classList.toggle('input-width-stacked',getComputedStyle(widthSlider.closest('.setting-row')).gridTemplateColumns.split(' ').length===1);
+ panel.classList.add('input-width-dragging');
+ widthSlider.focus({preventScroll:true});
+ widthSlider.setPointerCapture(e.pointerId);
+ pendingWidthX=e.clientX-grabOffset;
+ updateWidthFromPointer();
+});
+widthSlider.addEventListener('pointermove',e=>{
+ if(range?.id!==e.pointerId||!range.widthDrag)return;
+ pendingWidthX=e.clientX-range.grabOffset;
+ if(!widthFrame)widthFrame=requestAnimationFrame(updateWidthFromPointer);
+});
+function endWidthDrag(e){
+ if(range?.id!==e.pointerId||!range.widthDrag)return;
+ if(widthFrame)cancelAnimationFrame(widthFrame);
+ if(e.type==='pointerup')pendingWidthX=e.clientX-range.grabOffset;
+ updateWidthFromPointer();
+ const before=widthSlider.getBoundingClientRect();
+ range=null;
+ panel.classList.remove('input-width-dragging','input-width-stacked');
+ apply();
+ api.place();
+ const after=widthSlider.getBoundingClientRect(),r=panel.getBoundingClientRect();
+ api.move(r.left+before.left-after.left,r.top+before.top-after.top,true);
+}
+for(const type of ['pointerup','pointercancel','lostpointercapture'])widthSlider.addEventListener(type,endWidthDrag);
 function begin(e,axis){
  if(e.button!==0||active)return;e.preventDefault();e.stopPropagation();api.endInputStep();
  const b=api.bounds(),r=panel.getBoundingClientRect();active={id:e.pointerId,axis,x:e.clientX,y:e.clientY,left:r.left,top:r.top,panelHeight:r.height,width:r.width*b.scale,height:out.getBoundingClientRect().height*b.scale,scale:b.scale};e.currentTarget.setPointerCapture(e.pointerId);document.body.classList.add('editor-resizing');

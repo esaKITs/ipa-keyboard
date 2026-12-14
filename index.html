@@ -596,7 +596,8 @@ html[data-inverse="true"] .language-control{--language-glow-near:rgba(255,175,95
 #floatingEditor .settings-footer .info-links{margin:0}
 #floatingEditor #settingsReset{margin-left:auto;min-height:28px;padding:3px 6px;font-size:10px;color:inherit;white-space:normal;max-width:58%}
 #settingsPanel{--settings-accent:#8063ad;--settings-link:#6c4b98}
-#settingsPanel .size-slider,#settingsPanel input[type="checkbox"]{accent-color:var(--settings-accent)}
+#settingsPanel .size-slider{accent-color:var(--settings-slider-accent,var(--settings-accent))}
+#settingsPanel input[type="checkbox"]{accent-color:var(--settings-accent)}
 #settingsPanel .info-link{color:var(--settings-link)}
 #settingsPanel .info-link:focus-visible,#settingsReset:focus-visible{outline:2px solid var(--settings-accent);outline-offset:2px}
 #ipaFontChoices button{position:relative;padding-inline:13px 3px;font-size:12px;line-height:1.2;font-weight:400}
@@ -607,7 +608,7 @@ html[data-inverse="true"] .language-control{--language-glow-near:rgba(255,175,95
 #ipaFontChoices button:focus-visible{outline-color:var(--settings-accent)}
 html[data-inverse="true"] #ipaFontChoices button[aria-pressed="true"]{background:#e4eaf0}
 /* The panel is inverted as a surface: these input colours render pale orange. */
-html[data-inverse="true"] #settingsPanel{--settings-accent:#68421c;--settings-link:#68421c}
+html[data-inverse="true"] #settingsPanel{--settings-accent:#68421c;--settings-link:#68421c;--settings-slider-accent:#a04700}
 /* Keep the version next to the title rather than across the flexible gap. */
 .app-header .title{margin-right:0}
 .app-header .v83-label{margin:2px auto 0 0;padding:0;align-self:flex-start}
@@ -653,9 +654,14 @@ html:lang(ja) #floatingEditor.input-panel-phone #diaPosition [data-pos="auto"]{f
 #glowStrengthLabel{display:flex;align-items:center;gap:4px;white-space:normal}
 #glowStrengthLabel .glow-label-text{flex:1;min-width:0;position:relative;z-index:1}
 #glowStrengthValue{flex:none;inline-size:3em;font:10px system-ui,sans-serif;white-space:nowrap;font-variant-numeric:tabular-nums;text-align:end}
-#glowPreviewSlot{position:relative;flex:0 0 28px;width:28px;height:28px;pointer-events:none}
-#glowStrengthPreview{position:fixed;display:none;place-items:center;z-index:2147483647;width:28px;height:28px;transform:translate(-50%,-50%);border:0;border-radius:50%;box-shadow:none;pointer-events:none;color:#16131d;font:16px/1 var(--ipa-font,'Doulos SIL Local'),serif}
-html[data-inverse="true"] #glowStrengthPreview{color:#faf7f2}
+#glowPreviewSlot{position:relative;flex:0 0 28px;width:28px;height:28px;margin:0;padding:0;border:1px solid #b9b0c4;border-radius:4px;background:transparent;cursor:pointer}
+#glowPreviewSlot:focus-visible{outline:2px solid var(--settings-accent);outline-offset:1px}
+#glowFullPreviewSlot{width:var(--glow-preview-size,96px);height:var(--glow-preview-size,96px);margin:4px auto}
+.settings-glow-preview{position:fixed;display:none;place-items:center;z-index:2147483647;width:28px;height:28px;transform:translate(-50%,-50%);pointer-events:none;color:#101820;font:16px/1 'Doulos SIL Local',serif}
+.settings-glow-preview::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--glow-preview-paint)}
+#glowFullPreview{font-size:23px;background:#fff;border-radius:5px;outline:1px solid #b9b0c4}
+html[data-inverse="true"] .settings-glow-preview{color:#faf7f2}
+html[data-inverse="true"] #glowFullPreview{background:#000;outline-color:#6a6258}
 @container (max-width:270px){
  #floatingEditor:not(.input-width-dragging) #settingsPanel .setting-row,
  #floatingEditor.input-width-stacked #settingsPanel .setting-row{grid-template-columns:minmax(0,1fr);padding-block:3px}
@@ -806,7 +812,8 @@ SOFTWARE.
 <div class="settings-panel" id="settingsPanel" hidden>
 <div class="setting-row"><span class="setting-label">入力文字</span><div class="setting-control range-controls"><button type="button" class="size-a small-a range-step" data-range="inputSizeSlider" data-delta="-1">A</button><input id="inputSizeSlider" class="size-slider" type="range" min="16" max="60" step="0.1" value="22" aria-label="入力文字サイズ"><button type="button" class="size-a large-a range-step" data-range="inputSizeSlider" data-delta="1">A</button></div></div>
 <div class="setting-row"><span class="setting-label">パネルの幅</span><div class="setting-control range-controls"><button type="button" class="range-step range-symbol" data-range="panelWidthSlider" data-delta="-10">−</button><input id="panelWidthSlider" class="size-slider" type="range" min="240" max="640" step="10" value="320" aria-label="入力パネルの幅"><button type="button" class="range-step range-symbol" data-range="panelWidthSlider" data-delta="10">+</button></div></div>
-<div class="setting-row glow-setting-row"><span class="setting-label" id="glowStrengthLabel"><span class="glow-label-text">ハイライト</span><span id="glowPreviewSlot" aria-hidden="true"><span id="glowStrengthPreview">ə</span></span><output id="glowStrengthValue" for="glowStrengthSlider">60%</output></span><div class="setting-control range-controls"><button type="button" class="range-step range-symbol" data-range="glowStrengthSlider" data-delta="-5">−</button><input id="glowStrengthSlider" class="size-slider" type="range" min="0" max="100" step="5" value="60" aria-label="ハイライト"><button type="button" class="range-step range-symbol" data-range="glowStrengthSlider" data-delta="5">+</button></div></div>
+<div class="setting-row glow-setting-row"><span class="setting-label" id="glowStrengthLabel"><span class="glow-label-text" id="glowPreviewLabel">ハイライト</span><button type="button" id="glowPreviewSlot" title="拡大表示" aria-labelledby="glowPreviewLabel" aria-expanded="false" aria-controls="glowFullPreviewSlot"><span class="settings-glow-preview" id="glowStrengthPreview" aria-hidden="true">ə</span></button><output id="glowStrengthValue" for="glowStrengthSlider">60%</output></span><div class="setting-control range-controls"><button type="button" class="range-step range-symbol" data-range="glowStrengthSlider" data-delta="-5">−</button><input id="glowStrengthSlider" class="size-slider" type="range" min="0" max="100" step="5" value="60" aria-label="ハイライト"><button type="button" class="range-step range-symbol" data-range="glowStrengthSlider" data-delta="5">+</button></div></div>
+<div id="glowFullPreviewSlot" hidden><span class="settings-glow-preview" id="glowFullPreview" aria-hidden="true">ə</span></div>
 <div class="setting-row" hidden><span class="setting-label">チャート内の文字</span><div class="setting-control range-controls"><button type="button" class="size-a small-a range-step" data-range="chartSizeSlider" data-delta="-1">A</button><input id="chartSizeSlider" class="size-slider" type="range" min="0" max="8" step="1" value="3" aria-label="チャート文字サイズ"><button type="button" class="size-a large-a range-step" data-range="chartSizeSlider" data-delta="1">A</button></div></div>
 <div class="setting-row"><span id="ipaFontLabel" class="setting-label">IPAフォント</span><div id="ipaFontChoices" class="setting-control" role="group" aria-labelledby="ipaFontLabel"><button type="button" data-ipa-font="doulos" aria-pressed="true">Doulos SIL</button><button type="button" data-ipa-font="andika" aria-pressed="false">Andika</button></div><select id="ipaFontSelect" hidden aria-hidden="true" tabindex="-1" aria-label="IPAフォント"><option value="doulos">Doulos SIL</option><option value="andika">Andika</option></select></div><div class="setting-row"><label class="setting-label" for="inputColorPicker">入力文字色</label><input class="setting-control" id="inputColorPicker" type="color" value="#17365d"></div><label class="warning-setting"><input id="warnToggle" type="checkbox" checked> 組合せ警告</label>
 <div class="settings-footer"><div class="info-links"><button type="button" class="info-link" id="fontInfoBtn">フォントについて</button><button type="button" class="info-link" id="offlineInfoBtn">オフラインで使う</button></div><button type="button" class="ctl" id="settingsReset" title="設定を初期値に戻す" aria-label="設定を初期値に戻す">設定を初期値に戻す</button></div>
@@ -1393,23 +1400,51 @@ picker.addEventListener('change',apply);document.getElementById('v83ChartFrame')
 <script id="v8315-feedback-settings">
 (function(){
 'use strict';
-const slider=document.getElementById('glowStrengthSlider'),value=document.getElementById('glowStrengthValue'),frame=document.getElementById('v83ChartFrame'),preview=document.getElementById('glowStrengthPreview'),key='esakits.ipa.glow-strength.v1';
+const slider=document.getElementById('glowStrengthSlider'),value=document.getElementById('glowStrengthValue'),frame=document.getElementById('v83ChartFrame'),key='esakits.ipa.glow-strength.v1';
+const slot=document.getElementById('glowPreviewSlot'),fullSlot=document.getElementById('glowFullPreviewSlot'),settings=document.getElementById('settingsPanel'),panel=document.getElementById('floatingEditor');
+const preview=document.getElementById('glowStrengthPreview'),fullPreview=document.getElementById('glowFullPreview');
 // The chart halo is outside its inverted chart surface. Match that compositing
-// by painting the preview outside the inverted editor, anchored to its label.
-preview.setAttribute('aria-hidden','true');document.body.appendChild(preview);
+// and paint order in both previews.
+document.body.append(preview,fullPreview);
 function positionPreview(){
- const slot=document.getElementById('glowPreviewSlot'),settings=document.getElementById('settingsPanel'),panel=document.getElementById('floatingEditor'),r=slot.getBoundingClientRect(),p=panel.getBoundingClientRect(),grip=panel.querySelector('.input-panel-grip').getBoundingClientRect();
- const visible=!settings.hidden&&r.width>0&&r.top>=Math.max(p.top,grip.bottom)&&r.bottom<=p.bottom&&r.left>=p.left&&r.right<=p.right;
- preview.style.display=visible?'grid':'none';if(!visible)return;
- preview.style.left=(r.left+r.width/2)+'px';preview.style.top=(r.top+r.height/2)+'px';preview.style.transform='translate(-50%,-50%) scale('+(1/(window.visualViewport?.scale||1))+')';
+ const p=panel.getBoundingClientRect(),grip=panel.querySelector('.input-panel-grip').getBoundingClientRect();
+ const scale=1/(window.visualViewport?.scale||1);
+ for(const [anchor,sample] of [[slot,preview],[fullSlot,fullPreview]]){
+  const r=anchor.getBoundingClientRect();
+  const visible=!settings.hidden&&!anchor.hidden&&r.width>0&&r.top>=Math.max(p.top,grip.bottom)&&r.bottom<=p.bottom&&r.left>=p.left&&r.right<=p.right;
+  sample.style.display=visible?'grid':'none';if(!visible)continue;
+  sample.style.left=(r.left+r.width/2)+'px';sample.style.top=(r.top+r.height/2)+'px';sample.style.transform='translate(-50%,-50%) scale('+scale+')';
+ }
 }
 let strength=60;
 try{const saved=localStorage.getItem(key);if(saved!==null&&Number.isFinite(Number(saved)))strength=Math.max(0,Math.min(100,Number(saved)));}catch(e){}
 function apply(){
  slider.value=String(strength);value.value=strength+'%';slider.setAttribute('aria-valuetext',strength+'%');
  const root=frame.contentDocument?.documentElement;
- if(root){root.style.setProperty('--feedback-strength',String(strength/100));const appearance=frame.contentWindow?.esaFeedbackAppearance;if(appearance){preview.style.backgroundImage=appearance.background;preview.style.setProperty('--feedback-rgb',getComputedStyle(root).getPropertyValue('--feedback-rgb'));preview.style.setProperty('--feedback-strength',String(strength/100));preview.style.width=preview.style.height='28px';}}positionPreview();
+ if(root){
+  root.style.setProperty('--feedback-strength',String(strength/100));
+  const appearance=frame.contentWindow?.esaFeedbackAppearance;
+  if(appearance){
+   const color=getComputedStyle(root).getPropertyValue('--feedback-rgb');
+   for(const sample of [preview,fullPreview]){
+    sample.style.setProperty('--glow-preview-paint',appearance.background);
+    sample.style.setProperty('--feedback-rgb',color);
+    sample.style.setProperty('--feedback-strength',String(strength/100));
+   }
+   const diameter=appearance.diameter+'px';
+   fullSlot.style.setProperty('--glow-preview-size',diameter);
+   fullPreview.style.width=fullPreview.style.height=diameter;
+  }
+ }
+ positionPreview();
 }
+slot.addEventListener('click',()=>{
+ fullSlot.hidden=!fullSlot.hidden;
+ slot.setAttribute('aria-expanded',String(!fullSlot.hidden));
+ window.esaPanelGeometry?.place();
+ if(!fullSlot.hidden)fullSlot.scrollIntoView({block:'nearest',inline:'nearest'});
+ positionPreview();
+});
 slider.addEventListener('input',()=>{strength=Number(slider.value);try{localStorage.setItem(key,String(strength));}catch(e){}apply();});
 frame.addEventListener('load',apply);document.getElementById('contrastToggle').addEventListener('click',apply);apply();window.esaI18n.ready.then(apply);
 window.addEventListener('esa-panel-position',positionPreview);document.getElementById('floatingEditor').addEventListener('scroll',positionPreview,{passive:true});document.getElementById('settingsToggle').addEventListener('click',positionPreview);

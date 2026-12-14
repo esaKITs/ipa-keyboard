@@ -303,6 +303,10 @@ div#otherSymbols table td.secondOfTwoExamples{
 	padding-left:.25em
 }
 
+html:lang(fa) #hengDescription {
+	direction:rtl;
+}
+
 th#tiebar {
 	vertical-align:middle;
 }
@@ -310,10 +314,17 @@ th#tiebar {
 th#tiebar p {
 	white-space:pre-line;
 }
-th#tiebar span#tiebarExample { /* TO CHANGE */
+#tiebarExample {
 	float:right;
+	display:grid;
+	grid-template-columns:repeat(2,1fr);
+	justify-items:center;
+	align-items:baseline;
+	column-gap:1.25em;
+	direction:ltr;
+	white-space:nowrap;
 	margin-top:.75em;
-	margin-left:1.5ex;
+	margin-left:1ex;
 }
 
 /* Suprasegmentals ****************************/
@@ -1265,7 +1276,7 @@ html[data-inverse="true"]{--chart-link:#68421c;--chart-accent:#68421c;--zoom-tra
 				<td title="U+0265: LATIN SMALL LETTER TURNED H">ɥ</td>
 				<th>有声両唇硬口蓋接近音</th>
 				<td title="U+0267: LATIN SMALL LETTER HENG WITH HOOK" colspan="2">ɧ</td>
-				<th data-i18n-template="{ʃ} と {x} の同時調音"><span data-i18n-token="{ʃ}" title="U+0283: LATIN SMALL LETTER ESH" class="ipa">ʃ</span> と <span data-i18n-token="{x}" title="U+0078: LATIN SMALL LETTER X" class="ipa">x</span> の同時調音</th>
+				<th id="hengDescription" data-i18n-template="{ʃ} と {x} の同時調音"><span data-i18n-token="{ʃ}" title="U+0283: LATIN SMALL LETTER ESH" class="ipa">ʃ</span> と <span data-i18n-token="{x}" title="U+0078: LATIN SMALL LETTER X" class="ipa">x</span> の同時調音</th>
 			</tr>
 			<tr>
 				<td title="U+029C: LATIN LETTER SMALL CAPITAL H">ʜ</td>
@@ -1273,8 +1284,10 @@ html[data-inverse="true"]{--chart-link:#68421c;--chart-accent:#68421c;--zoom-tra
 				
 				<th rowspan="3" colspan="3" id='tiebar'>
 					<span id="tiebarExample">
-						<span class='ipa'>t&#x035C;s</span>&nbsp;&nbsp;&nbsp;<span class='ipa'>k&#x0361;p</span><br />
-						<span class='ipa' title="U+035C: COMBINING DOUBLE BREVE BELOW">&#x25CC;&#x035C;&#x25CC;</span>&nbsp;&nbsp;&nbsp;<span class='ipa' title="U+0361: COMBINING DOUBLE INVERTED BREVE">&#x25CC;&#x0361;&#x25CC;</span>
+						<span class='ipa'>t&#x035C;s</span>
+						<span class='ipa'>k&#x0361;p</span>
+						<span class='ipa' title="U+035C: COMBINING DOUBLE BREVE BELOW">&#x25CC;&#x035C;&#x25CC;</span>
+						<span class='ipa' title="U+0361: COMBINING DOUBLE INVERTED BREVE">&#x25CC;&#x0361;&#x25CC;</span>
 					</span>
 					<p data-i18n-key="破擦音と二重調音は、必要な場合連結記号でつないだ2つの記号で表すことができる。">破擦音と二重調音は、必要な場合
 連結記号でつないだ2つの記号で

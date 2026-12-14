@@ -482,6 +482,10 @@ html[data-inverse="true"] #v83ChartFrame{filter:none}
 #out,#pop{font-family:var(--ipa-font,'esaKITs IPA Serif'),serif}
 #ipaFontSelect{display:none}
 #ipaFontChoices{grid-column:2/-1;display:grid;grid-template-columns:1fr 1fr;border:1px solid #888;border-radius:4px;overflow:hidden;height:28px}#ipaFontChoices button{border:0;background:transparent;color:inherit;font:12px Arial,Helvetica,sans-serif;padding:2px;cursor:pointer}#ipaFontChoices button+button{border-inline-start:1px solid #888}#ipaFontChoices button[aria-pressed="true"]{background:#d7d7d7;font-weight:700}#ipaFontChoices button:focus-visible{outline:2px solid #0a84ff;outline-offset:-3px}#inputColorPicker{grid-column:2/-1;width:100%;height:28px;border:1px solid #888;border-radius:4px;padding:2px;background:transparent}#out{color:var(--input-ink,#17365d);caret-color:currentColor}
+/* The panel is filtered in dark mode; match its orange settings accent. */
+#floatingEditor{--input-focus-rgb:166,128,222}
+html[data-inverse="true"] #floatingEditor{--input-focus-rgb:160,71,0}
+#floatingEditor #out:focus{outline:none;box-shadow:0 0 6px 1px rgba(var(--input-focus-rgb),.30)}
 /* Direct editor manipulation: hit areas extend a few pixels beyond the border. */
 #out{touch-action:pan-y}
 .toolbar#floatingEditor #settingsPanel{position:relative;top:auto;right:auto;z-index:5}

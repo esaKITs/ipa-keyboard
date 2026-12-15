@@ -19,9 +19,9 @@ const separators=new Set([... 'ˈˌːˑ|‖.‿˥˦˧˨˩ꜜꜛ↗↘']);
 const messages=Object.freeze({
  meaning:'別の意味になります。',unsupported:'そのような使用は想定されていません。',
  copy:'この位置の変更は画面内のみ有効です。Wordなどに貼り付けると、本来の位置に戻ります。',
- duplicate:'同じ補助記号が重複しています。意図した指定か確認してください。',
+ duplicate:'同じ記号が重複しています。',
  conflict:'相反する補助記号が付いています。同じ音への指定か確認してください。',
- tieDuplicate:'同じ2文字に連結記号が重複しています。',
+ tieDuplicate:'同じ記号が重複しています。',
  tieBase:'連結する文字が足りません。',base:'補助記号を付ける文字がありません。'
 });
 const combining=c=>/\p{M}/u.test(c)||(/[\u1ab0-\u1aff\u1dc0-\u1dff]/u.test(c));

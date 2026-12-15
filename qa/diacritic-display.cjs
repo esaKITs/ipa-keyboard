@@ -34,7 +34,7 @@ async function add(p,s,pos){await p.locator(`#diaPosition [data-pos="${pos}"]`).
    if((await p.locator('#contrastToggle').getAttribute('aria-pressed'))==='true')await p.locator('#contrastToggle').click();
   }
   for(const[base,sym,key,caret]of[
-   ['n\u0325\u031f','\u0325','重複'],['n\u0325','\u030a','重複'],['t\u0325\u031f','\u032c','相反'],['t\u035cs','\u0361','連結記号が重複',2],['t\u035c','\u035c','連結記号が重複'],['','\u031f','付ける文字がありません'],['','\u035c','文字が足りません']]){
+   ['n\u0325\u031f','\u0325','重複'],['n\u0325','\u030a','重複'],['t\u0325\u031f','\u032c','相反'],['t\u035cs','\u0361','同じ記号が重複',2],['t\u035c','\u035c','同じ記号が重複'],['','\u031f','付ける文字がありません'],['','\u035c','文字が足りません']]){
    await reset(p,base,caret===undefined?base.length:caret);await add(p,sym,'auto');assert((await p.locator('#toast').textContent()).includes(key),base+'/'+sym+': '+await p.locator('#toast').textContent());
   }
   for(const locale of['ja','en','fa','pt-BR','ja-osaka']){

@@ -44,7 +44,7 @@ function value(row,locale){
  if(!row)return '';
  const custom=imported.get(locale);
  if(!custom)return row[langs[locale]||'ja'];
- if(isBrandCredit(row))return row.ja;
+ if(isBrandCredit(row))return row.en||row.ja;
  const exact=custom.entries.get(row.id);
  if(exact)return exact;
  const shared=custom.entries.get(sharedChartTranslations[row.id]);

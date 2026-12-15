@@ -2435,56 +2435,79 @@ window.addEventListener('scroll',repositionSelectedDot,true);
 new MutationObserver(()=>requestAnimationFrame(repositionSelectedDot)).observe(document.getElementById('chartScaleContent'),{attributes:true,attributeFilter:['style']});
 new MutationObserver(()=>requestAnimationFrame(repositionSelectedDot)).observe(document.getElementById('chart'),{attributes:true,attributeFilter:['style','data-feedback-scale']});
 
-const popup=document.createElement('div');popup.className='v831-symbol-popup';popup.id='v831SymbolPopup';popup.setAttribute('aria-hidden','true');
-popup.innerHTML='<svg aria-hidden="true" focusable="false"><path/></svg><span class="preview-symbol"></span>';document.body.appendChild(popup);
+// Draw above the editor in the host document; retain standalone chart support.
+let popupWindow=window;
+try{if(window.frameElement&&parent.document)popupWindow=parent;}catch(e){}
+const popupDocument=popupWindow.document;
+if(!popupDocument.getElementById('ipa-symbol-popup-style')){
+ const style=popupDocument.createElement('style');style.id='ipa-symbol-popup-style';
+ style.textContent='.v831-symbol-popup{--preview-fill:#fff;--preview-ink:#171717;--preview-edge:rgba(0,0,0,.12);position:fixed;z-index:2147483647;display:none;width:64px;height:80px;pointer-events:none;transform:translate(-50%,-100%);filter:drop-shadow(0 2px 3px rgba(0,0,0,.14));}\n.v831-symbol-popup.show{display:block}\n.v831-symbol-popup > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}\n.v831-symbol-popup path{fill:var(--preview-fill);stroke:var(--preview-edge);stroke-width:.8;stroke-linejoin:round}\n.v831-symbol-popup .preview-symbol{position:absolute;top:0;left:6px;right:6px;height:55px;display:flex;align-items:center;justify-content:center;color:var(--preview-ink);white-space:nowrap;font:38px/1 \'esaKITs IPA Serif\',\'Doulos SIL\',\'Times New Roman\',serif;}\n.v831-symbol-popup[data-placement="below"]{transform:translate(-50%,0)}\n.v831-symbol-popup[data-placement="below"] > svg{transform:scaleY(-1)}\n.v831-symbol-popup[data-placement="below"] .preview-symbol{top:25px}\n.v831-symbol-popup[data-inverse="true"]{--preview-fill:#303033;--preview-ink:#fafafa;--preview-edge:rgba(255,255,255,.14);filter:drop-shadow(0 2px 4px rgba(0,0,0,.3))}\n.v831-symbol-popup .preview-symbol{font-family:var(--popup-font),serif!important}\n.v831-symbol-popup{transform-origin:50% 100%}';
+ popupDocument.head.appendChild(style);
+}
+const popup=popupDocument.createElement('div');popup.className='v831-symbol-popup';popup.id='v831SymbolPopup';popup.setAttribute('aria-hidden','true');
+popup.innerHTML='<svg aria-hidden="true" focusable="false"><path/></svg><span class="preview-symbol"></span>';popupDocument.body.appendChild(popup);
 const popupShape=popup.querySelector('path'),popupSVG=popup.querySelector('svg'),popupLabel=popup.querySelector('.preview-symbol');
-const previewMeasure=document.createElement('canvas').getContext('2d');previewMeasure.font='38px "esaKITs IPA Serif", "Doulos SIL", "Times New Roman", serif';
+const previewMeasure=popupDocument.createElement('canvas').getContext('2d');previewMeasure.font='38px "esaKITs IPA Serif", "Doulos SIL", "Times New Roman", serif';
 let popupActive=null,popupShownAt=0;
 function showSymbolPopup(el,rect){
  if(!el)return;
  rect=rect||el.getBoundingClientRect();const sym=el.dataset.v83Sym;
  if(!sym||!rect.width||!rect.height)return;
- const vv=window.visualViewport;
- let obstacle=null,left=vv?.offsetLeft||0,top=vv?.offsetTop||0;
- let right=left+(vv?.width||innerWidth),bottom=top+(vv?.height||innerHeight);
- try{
-  const host=window.frameElement;
-  if(host){
-   const fr=host.getBoundingClientRect(),pv=parent.visualViewport;
-   const sx=fr.width/host.clientWidth||1,sy=fr.height/host.clientHeight||1;
-   left=0;top=0;right=innerWidth;bottom=innerHeight;
-   left=Math.max(left,((pv?.offsetLeft||0)-fr.left)/sx);right=Math.min(right,((pv?.offsetLeft||0)+(pv?.width||parent.innerWidth)-fr.left)/sx);
-   top=Math.max(top,((pv?.offsetTop||0)-fr.top)/sy);bottom=Math.min(bottom,((pv?.offsetTop||0)+(pv?.height||parent.innerHeight)-fr.top)/sy);
-   const panel=parent.document.getElementById('floatingEditor');
-   if(panel){const pr=panel.getBoundingClientRect();obstacle={left:(pr.left-fr.left)/sx,right:(pr.right-fr.left)/sx,top:(pr.top-fr.top)/sy,bottom:(pr.bottom-fr.top)/sy};}
-  }
- }catch(e){}
+ const vv=popupWindow.visualViewport,screenScale=vv?.scale||1;
+ const left=vv?.offsetLeft||0,top=vv?.offsetTop||0;
+ const right=left+(vv?.width||popupWindow.innerWidth),bottom=top+(vv?.height||popupWindow.innerHeight);
+ let cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
+ if(popupWindow!==window){
+  const host=window.frameElement,fr=host.getBoundingClientRect();
+  const sx=fr.width/host.offsetWidth||1,sy=fr.height/host.offsetHeight||1;
+  cx=fr.left+(host.clientLeft+cx)*sx;cy=fr.top+(host.clientTop+cy)*sy;
+ }
+ const family=window.esaIPAFonts.family(document.documentElement.dataset.ipaFont);
+ popup.style.setProperty('--popup-font','"'+family+'"');
+ popup.dataset.inverse=document.documentElement.dataset.inverse||'false';
  previewMeasure.font='38px "'+window.esaIPAFonts.family(document.documentElement.dataset.ipaFont)+'"';
  const sample=window.esaIPAMarks.preview(sym),metrics=previewMeasure.measureText(sample);
- const pad=4,h=80,w=Math.max(40,Math.min(Math.max(64,Math.ceil(metrics.width+18)),right-left-2*pad));
- const cx=rect.left+rect.width/2,cy=rect.top+rect.height/2;
- const x=Math.max(left+w/2+pad,Math.min(right-w/2-pad,cx));
- let below=cy-h<top+pad&&bottom-cy>cy-top;
- let y=below?Math.max(top+pad,Math.min(bottom-pad-h,cy)):Math.max(top+pad+h,Math.min(bottom-pad,cy));
- const overlaps=(a,b)=>obstacle&&x+w/2>obstacle.left&&x-w/2<obstacle.right&&b>obstacle.top&&a<obstacle.bottom;
- if(overlaps(below?y:y-h,below?y+h:y)){
-  const otherY=below?Math.max(top+pad+h,Math.min(bottom-pad,cy)):Math.max(top+pad,Math.min(bottom-pad-h,cy));
-  if(!overlaps(below?otherY-h:otherY,below?otherY:otherY+h)){below=!below;y=otherY;}
- }
- const tip=Math.max(10,Math.min(w-10,cx-(x-w/2))),l=Math.max(14,tip-20),r=Math.min(w-14,tip+20),nl=Math.max(.5,tip-10),nr=Math.min(w-.5,tip+10);
+ const pad=4/screenScale,h=80/screenScale;
+ const w=Math.max(40,Math.min(Math.max(64,Math.ceil(metrics.width+18)),(right-left-2*pad)*screenScale));
+ const halfWidth=w/(2*screenScale);
+ const x=Math.max(left+halfWidth+pad,Math.min(right-halfWidth-pad,cx));
+ // Keep the same above-key position for the whole press; clamp only at screen edges.
+ const y=Math.max(top+pad+h,Math.min(bottom-pad,cy));
+ const tip=Math.max(10,Math.min(w-10,(cx-x)*screenScale+w/2)),l=Math.max(14,tip-20),r=Math.min(w-14,tip+20),nl=Math.max(.5,tip-10),nr=Math.min(w-.5,tip+10);
  const d=`M14 .5H${w-14}Q${w-.5} .5 ${w-.5} 14V43Q${w-.5} 55.5 ${w-14} 55.5H${r}C${nr} 55.5 ${nr} 65 ${nr} 70V77Q${nr} 79.5 ${tip+7} 79.5H${tip-7}Q${nl} 79.5 ${nl} 77V70C${nl} 65 ${nl} 55.5 ${l} 55.5H14Q.5 55.5 .5 43V14Q.5 .5 14 .5Z`;
  // Width and outline are computed without forcing layout of a newly shown bubble.
  const inkHeight=metrics.actualBoundingBoxAscent+metrics.actualBoundingBoxDescent;
  const fit=Math.min(1,43/Math.max(1,inkHeight),(w-12)/Math.max(1,metrics.width));
- const ns='http://www.w3.org/2000/svg',labelSVG=document.createElementNS(ns,'svg'),labelText=document.createElementNS(ns,'text');
+ const ns='http://www.w3.org/2000/svg',labelSVG=popupDocument.createElementNS(ns,'svg'),labelText=popupDocument.createElementNS(ns,'text');
  labelSVG.setAttribute('viewBox',`0 0 ${w-12} 55`);labelSVG.style.cssText='width:100%;height:55px;overflow:visible';
  labelText.setAttribute('x',(w-12)/2);labelText.setAttribute('y',(55+(metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent)*fit)/2);
  labelText.setAttribute('text-anchor','middle');labelText.setAttribute('fill','currentColor');labelText.style.fontSize=38*fit+'px';labelText.textContent=sample;
- labelSVG.appendChild(labelText);popupLabel.replaceChildren(labelSVG);popup.style.width=w+'px';popup.style.left=x+'px';popup.style.top=y+'px';popup.dataset.placement=below?'below':'above';
+ labelSVG.appendChild(labelText);popupLabel.replaceChildren(labelSVG);popup.style.width=w+'px';popup.style.left=x+'px';popup.style.top=y+'px';popup.dataset.placement='above';popup.style.transform='translate(-50%,-100%) scale('+(1/screenScale)+')';
  popupSVG.setAttribute('viewBox',`0 0 ${w} 80`);popupShape.setAttribute('d',d);popup.classList.add('show');popupActive=el;popupShownAt=performance.now();
 }
 function hideSymbolPopup(){popup.classList.remove('show');popupActive=null;}
 window.__v831PopupState=()=>({show:popup.classList.contains('show'),text:popupLabel.textContent,active:!!popupActive,shownAt:popupShownAt});
+
+function attachPopupHostEvents(){
+ if(!popup.isConnected)popupDocument.body.appendChild(popup);
+ if(popupWindow===window)return;
+ popupWindow.addEventListener('scroll',hideSymbolPopup,true);
+ popupWindow.addEventListener('resize',hideSymbolPopup);
+ popupWindow.addEventListener('blur',hideSymbolPopup);
+ popupWindow.visualViewport?.addEventListener('resize',hideSymbolPopup);
+ popupWindow.visualViewport?.addEventListener('scroll',hideSymbolPopup);
+}
+attachPopupHostEvents();
+window.addEventListener('pageshow',attachPopupHostEvents);
+window.addEventListener('pagehide',()=>{
+ hideSymbolPopup();popup.remove();
+ if(popupWindow===window)return;
+ popupWindow.removeEventListener('scroll',hideSymbolPopup,true);
+ popupWindow.removeEventListener('resize',hideSymbolPopup);
+ popupWindow.removeEventListener('blur',hideSymbolPopup);
+ popupWindow.visualViewport?.removeEventListener('resize',hideSymbolPopup);
+ popupWindow.visualViewport?.removeEventListener('scroll',hideSymbolPopup);
+});
 
 let flashTimer;
 function clean(raw){return raw.trim().replaceAll('◌','').replaceAll('\uFE0E','').replace(/\s+/g,'');}

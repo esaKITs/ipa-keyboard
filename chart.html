@@ -685,7 +685,7 @@ body{padding:8px!important;overflow-x:hidden!important}
 .zoom-toolbar input[type=range]{width:120px;max-width:29vw;accent-color:#2277aa}
 .zoom-toolbar .zoom-label{font-size:15px;font-weight:700;min-width:52px;text-align:right}
 .zoom-toolbar .zoom-title{font-size:16px;font-weight:700;margin-right:auto}
-.zoom-viewport{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#e9edf1;touch-action:none}
+.zoom-viewport{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;overflow-anchor:none;background:#e9edf1;touch-action:none}
 /* Desktop zoom controls occupy their own gutter; touch-only screens keep the chart. */
 .zoom-controls{display:none}
 @media (min-width:600px) and (hover:hover) and (pointer:fine){
@@ -1731,30 +1731,53 @@ SOFTWARE.
   "use strict";
   var shell=document.getElementById("chartScaleShell");
   var content=document.getElementById("chartScaleContent");
-  var BASE=1040,zoom=1,pan=0,pinch=null,swipe=null,pinchFocus=null,safariPinch=null;
+  var BASE=1040,zoom=1,pan=0,panY=0,pinch=null,swipe=null,pinchFocus=null,safariPinch=null;
+  var inlineSession=null,inlineFrame=0;
   shell.style.touchAction='pan-y';shell.style.overflow='hidden';
   function scale(){return Math.min(1,Math.max(1,document.documentElement.clientWidth-16)/BASE)*zoom;}
   function local(t){var r=shell.getBoundingClientRect();return{x:t.clientX-r.left,y:t.clientY-r.top};}
   function fitChart(){
     if(document.getElementById('chartZoomDialog')?.hidden===false)return;
     var available=Math.max(1,document.documentElement.clientWidth-16);
-    var title=document.querySelector('#chart .chart-title-main');
-    if(title)title.style.fontSize=(document.documentElement.clientWidth<=700?12/Math.min(1,available/BASE):20)+'px';
-    var s=scale();var info=document.getElementById('chartInformation');if(info)info.style.setProperty('--info-compensation',String(1/s));pan=Math.max(0,Math.min(Math.max(0,BASE*s-available),pan));
-    content.style.transform="translateX("+(-pan)+"px) scale("+s+")";
+    var s=scale();
+    if(!inlineSession){
+      var title=document.querySelector('#chart .chart-title-main');
+      if(title)title.style.fontSize=(document.documentElement.clientWidth<=700?12/Math.min(1,available/BASE):20)+'px';
+      var info=document.getElementById('chartInformation');if(info)info.style.setProperty('--info-compensation',String(1/s));
+      panY=0;
+    }
+    pan=Math.max(0,Math.min(Math.max(0,BASE*s-available),pan));
+    content.style.transform=inlineSession?"translate("+(-pan)+"px,"+panY+"px) scale("+s+")":"translateX("+(-pan)+"px) scale("+s+")";
     shell.style.width=Math.min(BASE*s,available)+"px";
-    shell.style.height=(content.scrollHeight*s)+"px";
+    // Keep the iframe footprint and footer typography stable until release.
+    // A changing frame height otherwise races the parent scroll correction.
+    shell.style.height=(inlineSession?inlineSession.height:content.scrollHeight*s)+"px";
     shell.dataset.zoom=String(zoom);document.getElementById('chart').dataset.feedbackScale=String(zoom);
-    window.dispatchEvent(new Event('esa-inline-chart-layout'));
+    if(!inlineSession)window.dispatchEvent(new Event('esa-inline-chart-layout'));
   }
+  function queueInline(){if(!inlineFrame)inlineFrame=requestAnimationFrame(function(){inlineFrame=0;fitChart();});}
+  function flushInline(){if(inlineFrame){cancelAnimationFrame(inlineFrame);inlineFrame=0;fitChart();}}
+  function startInline(){
+    if(inlineSession)return;
+    inlineSession={height:parseFloat(getComputedStyle(shell).height)||shell.offsetHeight};
+    shell.dataset.inlineGesture='true';
+  }
+  function finishInline(){flushInline();inlineSession=null;panY=0;delete shell.dataset.inlineGesture;}
+  function refitInline(){if(inlineSession)queueInline();else fitChart();}
+  window.addEventListener('esa-chart-viewer-opening',function(){
+    if(!inlineSession&&!inlineFrame)return;
+    if(inlineFrame)cancelAnimationFrame(inlineFrame);inlineFrame=0;
+    inlineSession=null;zoom=1;pan=0;panY=0;pinch=null;swipe=null;pinchFocus=null;safariPinch=null;
+    delete shell.dataset.inlineGesture;delete document.documentElement.dataset.chartGesture;fitChart();
+  });
   function enterPinchedViewer(value,focus){
     if(value<=1)return;
     var detail={zoom:value,x:focus.x,y:focus.y};
-    zoom=1;pan=0;pinch=null;swipe=null;pinchFocus=null;safariPinch=null;fitChart();
+    finishInline();zoom=1;pan=0;pinch=null;swipe=null;pinchFocus=null;safariPinch=null;fitChart();
     window.dispatchEvent(new CustomEvent('esa-inline-pinch-viewer',{detail:detail}));
   }
   function begin(t){
-    safariPinch=null;var a=local(t[0]),b=local(t[1]);pinch={distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),zoom:zoom,x:(pan+(a.x+b.x)/2)/scale(),y:(a.y+b.y)/2/scale()};
+    flushInline();startInline();safariPinch=null;var a=local(t[0]),b=local(t[1]);pinch={distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),zoom:zoom,x:(pan+(a.x+b.x)/2)/scale(),y:((a.y+b.y)/2-panY)/scale()};
     document.documentElement.dataset.chartGesture='pinch';document.dispatchEvent(new Event('esa-chart-gesture-start'));
   }
   shell.addEventListener('touchstart',function(e){
@@ -1763,28 +1786,27 @@ SOFTWARE.
   },{passive:false,capture:true});
   shell.addEventListener('touchmove',function(e){
     if(e.touches.length>=2){
-      e.preventDefault();if(!pinch)begin(e.touches);var a=local(e.touches[0]),b=local(e.touches[1]),oldY=shell.getBoundingClientRect().top+(a.y+b.y)/2;
+      e.preventDefault();if(!pinch)begin(e.touches);var a=local(e.touches[0]),b=local(e.touches[1]);
       zoom=Math.max(1,Math.min(4,pinch.zoom*Math.hypot(a.x-b.x,a.y-b.y)/pinch.distance));
-      pan=pinch.x*scale()-(a.x+b.x)/2;pinchFocus={x:pinch.x,y:pinch.y};fitChart();
-      // Keep the touched chart point under the fingers while the page grows vertically.
-      if(parent!==window){var host=frameElement.getBoundingClientRect();parent.scrollBy(0,(shell.getBoundingClientRect().top+pinch.y*scale()-oldY)*host.height/frameElement.clientHeight);}
+      pan=pinch.x*scale()-(a.x+b.x)/2;panY=(a.y+b.y)/2-pinch.y*scale();
+      pinchFocus={x:pinch.x,y:pinch.y};queueInline();
     }else if(e.touches.length===1&&swipe&&zoom>1){
       var p=local(e.touches[0]),dx=p.x-swipe.x,dy=p.y-swipe.y;
       if(!swipe.moved&&Math.abs(dx)>6&&Math.abs(dx)>Math.abs(dy)){swipe.moved=true;document.documentElement.dataset.chartGesture='pan';document.dispatchEvent(new Event('esa-chart-gesture-start'));}
-      if(swipe.moved){e.preventDefault();pan=swipe.pan-dx;fitChart();}
+      if(swipe.moved){e.preventDefault();pan=swipe.pan-dx;queueInline();}
     }
   },{passive:false,capture:true});
-  function end(e){if(!e.touches.length){pinch=null;swipe=null;delete document.documentElement.dataset.chartGesture;if(pinchFocus&&zoom>1)enterPinchedViewer(zoom,pinchFocus);pinchFocus=null;}else if(e.touches.length===1){pinch=null;var p=local(e.touches[0]);swipe={x:p.x,y:p.y,pan:pan,moved:false};}}
+  function end(e){flushInline();if(!e.touches.length){pinch=null;swipe=null;delete document.documentElement.dataset.chartGesture;if(pinchFocus&&zoom>1)enterPinchedViewer(zoom,pinchFocus);else{finishInline();fitChart();}pinchFocus=null;}else if(e.touches.length===1){pinch=null;var p=local(e.touches[0]);swipe={x:p.x,y:p.y,pan:pan,moved:false};}}
   shell.addEventListener('touchend',end,{passive:true});shell.addEventListener('touchcancel',end,{passive:true});
-  shell.addEventListener('gesturestart',function(e){e.preventDefault();if(pinch)return;var p=local(e);safariPinch={zoom:zoom,x:(pan+(Number.isFinite(p.x)?p.x:shell.clientWidth/2))/scale(),y:(Number.isFinite(p.y)?p.y:shell.clientHeight/2)/scale()};},{passive:false});
-  shell.addEventListener('gesturechange',function(e){e.preventDefault();if(!safariPinch||pinch)return;if(Number.isFinite(e.scale)&&e.scale>0){zoom=Math.max(1,Math.min(4,safariPinch.zoom*e.scale));fitChart();}},{passive:false});
-  shell.addEventListener('gestureend',function(e){e.preventDefault();if(!safariPinch)return;var p=safariPinch;safariPinch=null;enterPinchedViewer(zoom,p);},{passive:false});
+  shell.addEventListener('gesturestart',function(e){e.preventDefault();if(pinch)return;flushInline();startInline();var p=local(e);safariPinch={zoom:zoom,x:(pan+(Number.isFinite(p.x)?p.x:shell.clientWidth/2))/scale(),y:((Number.isFinite(p.y)?p.y:shell.clientHeight/2)-panY)/scale(),midX:Number.isFinite(p.x)?p.x:shell.clientWidth/2,midY:Number.isFinite(p.y)?p.y:shell.clientHeight/2};},{passive:false});
+  shell.addEventListener('gesturechange',function(e){e.preventDefault();if(!safariPinch||pinch)return;if(Number.isFinite(e.scale)&&e.scale>0){zoom=Math.max(1,Math.min(4,safariPinch.zoom*e.scale));pan=safariPinch.x*scale()-safariPinch.midX;panY=safariPinch.midY-safariPinch.y*scale();queueInline();}},{passive:false});
+  shell.addEventListener('gestureend',function(e){e.preventDefault();if(!safariPinch)return;flushInline();var p=safariPinch;safariPinch=null;if(zoom>1)enterPinchedViewer(zoom,p);else{finishInline();fitChart();}},{passive:false});
   shell.addEventListener('wheel',function(e){if(!(e.ctrlKey||e.metaKey)||e.deltaY>=0)return;e.preventDefault();var p=local(e),delta=e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?shell.clientHeight:1);enterPinchedViewer(Math.min(4,zoom*Math.exp(-delta*.002)),{x:(pan+p.x)/scale(),y:p.y/scale()});},{passive:false});
-  window.addEventListener("resize",fitChart,{passive:true});
-  window.addEventListener("esa-chart-locale-change",fitChart);
-  document.getElementById("creditsLicenses").addEventListener("toggle",fitChart);
-  window.addEventListener("orientationchange",fitChart,{passive:true});
-  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(fitChart);}
+  window.addEventListener("resize",refitInline,{passive:true});
+  window.addEventListener("esa-chart-locale-change",refitInline);
+  document.getElementById("creditsLicenses").addEventListener("toggle",refitInline);
+  window.addEventListener("orientationchange",refitInline,{passive:true});
+  if(document.fonts&&document.fonts.ready){document.fonts.ready.then(refitInline);}
   fitChart();
 })();
 </script><div id="chartZoomDialog" class="zoom-dialog" role="dialog" aria-modal="true" aria-label="IPAチャート拡大表示" hidden>
@@ -1890,6 +1912,7 @@ const BASE=1040,GUTTER=8;
 let mapPinch=null;
 for(const corner of ['nw','se']){const b=document.createElement('button');b.type='button';b.tabIndex=-1;b.className='map-window-resize';b.dataset.corner=corner;mapWindow.appendChild(b);}
 let active=false, zoom=1, baseScale=1, lastFocus=null, drag=false;
+let viewerPinchFrame=0,viewerPinchPending=null,viewerPinchMetrics=null;
 syncMapToggle();
 const parts=[
  ["pulmonicConsonants","肺気流子音"],["nonPulmonicConsonants","非肺気流"],["vowels","母音"],
@@ -1903,7 +1926,7 @@ function viewerBaseScale(width){
  return desktopZoom.matches?Math.max(1,width-2*GUTTER)/BASE:Math.min(1,Math.max(1,width-2*GUTTER)/BASE);
 }
 function sizeStage(){
- const next=scale(),height=parseFloat(getComputedStyle(chart).height)||chart.offsetHeight;
+ const next=scale(),height=viewerPinchMetrics?.chartHeight??(parseFloat(getComputedStyle(chart).height)||chart.offsetHeight);
  const r=viewport.getBoundingClientRect(),bottom=r.top+viewport.clientHeight;
  // Leave room to scroll the final symbols above a floating editor. This is
  // scrollable space only: chart coordinates and overview geometry stay intact.
@@ -1920,15 +1943,16 @@ function sizeStage(){
  stage.style.height=(height*next+viewerFooter.offsetHeight+2*GUTTER+clearance)+"px";
  stage.dataset.bottomClearance=String(clearance);
 }
-new ResizeObserver(()=>{if(active)sizeStage();}).observe(viewerFooter);
-function setZoom(z,keepCenter=true){
+new ResizeObserver(()=>{if(active&&!viewerPinchMetrics)sizeStage();}).observe(viewerFooter);
+function setZoom(z,keepCenter=true,anchor=null){
  if(!active)return;
  const old=scale(), centerX=(viewport.scrollLeft+viewport.clientWidth/2-GUTTER)/old, centerY=(viewport.scrollTop+viewport.clientHeight/2-GUTTER)/old;
  zoom=clamp(z,1,4);chart.dataset.feedbackScale=String(zoom);
  zoomSlider.value=String(zoom);zoomSlider.style.setProperty('--zoom-fill',((zoom-1)/3*100)+'%');
  const next=scale();sizeStage();
  chart.style.transform="scale("+next+")";
- if(keepCenter){viewport.scrollLeft=GUTTER+centerX*next-viewport.clientWidth/2;viewport.scrollTop=GUTTER+centerY*next-viewport.clientHeight/2;}
+ if(anchor){viewport.scrollLeft=GUTTER+anchor.chartX*next-anchor.x;viewport.scrollTop=GUTTER+anchor.chartY*next-anchor.y;}
+ else if(keepCenter){viewport.scrollLeft=GUTTER+centerX*next-viewport.clientWidth/2;viewport.scrollTop=GUTTER+centerY*next-viewport.clientHeight/2;}
  renderMinimap();
 }
 function fitMapLabels(){
@@ -2008,7 +2032,7 @@ function queueViewerLayout(){
  });
 }
 function openViewer(returnFocus,initialView){
- if(active)return;active=true;entryFocus=Number.isFinite(initialView?.x)&&Number.isFinite(initialView?.y)?initialView:null;lastFocus=returnFocus?.nodeType===1?returnFocus:document.activeElement;layoutSignature='';
+ if(active)return;window.dispatchEvent(new Event('esa-chart-viewer-opening'));active=true;entryFocus=Number.isFinite(initialView?.x)&&Number.isFinite(initialView?.y)?initialView:null;lastFocus=returnFocus?.nodeType===1?returnFocus:document.activeElement;layoutSignature='';
  try{
   dialog.hidden=false;map.hidden=!mapShown;dialog.dataset.ready='false';document.body.style.overflow='hidden';
   stage.appendChild(chart);showViewerFooter();chart.style.margin='0';chart.style.width=BASE+'px';chart.style.minWidth=BASE+'px';
@@ -2019,7 +2043,7 @@ function openViewer(returnFocus,initialView){
  }catch(e){closeViewer();throw e;}
 }
 function closeViewer(){
- if(!active)return;active=false;entryFocus=null;pinch=null;pinchPan=null;desktopGesture=null;pointerInside=false;pointerAnchor=null;mousePan=null;mapDrag=null;mapPinch=null;drag=false;delete document.documentElement.dataset.chartGesture;
+ if(!active)return;active=false;if(viewerPinchFrame)cancelAnimationFrame(viewerPinchFrame);viewerPinchFrame=0;viewerPinchPending=null;viewerPinchMetrics=null;entryFocus=null;pinch=null;pinchPan=null;desktopGesture=null;pointerInside=false;pointerAnchor=null;mousePan=null;mapDrag=null;mapPinch=null;drag=false;delete document.documentElement.dataset.chartGesture;
  if(layoutPending)cancelAnimationFrame(layoutPending);layoutPending=0;layoutSignature='';
  restoreViewerFooter();dialog.hidden=true;map.hidden=true;dialog.dataset.ready='false';syncMapToggle();
  chart.style.removeProperty('transform');chart.style.removeProperty('margin');chart.style.removeProperty('width');chart.style.removeProperty('min-width');
@@ -2028,7 +2052,22 @@ function closeViewer(){
  (lastFocus||openBtn).focus({preventScroll:true});
 }
 function point(t){const r=viewport.getBoundingClientRect();return{x:t.clientX-r.left,y:t.clientY-r.top};}
+function flushViewerPinch(){
+ if(viewerPinchFrame)cancelAnimationFrame(viewerPinchFrame);viewerPinchFrame=0;
+ const pending=viewerPinchPending;viewerPinchPending=null;
+ if(active&&pending)setZoom(pending.zoom,false,pending.anchor);
+}
+function queueViewerPinch(value,anchor){
+ viewerPinchPending={zoom:value,anchor};
+ if(!viewerPinchFrame)viewerPinchFrame=requestAnimationFrame(flushViewerPinch);
+}
+function finishViewerPinch(){
+ flushViewerPinch();
+ if(viewerPinchMetrics){viewerPinchMetrics=null;if(active){sizeStage();renderMinimap();}}
+}
 function beginPinch(touches){
+ flushViewerPinch();
+ if(!viewerPinchMetrics)viewerPinchMetrics={chartHeight:parseFloat(getComputedStyle(chart).height)||chart.offsetHeight};
  const a=point(touches[0]),b=point(touches[1]),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
  pinch={distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y)),zoom,chartX:(viewport.scrollLeft+mx-GUTTER)/scale(),chartY:(viewport.scrollTop+my-GUTTER)/scale()};
  document.documentElement.dataset.chartGesture='pinch';
@@ -2044,8 +2083,7 @@ viewport.addEventListener('touchmove',e=>{
  if(e.touches.length>=2){
   e.preventDefault();if(!pinch)beginPinch(e.touches);
   const a=point(e.touches[0]),b=point(e.touches[1]),mx=(a.x+b.x)/2,my=(a.y+b.y)/2;
-  setZoom(pinch.zoom*Math.hypot(a.x-b.x,a.y-b.y)/pinch.distance,false);
-  viewport.scrollLeft=GUTTER+pinch.chartX*scale()-mx;viewport.scrollTop=GUTTER+pinch.chartY*scale()-my;renderMinimap();
+  queueViewerPinch(pinch.zoom*Math.hypot(a.x-b.x,a.y-b.y)/pinch.distance,{x:mx,y:my,chartX:pinch.chartX,chartY:pinch.chartY});
  }else if(e.touches.length===1&&pinchPan){
   const p=point(e.touches[0]);
   if(!pinchPan.moved&&Math.hypot(p.x-pinchPan.startX,p.y-pinchPan.startY)>6){
@@ -2055,7 +2093,7 @@ viewport.addEventListener('touchmove',e=>{
   pinchPan.x=p.x;pinchPan.y=p.y;
  }
 },{passive:false,capture:true});
-function endPinch(e){if(!e.touches.length){pinch=null;pinchPan=null;delete document.documentElement.dataset.chartGesture;}else if(e.touches.length===1){pinch=null;const p=point(e.touches[0]);pinchPan={x:p.x,y:p.y,startX:p.x,startY:p.y,moved:true};}}
+function endPinch(e){finishViewerPinch();if(!e.touches.length){pinch=null;pinchPan=null;delete document.documentElement.dataset.chartGesture;}else if(e.touches.length===1){pinch=null;const p=point(e.touches[0]);pinchPan={x:p.x,y:p.y,startX:p.x,startY:p.y,moved:true};}}
 viewport.addEventListener('touchend',endPinch,{passive:true});viewport.addEventListener('touchcancel',endPinch,{passive:true});
 window.addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==parent)return;if(e.data?.kind==='esa-chart-zoom-layout')queueViewerLayout();if(e.data?.kind==='esa-editor-rect'){editorRect=e.data.rect;if(active){sizeStage();renderMinimap();}constrainMap();}});
 openBtn.addEventListener("click",()=>openViewer(null,{zoom:1.25}));
@@ -2066,12 +2104,7 @@ mapToggle.addEventListener("click",()=>{if(!active){openViewer(mapToggle);showMa
 // Each zoom operation preserves the chart point under its viewport anchor.
 let pointerInside=false,pointerAnchor=null,desktopGesture=null;
 function anchorAt(p){return {x:p.x,y:p.y,chartX:(viewport.scrollLeft+p.x-GUTTER)/scale(),chartY:(viewport.scrollTop+p.y-GUTTER)/scale()};}
-function zoomAt(value,anchor){
- setZoom(value,false);
- viewport.scrollLeft=GUTTER+anchor.chartX*scale()-anchor.x;
- viewport.scrollTop=GUTTER+anchor.chartY*scale()-anchor.y;
- renderMinimap();
-}
+function zoomAt(value,anchor){setZoom(value,false,anchor);}
 function pointerPoint(e){
  const p=point(e);
  return p.x>=0&&p.y>=0&&p.x<=viewport.clientWidth&&p.y<=viewport.clientHeight?p:null;
@@ -2635,7 +2668,7 @@ window.esaSetLocale=function(v){locale=catalog.hasLocale(v)?v:'ja';applyLocale()
 const oldResize=new ResizeObserver(()=>height());
 oldResize.observe(document.getElementById('chartScaleContent'));
 function height(){
- if(document.getElementById('chartZoomDialog')?.hidden===false)return;
+ if(document.getElementById('chartZoomDialog')?.hidden===false||document.getElementById('chartScaleShell').dataset.inlineGesture==='true')return;
  const content=document.getElementById('chartScaleContent');
  const box=content.getBoundingClientRect();
  const bottom=Math.max(box.bottom,document.querySelector('#chartScaleContent > details')?.getBoundingClientRect().bottom||0);

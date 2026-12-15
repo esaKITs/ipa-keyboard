@@ -67,7 +67,7 @@ const overlap=(a,b)=>a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.h
  // Overview can be moved to the right edge without covering the slider.
  await p.locator('#zoomMapToggle').click();await p.locator('#zoomMapDrag').focus();for(let i=0;i<40;i++)await p.keyboard.press('Shift+ArrowRight');await settle(p);assert(!overlap(await p.locator('#zoomMinimap').boundingBox(),await rail.boundingBox()));await hit(slider);
  if(lang==='ja')await p.screenshot({path:`qa-production/${process.env.PUBLIC_CHECK?'public':'staged'}-${name}-${width}-desktop-slider-${dark?'dark':'light'}.png`});
- await p.locator('#chartZoomToggle').click();await settle(p);assert.equal(await rail.isVisible(),false);assert.deepEqual(await p.evaluate(()=>({x:scrollX,y:scrollY})),oldScroll);assert.deepEqual(await p.locator('#out').evaluate(e=>({text:e.value,start:e.selectionStart,end:e.selectionEnd})),saved);assert.equal(await p.locator('.v83-label').textContent(),'v83.34');
+ await p.locator('#chartZoomToggle').click();await settle(p);assert.equal(await rail.isVisible(),false);assert.deepEqual(await p.evaluate(()=>({x:scrollX,y:scrollY})),oldScroll);assert.deepEqual(await p.locator('#out').evaluate(e=>({text:e.value,start:e.selectionStart,end:e.selectionEnd})),saved);assert.equal(await p.locator('.v83-label').textContent(),'v84.0');
  results.push({name,width,lang,dark,pass:true,rangeEvents:values.length});console.log('PASS DESKTOP ZOOM',name,width,lang,dark);
  }
  assert.deepEqual(errors,[]);

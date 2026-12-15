@@ -39,12 +39,14 @@ function parse(text){
 function rows(scope){return records.filter(r=>r.scope.split(/\s+/).includes(scope));}
 function isCustom(locale){return imported.has(locale);}
 function hasLocale(locale){return Object.hasOwn(langs,locale)||isCustom(locale);}
-function isBrandCredit(row){return row.ja.includes('esaKITs')||row.en.includes('esaKITs');}
+// Protect credit records, not every sentence that mentions the brand.
+const fixedCreditIds=new Set(['tr0187','tr0215']);
+function isFixedCredit(row){return fixedCreditIds.has(row.id);}
 function value(row,locale){
  if(!row)return '';
  const custom=imported.get(locale);
  if(!custom)return row[langs[locale]||'ja'];
- if(isBrandCredit(row))return row.en||row.ja;
+ if(isFixedCredit(row))return row.en||row.ja;
  const exact=custom.entries.get(row.id);
  if(exact)return exact;
  const shared=custom.entries.get(sharedChartTranslations[row.id]);
@@ -67,7 +69,7 @@ function setCustomTranslations(languages){
   const entries=new Map();
   for(const [id,text] of language.entries){
    const record=byId.get(id);
-   if(!record||isBrandCredit(record)||entries.has(id))return {name:language.name,id};
+   if(!record||isFixedCredit(record)||entries.has(id))return {name:language.name,id};
    const source=record.en||record.ja;
    const examples=ipaExamples[id]||[];
    const expected=examples.reduce((text,symbol)=>text.replace(symbol,()=>`{${symbol}}`),source);

@@ -2453,6 +2453,9 @@ function showSymbolPopup(el,rect){
  if(!el)return;
  rect=rect||el.getBoundingClientRect();const sym=el.dataset.v83Sym;
  if(!sym||!rect.width||!rect.height)return;
+ // The editor and parent minimap share the maximum z-index. Keep this
+ // transient preview last in their document on every press, even after map opening.
+ popupDocument.body.appendChild(popup);
  const vv=popupWindow.visualViewport,screenScale=vv?.scale||1;
  const left=vv?.offsetLeft||0,top=vv?.offsetTop||0;
  const right=left+(vv?.width||popupWindow.innerWidth),bottom=top+(vv?.height||popupWindow.innerHeight);

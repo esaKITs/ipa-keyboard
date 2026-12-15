@@ -59,7 +59,14 @@ async function readTranslation(file){
   return item.v.trim();
  }
  const columns=Array.from({length:10},(_,index)=>index+4);
- if(plainText(8,3)!=='Item ID'||columns.some((column,index)=>plainText(8,column)!==`Language ${index+1}`)){
+ const validHeader=(column,index)=>{
+  const header=cell(8,column),fallback=`Language ${index+1}`;
+  if(!header?.f)return plainText(8,column)===fallback;
+  // Recognize only our display formula. Never evaluate workbook formulas.
+  const nameCell=xlsx.utils.encode_cell({r:4,c:column});
+  return header.f.replace(/^=/,'')===`IF(${nameCell}="","${fallback}",${nameCell})`;
+ };
+ if(plainText(8,3)!=='Item ID'||!columns.every(validHeader)){
   throw Error('Missing headers');
  }
  const rows=[];

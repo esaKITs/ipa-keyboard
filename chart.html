@@ -2448,9 +2448,18 @@ const popup=popupDocument.createElement('div');popup.className='v831-symbol-popu
 popup.innerHTML='<svg aria-hidden="true" focusable="false"><path/></svg><span class="preview-symbol"></span>';popupDocument.body.appendChild(popup);
 const popupShape=popup.querySelector('path'),popupSVG=popup.querySelector('svg'),popupLabel=popup.querySelector('.preview-symbol');
 const previewMeasure=popupDocument.createElement('canvas').getContext('2d');previewMeasure.font='38px "esaKITs IPA Serif", "Doulos SIL", "Times New Roman", serif';
-let popupActive=null,popupShownAt=0;
+let popupActive=null,popupShownAt=0,popupHideTimer=0,popupHideFrame=0;
+function cancelPopupHide(){
+ clearTimeout(popupHideTimer);popupHideTimer=0;
+ popupWindow.cancelAnimationFrame(popupHideFrame);popupHideFrame=0;
+}
 function showSymbolPopup(el,rect){
+ cancelPopupHide();
  if(!el)return;
+ // Repeated keydown events reuse the visible preview without redrawing it.
+ if(popupActive===el&&popup.classList.contains('show')){
+  return;
+ }
  rect=rect||el.getBoundingClientRect();const sym=el.dataset.v83Sym;
  if(!sym||!rect.width||!rect.height)return;
  // The editor and parent minimap share the maximum z-index. Keep this
@@ -2488,7 +2497,18 @@ function showSymbolPopup(el,rect){
  labelSVG.appendChild(labelText);popupLabel.replaceChildren(labelSVG);popup.style.width=w+'px';popup.style.left=x+'px';popup.style.top=y+'px';popup.dataset.placement='above';popup.style.transform='translate(-50%,-100%) scale('+(1/screenScale)+')';
  popupSVG.setAttribute('viewBox',`0 0 ${w} 80`);popupShape.setAttribute('d',d);popup.classList.add('show');popupActive=el;popupShownAt=performance.now();
 }
-function hideSymbolPopup(){popup.classList.remove('show');popupActive=null;}
+function hideSymbolPopup(reason){
+ cancelPopupHide();
+ popup.classList.remove('show');popupActive=null;
+}
+function releaseSymbolPopup(){
+ cancelPopupHide();
+ if(!popup.classList.contains('show'))return;
+ // A busy frame must get a drawing opportunity before the release delay starts.
+ popupHideFrame=popupWindow.requestAnimationFrame(()=>{
+  popupHideFrame=0;popupHideTimer=setTimeout(()=>hideSymbolPopup('release-delay'),100);
+ });
+}
 window.__v831PopupState=()=>({show:popup.classList.contains('show'),text:popupLabel.textContent,active:!!popupActive,shownAt:popupShownAt});
 
 function attachPopupHostEvents(){
@@ -2503,7 +2523,7 @@ function attachPopupHostEvents(){
 attachPopupHostEvents();
 window.addEventListener('pageshow',attachPopupHostEvents);
 window.addEventListener('pagehide',()=>{
- hideSymbolPopup();popup.remove();
+ hideSymbolPopup('pagehide');popup.remove();
  if(popupWindow===window)return;
  popupWindow.removeEventListener('scroll',hideSymbolPopup,true);
  popupWindow.removeEventListener('resize',hideSymbolPopup);
@@ -2539,6 +2559,30 @@ document.querySelectorAll(SELECTOR).forEach(el=>{
  if(!previousTargets.has(el))hit.dataset.v8310Added='true';
 });
 function hitFrom(target){if(!(target instanceof Element))return null;return target.closest('.v83-ipa-key')||target.closest('.vowel-tooltip')?.querySelector('.v83-ipa-key')||null;}
+// Resolve a fingertip on press, before Safari can adjust the later click target.
+// Keep any tolerance inside the same symbol cell, away from labels and controls.
+function hitFromTouch(target,x,y){
+ const direct=hitFrom(target);if(direct)return direct;
+ const cell=target instanceof Element?target.closest('td,th'):null;
+ if(!cell||!cell.closest('#chart')||cell.matches('.label'))return null;
+ const bounds=cell.getBoundingClientRect();
+ if(x<bounds.left||x>bounds.right||y<bounds.top||y>bounds.bottom)return null;
+ const tolerance=10/feedbackScreenScale();let best=null,distance=Infinity,tied=false;
+ for(const key of cell.querySelectorAll('.v83-ipa-key')){
+  const r=key.getBoundingClientRect();if(!r.width||!r.height)continue;
+  const d=Math.hypot(Math.max(r.left-x,0,x-r.right),Math.max(r.top-y,0,y-r.bottom));
+  if(d>tolerance)continue;
+  if(d<distance-.01){best=key;distance=d;tied=false;}else if(Math.abs(d-distance)<.01)tied=true;
+ }
+ return tied?null:best;
+}
+let symbolTouch=null,lastSymbolTouchEnd=-Infinity;
+function beginSymbolPress(el){
+ if(!el||document.documentElement.dataset.chartGesture)return false;
+ gestureSuppressed=false;suppressSymbolClick=null;heldSymbol=el;
+ selectedDot.style.opacity='0';selectedDot.style.display='none';
+ const rect=el.getBoundingClientRect();showSymbolPopup(el,rect);flashHit(el,rect);return true;
+}
 function flashHit(el,rect){
  const a=rect||el.getBoundingClientRect();
  if(!a.width||!a.height)return;
@@ -2571,17 +2615,62 @@ function activate(el,e){
  }
 }
 document.addEventListener('click',e=>{
+ const el=hitFrom(e.target);if(!el)return;
+ // Touches commit through touchend only. A delayed/retargeted compatibility
+ // click must not insert again or create a preview after the finger is lifted.
+ if(e.detail!==0&&performance.now()-lastSymbolTouchEnd<800){e.preventDefault();return;}
  if(gestureSuppressed){e.preventDefault();return;}
- const el=hitFrom(e.target);
  if(el&&el===suppressSymbolClick&&e.detail!==0){e.preventDefault();suppressSymbolClick=null;return;}
  activate(el,e);
 },true);
-document.addEventListener('keydown',e=>{suppressSymbolClick=null;const el=hitFrom(e.target);if(el&&(e.key==='Enter'||e.key===' '))activate(el,e);},true);
-document.addEventListener('pointerdown',e=>{if(document.documentElement.dataset.chartGesture)return;gestureSuppressed=false;suppressSymbolClick=null;const el=hitFrom(e.target);if(el){
- // Keep the editor caret and suppress native touch selection for every symbol.
- e.preventDefault();heldSymbol=el;selectedDot.style.opacity='0';selectedDot.style.display='none';
- const rect=el.getBoundingClientRect();showSymbolPopup(el,rect);flashHit(el,rect);
-}},true);
+document.addEventListener('pointerdown',e=>{
+ // Use the native touch lifecycle for touch; pointer events handle mouse/pen.
+ if(e.pointerType==='touch')return;
+ if(e.button!==0)return;
+ lastSymbolTouchEnd=-Infinity;
+ if(document.documentElement.dataset.chartGesture)return;
+ gestureSuppressed=false;suppressSymbolClick=null;
+ const el=hitFrom(e.target);if(el){e.preventDefault();beginSymbolPress(el);}
+},true);
+document.addEventListener('touchstart',e=>{
+ if(e.touches.length!==1){cancelSymbolTouch();return;}
+ const t=e.changedTouches[0];if(!t)return;
+ if(!(t.target instanceof Element)||!t.target.closest('#chart'))return;
+ const el=hitFromTouch(t.target,t.clientX,t.clientY);
+ symbolTouch={id:t.identifier,el,x:t.clientX,y:t.clientY,cancelled:false};
+ if(el)beginSymbolPress(el);
+ // Do not cancel touchstart: native scrolling and the chart's pinch/pan
+ // handlers must still receive the full gesture. No insertion happens here.
+}, {capture:true,passive:true});
+function cancelSymbolTouch(){
+ if(symbolTouch)symbolTouch.cancelled=true;
+ releaseSymbol();hideSymbolPopup('touch-cancel');
+}
+document.addEventListener('touchmove',e=>{
+ if(!symbolTouch||symbolTouch.cancelled)return;
+ const t=[...e.touches].find(t=>t.identifier===symbolTouch.id);
+ if(e.touches.length!==1||!t||Math.hypot(t.clientX-symbolTouch.x,t.clientY-symbolTouch.y)*feedbackScreenScale()>8)cancelSymbolTouch();
+},{capture:true,passive:true});
+document.addEventListener('touchend',e=>{
+ if(!symbolTouch)return;
+ const t=[...e.changedTouches].find(t=>t.identifier===symbolTouch.id);if(!t)return;
+ const press=symbolTouch;symbolTouch=null;lastSymbolTouchEnd=performance.now();
+ const el=hitFromTouch(document.elementFromPoint(t.clientX,t.clientY),t.clientX,t.clientY);
+ const accepted=!press.cancelled&&!gestureSuppressed&&!document.documentElement.dataset.chartGesture&&!e.touches.length&&press.el&&el===press.el&&heldSymbol===press.el;
+ if(accepted){
+  if(e.cancelable)e.preventDefault();activate(press.el,e);suppressSymbolClick=press.el;
+  const selection=window.getSelection?.();if(selection?.rangeCount)selection.removeAllRanges();
+  if(document.activeElement===press.el)press.el.blur();
+ }
+ releaseSymbol();
+ if(accepted)releaseSymbolPopup();else hideSymbolPopup('touch-end-cancel');
+},{capture:true,passive:false});
+document.addEventListener('touchcancel',e=>{
+ if(!symbolTouch)return;
+ if([...e.changedTouches].some(t=>t.identifier===symbolTouch.id)){
+  cancelSymbolTouch();symbolTouch=null;lastSymbolTouchEnd=performance.now();
+ }
+},true);
 function releaseSymbol(){if(heldSymbol){
  selectedSymbol=heldSymbol;heldSymbol=null;
  // Animate the current visual state instead of snapping between two sizes.
@@ -2594,12 +2683,10 @@ function releaseSymbol(){if(heldSymbol){
  glowReleaseTimer=setTimeout(()=>{flash.style.display='none';if(symbolGlowAnimation){symbolGlowAnimation.cancel();symbolGlowAnimation=null;}},310);
 }}
 document.addEventListener('pointerup',e=>{
- if(gestureSuppressed||document.documentElement.dataset.chartGesture){hideSymbolPopup();return;}
- const active=hitFrom(e.target),touchSymbol=e.pointerType==='touch'?heldSymbol:null;
- releaseSymbol();hideSymbolPopup();
- // WebKit can suppress its compatibility click after the native selection is cancelled.
- // Commit a symbol touch on release and consume any later compatibility click once.
- if(touchSymbol&&active===touchSymbol){activate(touchSymbol,e);suppressSymbolClick=touchSymbol;}
+ if(e.pointerType==='touch')return;
+ if(gestureSuppressed||document.documentElement.dataset.chartGesture){hideSymbolPopup('gesture-release');return;}
+ const active=hitFrom(e.target);
+ releaseSymbol();releaseSymbolPopup();
  if(active){
   const selection=window.getSelection?.();if(selection&&selection.rangeCount)selection.removeAllRanges();
   // iPhone Safari sometimes persists a selected SVG-text focus rectangle after touchend.
@@ -2607,18 +2694,19 @@ document.addEventListener('pointerup',e=>{
  }
 },true);
 document.addEventListener('esa-chart-gesture-start',()=>{
+ if(symbolTouch)symbolTouch.cancelled=true;
  gestureSuppressed=true;heldSymbol=null;clearTimeout(glowReleaseTimer);
  if(symbolGlowAnimation){symbolGlowAnimation.cancel();symbolGlowAnimation=null;}
- flash.style.display='none';hideSymbolPopup();repositionSelectedDot();
+ flash.style.display='none';hideSymbolPopup('gesture-start');repositionSelectedDot();
 });
-document.addEventListener('pointercancel',()=>{releaseSymbol();hideSymbolPopup();},true);
-window.addEventListener('blur',()=>{releaseSymbol();hideSymbolPopup();});
+document.addEventListener('pointercancel',e=>{if(e.pointerType==='touch')cancelSymbolTouch();else{releaseSymbol();hideSymbolPopup('pointercancel');}},true);
+window.addEventListener('blur',()=>{cancelSymbolTouch();});
 document.addEventListener('scroll',hideSymbolPopup,true);
 window.addEventListener('resize',hideSymbolPopup);
 window.visualViewport?.addEventListener('resize',hideSymbolPopup);
 window.visualViewport?.addEventListener('scroll',hideSymbolPopup);
-document.addEventListener('keydown',e=>{const el=hitFrom(e.target);if(el&&(e.key==='Enter'||e.key===' ')){heldSymbol=el;selectedDot.style.opacity='0';selectedDot.style.display='none';const rect=el.getBoundingClientRect();showSymbolPopup(el,rect);flashHit(el,rect);}},true);
-document.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){releaseSymbol();hideSymbolPopup();}},true);
+document.addEventListener('keydown',e=>{const el=hitFrom(e.target);if(el&&(e.key==='Enter'||e.key===' ')){if(beginSymbolPress(el))activate(el,e);}},true);
+document.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){releaseSymbol();releaseSymbolPopup();}},true);
 window.__v83HitStats=()=>({all:all.size,bySection:Object.fromEntries(['pulmonicConsonants','nonPulmonicConsonants','vowels','otherSymbols','diacritics','suprasegmentals','tonesAndWordAccents','pitchMovements','diacriticsNote'].map(id=>[id,document.getElementById(id)?.querySelectorAll('.v83-ipa-key').length||0]))});
 // All visible translations share the same CSV catalog as the input panel.
 window.esaI18n.ready.then(function(){

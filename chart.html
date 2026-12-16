@@ -770,10 +770,7 @@ html[data-inverse="true"] .zoom-map-open[aria-pressed="true"]{box-shadow:0 0 10p
 #chart #suprasegmentals tbody td#stressExample{font-size:22px;text-align:left;white-space:nowrap}
 #chart #suprasegmentals tbody th{font-size:11px;text-align:left;white-space:normal}
 #chart #suprasegmentals tbody td,#chart #suprasegmentals tbody th{vertical-align:middle}
-/* v0.2.98: compensate Doulos lower modifier and undertie ink bounds. */
-#chart #suprasegmentals tbody tr:nth-child(2) td.symbol{position:relative;top:-7px}
-#chart #suprasegmentals tbody tr:last-child td.symbol{position:relative;top:-8px}
-#chart #suprasegmentals tbody tr:last-child td{padding-bottom:8px}
+/* Suprasegmental placement guides use one shared frame below. */
 
 
 #chart #diacritics :is(td,th){padding-top:1px;padding-bottom:1px}
@@ -805,6 +802,9 @@ html[data-inverse="true"] .zoom-map-open[aria-pressed="true"]{box-shadow:0 0 10p
 /* v0.2.98: final cascade after earlier local rules; actual vowel symbols use inline 32px. */
 #chart #suprasegmentals tbody td.symbol,#chart #suprasegmentals tbody td.example{font-size:32px}
 #chart :is(#tonesAndWordAccents,#pitchMovements) tbody td,#chart :is(#tonesAndWordAccents,#pitchMovements) tbody .ipa-text-arrow{font-size:32px}
+/* Keep the original 32px IPA signs; allocate room around the placement guides. */
+#chart #suprasegmentals tbody td.symbol{font-size:32px;padding:0 4px;top:0}
+#chart #suprasegmentals .suprasegmental-guide{display:block;width:72px;height:38px;overflow:visible;fill:currentColor}
 
 
 /* v0.2.98 final positioning: no panel overlap; keep diacritics 68% of chart. */
@@ -1518,26 +1518,26 @@ html[data-inverse="true"]{--chart-link:#68421c;--chart-accent:#68421c;--zoom-tra
 		<h2 id="suprasegmentalHeading">超分節的要素</h2>
 		<div id="suprasegmentals">
 		<table>
-			<col style="width:56px" />
-			<col style="width:104px" />
-			<col style="width:145px" />
+			<col style="width:80px" />
+			<col style="width:96px" />
+			<col style="width:129px" />
 			<tbody>
 				<tr>
-					<td title="U+02C8: MODIFIER LETTER VERTICAL LINE" class="symbol">ˈ</td>
+					<td title="U+02C8: MODIFIER LETTER VERTICAL LINE" class="symbol">ˈ◌</td>
 					<th>主強勢</th>
-					<td id="stressExample">ˌfoʊnəˈtɪʃən</td>
+					<td id="stressExample" rowspan="2">ˌfoʊnəˈtɪʃən</td>
 				</tr>
 				<tr>
-					<td title="U+02CC: MODIFIER LETTER LOW VERTICAL LINE" class="symbol">ˌ</td>
-					<th colspan="2">副次強勢</th>
+					<td title="U+02CC: MODIFIER LETTER LOW VERTICAL LINE" class="symbol">ˌ◌</td>
+					<th>副次強勢</th>
 				</tr>
 				<tr>
-					<td title="U+02D0: MODIFIER LETTER TRIANGULAR COLON" class="symbol">ː</td>
+					<td title="U+02D0: MODIFIER LETTER TRIANGULAR COLON" class="symbol">◌ː</td>
 					<th>長</th>
 					<td class="example">eː</td>
 				</tr>
 				<tr>
-					<td title="U+02D1: MODIFIER LETTER HALF TRIANGULAR COLON" class="symbol">ˑ</td>
+					<td title="U+02D1: MODIFIER LETTER HALF TRIANGULAR COLON" class="symbol">◌ˑ</td>
 					<th>半長</th>
 					<td class="example">eˑ</td>
 				</tr>
@@ -1547,15 +1547,15 @@ html[data-inverse="true"]{--chart-link:#68421c;--chart-accent:#68421c;--zoom-tra
 					<td class="example">ĕ</td>
 				</tr>
 				<tr>
-					<td title="U+007C: VERTICAL LINE" class="symbol">|</td>
+					<td title="U+007C: VERTICAL LINE" class="symbol">◌ | ◌</td>
 					<th colspan="2">小さい（脚）境界</th>
 				</tr>
 				<tr>
-					<td title="U+2016: DOUBLE VERTICAL LINE" class="symbol">‖</td>
+					<td title="U+2016: DOUBLE VERTICAL LINE" class="symbol">◌ ‖ ◌</td>
 					<th colspan="2">大きい（イントネーション）境界</th>
 				</tr>
 				<tr>
-					<td title="U+002E: FULL STOP" class="symbol">.</td>
+					<td title="U+002E: FULL STOP" class="symbol">◌.◌</td>
 					<th>音節境界</th>
 					<td class="example" id="syllableExample">ɹi.ækt</td>
 				</tr>
@@ -2478,7 +2478,7 @@ function showSymbolPopup(el,rect){
  popup.style.setProperty('--popup-font','"'+family+'"');
  popup.dataset.inverse=document.documentElement.dataset.inverse||'false';
  previewMeasure.font='38px "'+window.esaIPAFonts.family(document.documentElement.dataset.ipaFont)+'"';
- const sample=window.esaIPAMarks.preview(sym),metrics=previewMeasure.measureText(sample);
+ const sample=el.dataset.v83Preview||window.esaIPAMarks.preview(sym),metrics=previewMeasure.measureText(sample);
  const pad=4/screenScale,h=80/screenScale;
  const w=Math.max(40,Math.min(Math.max(64,Math.ceil(metrics.width+18)),(right-left-2*pad)*screenScale));
  const halfWidth=w/(2*screenScale);
@@ -2540,6 +2540,22 @@ function symbolOf(el){
  return clean(raw);
 }
 const all=new Set();
+function drawSuprasegmentalGuide(hit,symbol){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('class','suprasegmental-guide');svg.setAttribute('viewBox','0 0 72 38');
+ svg.setAttribute('aria-hidden','true');svg.setAttribute('focusable','false');
+ function text(value,x,y=26.2,size=32){
+  const t=document.createElementNS(ns,'text');t.setAttribute('x',String(x));t.setAttribute('y',String(y));
+  t.setAttribute('text-anchor','middle');t.style.fontSize=size+'px';t.textContent=value;svg.appendChild(t);
+ }
+ // The IPA sign, rather than its dotted placeholder, defines the column axis.
+ if(symbol==='ˈ'||symbol==='ˌ'){text(symbol,36);text('◌',48);}
+ else if(symbol==='ː'||symbol==='ˑ'){text('◌',24);text(symbol,36);}
+ else if(symbol==='|'||symbol==='‖'){text('◌',14);text(symbol,36,27.3);text('◌',58);}
+ else if(symbol==='.'||symbol==='‿'){text('◌',22);text(symbol,36);text('◌',50);}
+ else text(hit.dataset.v83Preview,36);
+ hit.replaceChildren(svg);hit.style.display='inline-flex';hit.style.verticalAlign='middle';
+}
 document.querySelectorAll(SELECTOR).forEach(el=>{
  // A complete table cell is not a hitbox: use a tightly-fitted glyph span.
  let hit=el;
@@ -2556,6 +2572,10 @@ document.querySelectorAll(SELECTOR).forEach(el=>{
  hit.setAttribute('role','button');hit.setAttribute('tabindex','0');
  hit.setAttribute('aria-label',symbol+' を入力');
  hit.dataset.v83Sym=symbol;
+ // Dotted circles guide placement on these nine keys only; input stays bare.
+ if(el.matches('#suprasegmentals td.symbol')){
+  hit.dataset.v83Preview=hit.textContent.trim();drawSuprasegmentalGuide(hit,symbol);
+ }
  if(!previousTargets.has(el))hit.dataset.v8310Added='true';
 });
 function hitFrom(target){if(!(target instanceof Element))return null;return target.closest('.v83-ipa-key')||target.closest('.vowel-tooltip')?.querySelector('.v83-ipa-key')||null;}

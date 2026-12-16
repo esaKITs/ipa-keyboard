@@ -2489,6 +2489,11 @@ function cancelPopupHide(){
 function showSymbolPopup(el,rect){
  cancelPopupHide();
  if(!el)return;
+ // Press previews and committed input use the same path. Reuse an already
+ // visible preview instead of measuring and drawing the same key twice.
+ if(popupActive===el&&popup.classList.contains('show')){
+  popupDiagnostic?.record('reuse',el.dataset.v83Sym);return;
+ }
  rect=rect||el.getBoundingClientRect();const sym=el.dataset.v83Sym;
  if(!sym||!rect.width||!rect.height){popupDiagnostic?.record('skip','空の記号または領域');return;}
  // The editor and parent minimap share the maximum z-index. Keep this
@@ -2617,6 +2622,10 @@ function activate(el,e){
  selectSymbol(el);
  if(window.parent&&typeof window.parent.esaChartInsert==='function'){
    const inserted=window.parent.esaChartInsert(sym);popupDiagnostic?.record(inserted?'insert':'insert-failed',sym);
+   if(inserted){
+    showSymbolPopup(el);
+    if(heldSymbol!==el)releaseSymbolPopup();
+   }
    if(e?.type==='keydown')el.focus({preventScroll:true});
  }
 }

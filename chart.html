@@ -2448,9 +2448,16 @@ const popup=popupDocument.createElement('div');popup.className='v831-symbol-popu
 popup.innerHTML='<svg aria-hidden="true" focusable="false"><path/></svg><span class="preview-symbol"></span>';popupDocument.body.appendChild(popup);
 const popupShape=popup.querySelector('path'),popupSVG=popup.querySelector('svg'),popupLabel=popup.querySelector('.preview-symbol');
 const previewMeasure=popupDocument.createElement('canvas').getContext('2d');previewMeasure.font='38px "esaKITs IPA Serif", "Doulos SIL", "Times New Roman", serif';
-let popupActive=null,popupShownAt=0;
+let popupActive=null,popupShownAt=0,popupHideTimer=0,popupHideFrame=0;
+function cancelPopupHide(){
+ clearTimeout(popupHideTimer);popupHideTimer=0;
+ popupWindow.cancelAnimationFrame(popupHideFrame);popupHideFrame=0;
+}
 function showSymbolPopup(el,rect){
+ cancelPopupHide();
  if(!el)return;
+ // Share the preview between the press and accepted input without redrawing it.
+ if(popupActive===el&&popup.classList.contains('show'))return;
  rect=rect||el.getBoundingClientRect();const sym=el.dataset.v83Sym;
  if(!sym||!rect.width||!rect.height)return;
  // The editor and parent minimap share the maximum z-index. Keep this
@@ -2488,7 +2495,18 @@ function showSymbolPopup(el,rect){
  labelSVG.appendChild(labelText);popupLabel.replaceChildren(labelSVG);popup.style.width=w+'px';popup.style.left=x+'px';popup.style.top=y+'px';popup.dataset.placement='above';popup.style.transform='translate(-50%,-100%) scale('+(1/screenScale)+')';
  popupSVG.setAttribute('viewBox',`0 0 ${w} 80`);popupShape.setAttribute('d',d);popup.classList.add('show');popupActive=el;popupShownAt=performance.now();
 }
-function hideSymbolPopup(){popup.classList.remove('show');popupActive=null;}
+function hideSymbolPopup(){
+ cancelPopupHide();
+ popup.classList.remove('show');popupActive=null;
+}
+function releaseSymbolPopup(){
+ cancelPopupHide();
+ if(!popup.classList.contains('show'))return;
+ // A busy frame must get a drawing opportunity before the release delay starts.
+ popupHideFrame=popupWindow.requestAnimationFrame(()=>{
+  popupHideFrame=0;popupHideTimer=setTimeout(hideSymbolPopup,100);
+ });
+}
 window.__v831PopupState=()=>({show:popup.classList.contains('show'),text:popupLabel.textContent,active:!!popupActive,shownAt:popupShownAt});
 
 function attachPopupHostEvents(){
@@ -2566,7 +2584,11 @@ function activate(el,e){
  const sym=el.dataset.v83Sym;if(!sym)return;
  selectSymbol(el);
  if(window.parent&&typeof window.parent.esaChartInsert==='function'){
-   window.parent.esaChartInsert(sym);
+   const inserted=window.parent.esaChartInsert(sym);
+   if(inserted){
+    showSymbolPopup(el);
+    if(heldSymbol!==el)releaseSymbolPopup();
+   }
    if(e?.type==='keydown')el.focus({preventScroll:true});
  }
 }
@@ -2596,7 +2618,7 @@ function releaseSymbol(){if(heldSymbol){
 document.addEventListener('pointerup',e=>{
  if(gestureSuppressed||document.documentElement.dataset.chartGesture){hideSymbolPopup();return;}
  const active=hitFrom(e.target),touchSymbol=e.pointerType==='touch'?heldSymbol:null;
- releaseSymbol();hideSymbolPopup();
+ releaseSymbol();releaseSymbolPopup();
  // WebKit can suppress its compatibility click after the native selection is cancelled.
  // Commit a symbol touch on release and consume any later compatibility click once.
  if(touchSymbol&&active===touchSymbol){activate(touchSymbol,e);suppressSymbolClick=touchSymbol;}
@@ -2618,7 +2640,7 @@ window.addEventListener('resize',hideSymbolPopup);
 window.visualViewport?.addEventListener('resize',hideSymbolPopup);
 window.visualViewport?.addEventListener('scroll',hideSymbolPopup);
 document.addEventListener('keydown',e=>{const el=hitFrom(e.target);if(el&&(e.key==='Enter'||e.key===' ')){heldSymbol=el;selectedDot.style.opacity='0';selectedDot.style.display='none';const rect=el.getBoundingClientRect();showSymbolPopup(el,rect);flashHit(el,rect);}},true);
-document.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){releaseSymbol();hideSymbolPopup();}},true);
+document.addEventListener('keyup',e=>{if(e.key==='Enter'||e.key===' '){releaseSymbol();releaseSymbolPopup();}},true);
 window.__v83HitStats=()=>({all:all.size,bySection:Object.fromEntries(['pulmonicConsonants','nonPulmonicConsonants','vowels','otherSymbols','diacritics','suprasegmentals','tonesAndWordAccents','pitchMovements','diacriticsNote'].map(id=>[id,document.getElementById(id)?.querySelectorAll('.v83-ipa-key').length||0]))});
 // All visible translations share the same CSV catalog as the input panel.
 window.esaI18n.ready.then(function(){

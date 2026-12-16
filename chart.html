@@ -2449,6 +2449,39 @@ popup.innerHTML='<svg aria-hidden="true" focusable="false"><path/></svg><span cl
 const popupShape=popup.querySelector('path'),popupSVG=popup.querySelector('svg'),popupLabel=popup.querySelector('.preview-symbol');
 const previewMeasure=popupDocument.createElement('canvas').getContext('2d');previewMeasure.font='38px "esaKITs IPA Serif", "Doulos SIL", "Times New Roman", serif';
 let popupActive=null,popupShownAt=0,popupHideTimer=0,popupHideFrame=0;
+// Opt-in, local-only diagnostics for reproducing iPhone preview failures.
+let popupDiagnostic=null;
+try{
+ if(new URL(popupWindow.location.href).searchParams.get('popupDebug')==='1'){
+  const box=popupDocument.createElement('details');box.id='popupDiagnostic';box.open=true;
+  box.style.cssText='position:fixed;z-index:2147483647;box-sizing:border-box;width:290px;max-height:160px;overflow:auto;padding:6px 8px;border:1px solid #777;border-radius:7px;background:#fff;color:#111;box-shadow:0 2px 8px #0003;font:11px/1.35 monospace;transform-origin:0 0';
+  const summary=popupDocument.createElement('summary');summary.textContent='表示診断 D1（ここで折りたたみ）';summary.style.cursor='pointer';
+  const output=popupDocument.createElement('pre');output.style.cssText='margin:4px 0 0;white-space:pre-wrap;font:inherit';
+  box.append(summary,output);popupDocument.body.appendChild(box);
+  const counts={down:0,insert:0,show:0,hide:0,frame:0},events=[];
+  const round=n=>Math.round(n*10)/10;
+  const record=(kind,detail='')=>{
+   if(kind in counts)counts[kind]++;
+   events.push((performance.now()/1000).toFixed(2)+' '+kind+' '+detail);if(events.length>6)events.shift();
+   const v=popupWindow.visualViewport,sc=v?.scale||1;
+   box.style.left=((v?.offsetLeft||0)+Math.max(4,(v?.width||popupWindow.innerWidth)-298/sc))+'px';
+   box.style.top=((v?.offsetTop||0)+Math.max(4,(v?.height||popupWindow.innerHeight)-168/sc))+'px';box.style.transform='scale('+(1/sc)+')';
+   output.textContent='押下 '+counts.down+' / 入力 '+counts.insert+' / 表示 '+counts.show+'\n消去 '+counts.hide+' / 描画機会 '+counts.frame+'\n'+events.join('\n');
+  };
+  popupDiagnostic={record,show(){
+   const r=popup.getBoundingClientRect(),v=popupWindow.visualViewport;
+   const left=v?.offsetLeft||0,top=v?.offsetTop||0,right=left+(v?.width||popupWindow.innerWidth),bottom=top+(v?.height||popupWindow.innerHeight);
+   const within=r.left>=left&&r.right<=right&&r.top>=top&&r.bottom<=bottom;
+   const map=popupDocument.getElementById('zoomMinimap'),siblings=[...popupDocument.body.children];
+   const popupZ=Number(popupWindow.getComputedStyle(popup).zIndex),mapZ=map?Number(popupWindow.getComputedStyle(map).zIndex):0;
+   const mapOrder=!map?'なし':popupZ>mapZ||(popupZ===mapZ&&siblings.indexOf(popup)>siblings.indexOf(map))?'手前順':'裏の可能性';
+   record('show',popupLabel.textContent+' x'+round(r.left)+' y'+round(r.top)+' '+(within?'画面内':'画面外')+' map:'+mapOrder);
+   popupWindow.requestAnimationFrame(()=>record('frame',popup.classList.contains('show')?'表示中':'消去済み'));
+  }};
+  record('ready','D1 / 記録はこの画面内だけ');
+ }
+}catch(e){}
+
 function cancelPopupHide(){
  clearTimeout(popupHideTimer);popupHideTimer=0;
  popupWindow.cancelAnimationFrame(popupHideFrame);popupHideFrame=0;
@@ -2457,7 +2490,7 @@ function showSymbolPopup(el,rect){
  cancelPopupHide();
  if(!el)return;
  rect=rect||el.getBoundingClientRect();const sym=el.dataset.v83Sym;
- if(!sym||!rect.width||!rect.height)return;
+ if(!sym||!rect.width||!rect.height){popupDiagnostic?.record('skip','空の記号または領域');return;}
  // The editor and parent minimap share the maximum z-index. Keep this
  // transient preview last in their document on every press, even after map opening.
  popupDocument.body.appendChild(popup);
@@ -2491,9 +2524,10 @@ function showSymbolPopup(el,rect){
  labelText.setAttribute('x',(w-12)/2);labelText.setAttribute('y',(55+(metrics.actualBoundingBoxAscent-metrics.actualBoundingBoxDescent)*fit)/2);
  labelText.setAttribute('text-anchor','middle');labelText.setAttribute('fill','currentColor');labelText.style.fontSize=38*fit+'px';labelText.textContent=sample;
  labelSVG.appendChild(labelText);popupLabel.replaceChildren(labelSVG);popup.style.width=w+'px';popup.style.left=x+'px';popup.style.top=y+'px';popup.dataset.placement='above';popup.style.transform='translate(-50%,-100%) scale('+(1/screenScale)+')';
- popupSVG.setAttribute('viewBox',`0 0 ${w} 80`);popupShape.setAttribute('d',d);popup.classList.add('show');popupActive=el;popupShownAt=performance.now();
+ popupSVG.setAttribute('viewBox',`0 0 ${w} 80`);popupShape.setAttribute('d',d);popup.classList.add('show');popupActive=el;popupShownAt=performance.now();popupDiagnostic?.show();
 }
-function hideSymbolPopup(){
+function hideSymbolPopup(reason){
+ if(popup.classList.contains('show'))popupDiagnostic?.record('hide',(typeof reason==='string'?reason:reason?.type||'unknown')+' '+Math.round(performance.now()-popupShownAt)+'ms held:'+!!heldSymbol);
  cancelPopupHide();
  popup.classList.remove('show');popupActive=null;
 }
@@ -2502,7 +2536,7 @@ function releaseSymbolPopup(){
  if(!popup.classList.contains('show'))return;
  // A busy frame must get a drawing opportunity before the release delay starts.
  popupHideFrame=popupWindow.requestAnimationFrame(()=>{
-  popupHideFrame=0;popupHideTimer=setTimeout(hideSymbolPopup,100);
+  popupHideFrame=0;popupHideTimer=setTimeout(()=>hideSymbolPopup('release-delay'),100);
  });
 }
 window.__v831PopupState=()=>({show:popup.classList.contains('show'),text:popupLabel.textContent,active:!!popupActive,shownAt:popupShownAt});
@@ -2519,7 +2553,7 @@ function attachPopupHostEvents(){
 attachPopupHostEvents();
 window.addEventListener('pageshow',attachPopupHostEvents);
 window.addEventListener('pagehide',()=>{
- hideSymbolPopup();popup.remove();
+ hideSymbolPopup('pagehide');popup.remove();popupDocument.getElementById('popupDiagnostic')?.remove();
  if(popupWindow===window)return;
  popupWindow.removeEventListener('scroll',hideSymbolPopup,true);
  popupWindow.removeEventListener('resize',hideSymbolPopup);
@@ -2582,7 +2616,7 @@ function activate(el,e){
  const sym=el.dataset.v83Sym;if(!sym)return;
  selectSymbol(el);
  if(window.parent&&typeof window.parent.esaChartInsert==='function'){
-   window.parent.esaChartInsert(sym);
+   const inserted=window.parent.esaChartInsert(sym);popupDiagnostic?.record(inserted?'insert':'insert-failed',sym);
    if(e?.type==='keydown')el.focus({preventScroll:true});
  }
 }
@@ -2593,7 +2627,7 @@ document.addEventListener('click',e=>{
  activate(el,e);
 },true);
 document.addEventListener('keydown',e=>{suppressSymbolClick=null;const el=hitFrom(e.target);if(el&&(e.key==='Enter'||e.key===' '))activate(el,e);},true);
-document.addEventListener('pointerdown',e=>{if(document.documentElement.dataset.chartGesture)return;gestureSuppressed=false;suppressSymbolClick=null;const el=hitFrom(e.target);if(el){
+document.addEventListener('pointerdown',e=>{if(hitFrom(e.target))popupDiagnostic?.record('down',document.documentElement.dataset.chartGesture?'gesture抑止':hitFrom(e.target).dataset.v83Sym);if(document.documentElement.dataset.chartGesture)return;gestureSuppressed=false;suppressSymbolClick=null;const el=hitFrom(e.target);if(el){
  // Keep the editor caret and suppress native touch selection for every symbol.
  e.preventDefault();heldSymbol=el;selectedDot.style.opacity='0';selectedDot.style.display='none';
  const rect=el.getBoundingClientRect();showSymbolPopup(el,rect);flashHit(el,rect);
@@ -2610,7 +2644,7 @@ function releaseSymbol(){if(heldSymbol){
  glowReleaseTimer=setTimeout(()=>{flash.style.display='none';if(symbolGlowAnimation){symbolGlowAnimation.cancel();symbolGlowAnimation=null;}},310);
 }}
 document.addEventListener('pointerup',e=>{
- if(gestureSuppressed||document.documentElement.dataset.chartGesture){hideSymbolPopup();return;}
+ if(gestureSuppressed||document.documentElement.dataset.chartGesture){hideSymbolPopup('gesture-release');return;}
  const active=hitFrom(e.target),touchSymbol=e.pointerType==='touch'?heldSymbol:null;
  releaseSymbol();releaseSymbolPopup();
  // WebKit can suppress its compatibility click after the native selection is cancelled.
@@ -2625,10 +2659,10 @@ document.addEventListener('pointerup',e=>{
 document.addEventListener('esa-chart-gesture-start',()=>{
  gestureSuppressed=true;heldSymbol=null;clearTimeout(glowReleaseTimer);
  if(symbolGlowAnimation){symbolGlowAnimation.cancel();symbolGlowAnimation=null;}
- flash.style.display='none';hideSymbolPopup();repositionSelectedDot();
+ flash.style.display='none';hideSymbolPopup('gesture-start');repositionSelectedDot();
 });
-document.addEventListener('pointercancel',()=>{releaseSymbol();hideSymbolPopup();},true);
-window.addEventListener('blur',()=>{releaseSymbol();hideSymbolPopup();});
+document.addEventListener('pointercancel',()=>{releaseSymbol();hideSymbolPopup('pointercancel');},true);
+window.addEventListener('blur',()=>{releaseSymbol();hideSymbolPopup('chart-blur');});
 document.addEventListener('scroll',hideSymbolPopup,true);
 window.addEventListener('resize',hideSymbolPopup);
 window.visualViewport?.addEventListener('resize',hideSymbolPopup);

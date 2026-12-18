@@ -58,7 +58,14 @@ async function readTranslation(file){
   if(item.f||typeof item.v!=='string')throw Error('Expected text');
   return item.v.trim();
  }
- const columns=Array.from({length:10},(_,index)=>index+4);
+ // Accept the original ID-before-languages template and the revised ID-last template.
+ const idColumn=[3,13].filter(column=>{
+  const header=cell(8,column);
+  return header&&!header.f&&header.v==='Item ID';
+ });
+ if(idColumn.length!==1)throw Error('Missing headers');
+ const idIndex=idColumn[0];
+ const columns=Array.from({length:10},(_,index)=>index+(idIndex===3?4:3));
  const validHeader=(column,index)=>{
   const header=cell(8,column),fallback=`Language ${index+1}`;
   if(!header?.f)return plainText(8,column)===fallback;
@@ -66,13 +73,13 @@ async function readTranslation(file){
   const nameCell=xlsx.utils.encode_cell({r:4,c:column});
   return header.f.replace(/^=/,'')===`IF(${nameCell}="","${fallback}",${nameCell})`;
  };
- if(plainText(8,3)!=='Item ID'||!columns.every(validHeader)){
+ if(!columns.every(validHeader)){
   throw Error('Missing headers');
  }
  const rows=[];
  const ids=new Set();
  for(let row=9;row<=range.e.r;row++){
-  const id=plainText(row,3);
+  const id=plainText(row,idIndex);
   if(!id&&!columns.some(column=>cell(row,column)?.v!=null))continue;
   if(!/^tr\d{4,}$/.test(id)||ids.has(id))throw Error('Invalid translation row');
   ids.add(id);
@@ -95,7 +102,7 @@ async function readTranslation(file){
   names.add(key);
   const direction=plainText(7,column);
   if(direction&&!['Left to right','Right to left'].includes(direction))throw {name};
-  languages.push({name,entries,rtl:direction==='Right to left',locale:`x-custom-${column-3}`});
+  languages.push({name,entries,rtl:direction==='Right to left',locale:`x-custom-${columns.indexOf(column)+1}`});
  }
  if(!languages.length)throw Error('No translations');
  return languages;
